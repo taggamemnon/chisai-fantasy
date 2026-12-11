@@ -167,6 +167,10 @@ await write(path.join(OUT, 'trending.json'), {
   drop: Array.from({ length: 10 }, (_, i) => ({ player_id: pick(ids), count: 3000 - i * 250 })),
 });
 
+const research = {};
+for (const p of pool) if (rand() < 0.9) research[p.id] = [Math.round(rand() * 1000) / 10, Math.round(rand() * 600) / 10];
+await write(path.join(OUT, 'research.json'), { fetched_at: new Date().toISOString(), season: '2026', week: CURRENT_WEEK, players: research });
+
 await write(path.join(OUT, 'state.json'), { season: '2026', week: CURRENT_WEEK, display_week: CURRENT_WEEK, season_type: 'regular' });
 await write(path.join(OUT, 'players.json'), players);
 await write(path.join(OUT, 'history.json'), {

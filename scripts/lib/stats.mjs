@@ -264,7 +264,9 @@ export function irEligible(player, settings) {
  * Waiver wire: the best players nobody in the league has rostered, and what is trending
  * across all of Sleeper. pool is sorted by Sleeper's search rank (most relevant first).
  */
-export function waiverWire({ pool = [], trending = {}, rosters = [], dir, settings = {}, players = {}, limit = 200 }) {
+export function waiverWire({ pool = [], trending = {}, research = null, rosters = [], dir, settings = {}, players = {}, limit = 200 }) {
+  const pct = research?.players ?? {};
+  const hasResearch = Object.keys(pct).length > 0;
   const owner = new Map();
   for (const r of rosters) {
     for (const id of [...(r.players ?? []), ...(r.reserve ?? []), ...(r.taxi ?? [])]) owner.set(String(id), r.roster_id);
@@ -279,8 +281,18 @@ export function waiverWire({ pool = [], trending = {}, rosters = [], dir, settin
     irEligible: irEligible(p, settings),
     age: p.age ?? null,
     exp: p.exp ?? null,
+    rostered: pct[p.id]?.[0] ?? null,
+    started: pct[p.id]?.[1] ?? null,
   });
-  const freeAgents = pool.filter((p) => !owner.has(p.id)).slice(0, limit).map(decorate);
+  // With % rostered available, show the most rostered free agents first, like the Sleeper app.
+  let available = pool.filter((p) => !owner.has(p.id));
+  if (hasResearch) {
+    available = available
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => (pct[b.p.id]?.[0] ?? -1) - (pct[a.p.id]?.[0] ?? -1) || a.i - b.i)
+      .map(({ p }) => p);
+  }
+  const freeAgents = available.slice(0, limit).map(decorate);
   const trend = (rows) =>
     (rows ?? []).map(({ player_id, count }) => {
       const id = String(player_id);
@@ -295,5 +307,8 @@ export function waiverWire({ pool = [], trending = {}, rosters = [], dir, settin
     trendingAdds: trend(trending.add),
     trendingDrops: trend(trending.drop),
     trendingAt: trending.fetched_at ?? null,
+    hasResearch,
+    researchAt: hasResearch ? research.fetched_at ?? null : null,
+    researchWeek: hasResearch ? research.week ?? null : null,
   };
 }

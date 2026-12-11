@@ -14,7 +14,7 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { API_BASE, LEAGUE_ID, MAX_WEEK, RAW_DIR } from './lib/config.mjs';
+import { API_BASE, API_COM_BASE, LEAGUE_ID, MAX_WEEK, RAW_DIR } from './lib/config.mjs';
 import { SLOT_ELIGIBILITY } from './lib/stats.mjs';
 
 const FORCE = process.argv.includes('--force');
@@ -28,8 +28,8 @@ const PAUSE_MS = 150;
 let calls = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(urlPath) {
-  const url = `${API_BASE}${urlPath}`;
+async function get(urlPath, base = API_BASE) {
+  const url = `${base}${urlPath}`;
   for (let attempt = 1; attempt <= 5; attempt++) {
     calls++;
     const res = await fetch(url, { headers: { 'User-Agent': 'chisai-fantasy-site' } });
@@ -209,6 +209,51 @@ async function updateTrending() {
   await writeJson(path.join(RAW_DIR, 'trending.json'), out);
 }
 
+/**
+ * % rostered and % started across all Sleeper leagues, as shown in the Sleeper mobile app.
+ * This endpoint is NOT in Sleeper's public docs, so it may change or vanish. It is called at
+ * most once a day, and any failure is logged and ignored: the site then hides those columns.
+ */
+async function updateResearch(state) {
+  const file = path.join(RAW_DIR, 'research.json');
+  const cached = await readJson(file);
+  const age = cached?.fetched_at ? Date.now() - Date.parse(cached.fetched_at) : Infinity;
+  if (!FORCE && age < PLAYERS_MAX_AGE_MS) {
+    console.log(`research: fetched ${Math.round(age / 3600000)}h ago, skipping`);
+    return;
+  }
+  const type = ['regular', 'post'].includes(state.season_type) ? state.season_type : null;
+  const week = Number(state.display_week || state.week || 0);
+  if (!type || !week) {
+    console.log('research: no NFL week in progress, skipping');
+    return;
+  }
+  try {
+    const raw = await get(`/players/nfl/research/${type}/${state.season}/${week}`, API_COM_BASE);
+    // Seen as { [player_id]: { owned, started } }; also accept an array of { player_id, owned, started }.
+    const entries = Array.isArray(raw)
+      ? raw.map((r) => [String(r.player_id ?? r.playerId), r])
+      : Object.entries(raw ?? {});
+    // Keep only players the site can show, so the committed file stays small.
+    const keep = new Set([
+      ...((await readJson(path.join(RAW_DIR, 'player_pool.json'))) ?? []).map((p) => p.id),
+      ...Object.keys((await readJson(path.join(RAW_DIR, 'players.json'))) ?? {}),
+    ]);
+    const players = {};
+    for (const [id, r] of entries) {
+      if (keep.size && !keep.has(id)) continue;
+      const owned = Number(r?.owned);
+      const started = Number(r?.started);
+      if (Number.isFinite(owned)) players[id] = [Math.round(owned * 10) / 10, Number.isFinite(started) ? Math.round(started * 10) / 10 : null];
+    }
+    if (!Object.keys(players).length) throw new Error('empty or unrecognised response');
+    await writeJson(file, { fetched_at: new Date().toISOString(), season: state.season, week, players });
+    console.log(`research: saved % rostered for ${Object.keys(players).length} players`);
+  } catch (err) {
+    console.warn(`research: skipped (${err.message}). The site will hide % rostered.`);
+  }
+}
+
 async function main() {
   if (IF_MISSING && (await readJson(path.join(RAW_DIR, 'history.json')))) {
     console.log('Cached Sleeper data found in data/raw, skipping fetch.');
@@ -236,6 +281,7 @@ async function main() {
 
   await updatePlayers(chain.map((c) => c.league_id), rosterPositions);
   await updateTrending();
+  await updateResearch(state);
   console.log(`Done. ${chain.length} season(s), ${calls} API call(s).`);
 }
 

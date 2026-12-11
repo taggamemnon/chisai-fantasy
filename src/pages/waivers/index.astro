@@ -29,7 +29,7 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
   <div class="grid">
     <section class="card">
       <h2>Trending adds</h2>
-      <p class="muted small">Most added across all Sleeper leagues in the last 24 hours. Sleeper doesn't publish a % rostered number, so this is the closest thing.</p>
+      <p class="muted small">Most added across all Sleeper leagues in the last 24 hours.</p>
       <PlayerTable rows={w.trendingAdds} countLabel="Adds" showOwner />
     </section>
     <section class="card">
@@ -45,8 +45,12 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
       <span class="muted small">{irCount} IR eligible</span>
     </div>
     <p class="muted small">
-      Players no Chisai team has rostered, ordered by Sleeper's player ranking. Rosters as of the last data update; the
-      player list and injuries are refreshed once a day.
+      {
+        w.hasResearch
+          ? `Players no Chisai team has rostered, most rostered across Sleeper first. % Rost and % Start are for week ${w.researchWeek}, the same numbers the Sleeper app shows.`
+          : "Players no Chisai team has rostered, ordered by Sleeper's player ranking."
+      }{' '}
+      Rosters are as of the last data update. The player list, injuries and percentages refresh once a day.
     </p>
     <form class="filters" id="fa-filters" aria-controls="fa-table">
       <fieldset>
@@ -64,6 +68,7 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
 
   <p class="muted small">
     Trending data from <a href="https://sleeper.com/">Sleeper</a>, updated {asOf(w.trendingAt)}. Player list updated {asOf(w.playersAt)}.
+    {w.hasResearch && <> % rostered updated {asOf(w.researchAt)}.</>}
   </p>
 
   <script is:inline>

@@ -18,3 +18,6 @@ export const API_BASE = process.env.SLEEPER_API_BASE || 'https://api.sleeper.app
 
 // Highest week number we will ever ask Sleeper about.
 export const MAX_WEEK = 18;
+
+// Undocumented host the Sleeper apps use for % rostered / % started ("research").
+export const API_COM_BASE = process.env.SLEEPER_COM_BASE || 'https://api.sleeper.com';

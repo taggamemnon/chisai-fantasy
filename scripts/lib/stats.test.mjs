@@ -121,3 +121,25 @@ test('waiver wire leaves out rostered players and tags trending players', () => 
   assert.equal(w.trendingAdds[0].rosteredBy, 'Ants');
   assert.equal(w.trendingAdds[1].name, 'Player 9');
 });
+
+test('waiver wire sorts by % rostered when research data is present', () => {
+  const w = waiverWire({
+    pool: [
+      { id: '1', name: 'Ranked first' },
+      { id: '2', name: 'More rostered' },
+      { id: '3', name: 'No data' },
+    ],
+    research: { fetched_at: 'x', week: 14, players: { 1: [10.5, 2], 2: [80, 41.2] } },
+  });
+  assert.equal(w.hasResearch, true);
+  assert.deepEqual(w.freeAgents.map((p) => p.id), ['2', '1', '3']);
+  assert.equal(w.freeAgents[0].rostered, 80);
+  assert.equal(w.freeAgents[0].started, 41.2);
+  assert.equal(w.freeAgents[2].rostered, null);
+});
+
+test('waiver wire keeps Sleeper rank order without research data', () => {
+  const w = waiverWire({ pool: [{ id: '1' }, { id: '2' }] });
+  assert.equal(w.hasResearch, false);
+  assert.deepEqual(w.freeAgents.map((p) => p.id), ['1', '2']);
+});

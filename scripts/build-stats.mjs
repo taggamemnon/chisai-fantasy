@@ -196,6 +196,7 @@ async function main() {
     ...waiverWire({
       pool: await readJson(path.join(RAW_DIR, 'player_pool.json'), []),
       trending: await readJson(path.join(RAW_DIR, 'trending.json'), {}),
+      research: await readJson(path.join(RAW_DIR, 'research.json'), null),
       rosters: currentRosters,
       dir: teamDirectory(currentRosters, await readJson(path.join(currentDir, 'users.json'), [])),
       settings: currentLeague.settings ?? {},
