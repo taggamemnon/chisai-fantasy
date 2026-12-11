@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 import { asset, site, url } from '../lib/site';
 
 interface Props {
@@ -28,14 +29,14 @@ const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? `Standings, stats and records for ${leagueName}.`} />
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#12304a" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={url('/')}>
-          <span class="brand-mark" aria-hidden="true">🏈</span>
-          <span>{leagueName}</span>
+        <a class="brand" href={url('/')} aria-label={`${leagueName} home`}>
+          <Logo size={44} />
         </a>
         <nav aria-label="Main">
           <ul>
@@ -52,6 +53,11 @@ const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
         </nav>
       </div>
     </header>
+
+    <script is:inline>
+      // On phones the tabs scroll sideways: bring the current page's tab into view.
+      document.currentScript.previousElementSibling.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    </script>
 
     <main class="wrap">
       {
@@ -73,6 +79,10 @@ const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
       <p>
         Data from the <a href="https://docs.sleeper.com/">Sleeper API</a>
         {updated && <>, last updated <time datetime={updated.toISOString()}>{updated.toUTCString().replace(' GMT', ' UTC')}</time></>}.
+      </p>
+      <p>
+        <span class="koi-pair" aria-hidden="true"><Logo mark size={24} /><Logo mark size={24} /></span>
+        <a href={url('/design/')}>Style guide</a>
       </p>
     </footer>
   </body>

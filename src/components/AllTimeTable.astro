@@ -13,32 +13,32 @@ const { rows = [] } = Astro.props;
   <table>
     <thead>
       <tr>
-        <th>Manager</th>
-        <th class="num">Seasons</th>
+        <th class="pin">Manager</th>
+        <th class="num lo">Seasons</th>
         <th class="num">Record</th>
         <th class="num">Win %</th>
         <th class="num">Titles</th>
-        <th class="num">Runner-up</th>
-        <th class="num">Playoffs</th>
+        <th class="num lo">Runner-up</th>
+        <th class="num lo">Playoffs</th>
         <th class="num">PF</th>
-        <th class="num">PA</th>
-        <th class="num">Moves</th>
+        <th class="num lo">PA</th>
+        <th class="num lo">Moves</th>
       </tr>
     </thead>
     <tbody>
       {
         rows.map((r) => (
           <tr>
-            <td><TeamCell team={r.team} manager={r.manager} avatar={r.avatar} /></td>
-            <td class="num">{r.seasons}</td>
+            <td class="pin"><TeamCell team={r.team} manager={r.manager} avatar={r.avatar} /></td>
+            <td class="num lo">{r.seasons}</td>
             <td class="num">{record(r)}</td>
             <td class="num">{fmt(r.winPct, 1)}</td>
             <td class="num" title={r.titleYears.join(', ')}>{r.titles ? `🏆 ${r.titles}` : '0'}</td>
-            <td class="num">{r.runnerUps}</td>
-            <td class="num">{r.playoffApps}</td>
+            <td class="num lo">{r.runnerUps}</td>
+            <td class="num lo">{r.playoffApps}</td>
             <td class="num">{fmt(r.pf)}</td>
-            <td class="num">{fmt(r.pa)}</td>
-            <td class="num">{r.transactions}</td>
+            <td class="num lo">{fmt(r.pa)}</td>
+            <td class="num lo">{r.transactions}</td>
           </tr>
         ))
       }

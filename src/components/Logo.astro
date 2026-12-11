@@ -1,0 +1,33 @@
+---
+// Chisai Fantasy logo: an orange-and-black koi whose body is a football, laid on rice like nigiri.
+// A nod to the sidewalk koi outside the restaurant, drawn from scratch for this site.
+// `mark` draws only the icon; the default adds the wordmark. Colors come from tokens.css.
+interface Props {
+  mark?: boolean;
+  size?: number;
+  class?: string;
+}
+const { mark = false, size = 40, class: className } = Astro.props;
+---
+
+<span class:list={['logo', className]}>
+  <svg class="logo-mark" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" focusable="false">
+    <path class="logo-rice" d="M7 44c0-6.5 11-9.5 25-9.5s25 3 25 9.5-11 10-25 10S7 50.5 7 44z" />
+    <path class="logo-grain" d="M14 48.5l1.5.6M20.5 50.6l1.6.4M28 51.6h1.8M35.5 51.5l1.8-.2M43 50.4l1.6-.5M49.5 48.2l1.3-.7" />
+    <path class="logo-koi" d="M46 31 59 21.5c-2.4 6-2.4 13 0 19z" />
+    <path class="logo-koi logo-fin" d="M17 38c-1.5 3.5-4.5 5.5-8 6 .8-3.6 3-6 6.5-7.5" />
+    <path class="logo-koi" d="M5 31c7.5-12.5 35-12.5 43 0-8 12.5-35.5 12.5-43 0z" />
+    <path class="logo-ink" d="M30 22.3c4 .4 8.5 2.2 11.5 4.7-3.5 1.5-8 .5-11.5-4.7zM36 37c3-.8 5.8-2.4 8-4.2-3.5-.4-6.4 1.2-8 4.2zM17 35.5c3 2.6 7 3.6 10 3.2-2-2.6-6-4-10-3.2z" />
+    <path class="logo-barbel" d="M6.5 33c-1.5 1.2-2.8 3-3 5" />
+    <circle class="logo-ink" cx="11.5" cy="29" r="1.9" />
+    <path class="logo-laces" d="M19 28.5h14M21.5 26v5M25 26v5M28.5 26v5M31 26.2v4.6" />
+  </svg>
+  {
+    !mark && (
+      <span class="logo-word">
+        <span class="logo-name">Chīsai</span>
+        <span class="logo-sub">Fantasy Football</span>
+      </span>
+    )
+  }
+</span>
