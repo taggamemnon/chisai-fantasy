@@ -1,6 +1,7 @@
 /* Mirza for page titles, to match the "Chīsai" lettering on chisaisushiclub.com. */
 @import '@fontsource/mirza/latin-700.css';
 @import '@fontsource/mirza/latin-ext-700.css';
+@import './palette.css';
 
 :root {
   color-scheme: light dark;
