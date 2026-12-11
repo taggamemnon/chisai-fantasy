@@ -264,7 +264,10 @@ export function irEligible(player, settings) {
  * Waiver wire: the best players nobody in the league has rostered, and what is trending
  * across all of Sleeper. pool is sorted by Sleeper's search rank (most relevant first).
  */
-export function waiverWire({ pool = [], trending = {}, research = null, rosters = [], dir, settings = {}, players = {}, limit = 200 }) {
+export function waiverWire({ pool = [], trending = {}, research = null, rosters = [], dir, settings = {}, players = {}, rosterPositions = [], limit = 200 }) {
+  // Positions this league can start. Others (e.g. K in a league without kickers) are flagged so
+  // the page can hide them by default.
+  const leaguePositions = new Set(rosterPositions.flatMap((s) => SLOT_ELIGIBILITY[s] ?? []));
   const pct = research?.players ?? {};
   const hasResearch = Object.keys(pct).length > 0;
   const owner = new Map();
@@ -300,12 +303,16 @@ export function waiverWire({ pool = [], trending = {}, research = null, rosters 
       const rid = owner.get(id);
       return { ...decorate(p), count, rosteredBy: rid != null ? dir?.get(rid)?.team ?? null : null };
     });
+  const trendingFree = trend(trending.add)
+    .filter((p) => !p.rosteredBy)
+    .map((p) => ({ ...p, offLeague: Boolean(leaguePositions.size && p.pos && !leaguePositions.has(p.pos)) }));
   return {
     reserveSlots: Number(settings.reserve_slots) || 0,
     irRules: irRules(settings),
     freeAgents,
     // Only players nobody in Chisai has, since those are the ones you can pick up.
-    trendingAdds: trend(trending.add).filter((p) => !p.rosteredBy).slice(0, 25),
+    trendingAdds: trendingFree,
+    offLeaguePositions: [...new Set(trendingFree.filter((p) => p.offLeague).map((p) => p.pos))],
     trendingAt: trending.fetched_at ?? null,
     hasResearch,
     researchAt: hasResearch ? research.fetched_at ?? null : null,

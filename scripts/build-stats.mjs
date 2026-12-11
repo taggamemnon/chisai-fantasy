@@ -200,6 +200,7 @@ async function main() {
       rosters: currentRosters,
       dir: teamDirectory(currentRosters, await readJson(path.join(currentDir, 'users.json'), [])),
       settings: currentLeague.settings ?? {},
+      rosterPositions: currentLeague.roster_positions ?? [],
       players,
     }),
     playersAt: playersMeta.fetched_at ?? null,

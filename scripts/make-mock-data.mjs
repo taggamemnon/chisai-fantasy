@@ -10,7 +10,7 @@ let seed = 42;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const pick = (arr) => arr[Math.floor(rand() * arr.length)];
 
-const ROSTER_POSITIONS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'SUPER_FLEX', 'K', 'DEF', 'BN', 'BN', 'BN', 'BN', 'BN', 'BN'];
+const ROSTER_POSITIONS = ['QB', 'RB', 'RB', 'WR', 'WR', 'TE', 'FLEX', 'SUPER_FLEX', 'DEF', 'BN', 'BN', 'BN', 'BN', 'BN', 'BN'];
 const MANAGERS = ['tagg', 'kenji', 'mari', 'dev', 'sam', 'jordan', 'alexk', 'riley', 'casey', 'morgan'];
 const TEAMS = ['Chisai Crushers', 'Big Ben Energy', 'Waiver Wire Wizards', 'Taco Tuesday', 'Gridiron Gang', 'Hail Marys', 'The Replacements', 'Fourth & Long', 'Bench Warmers', 'Red Zone Rebels'];
 const NFL = ['KC', 'BUF', 'SF', 'DAL', 'PHI', 'DET', 'MIA', 'BAL', 'CIN', 'GB', 'LAR', 'SEA'];

@@ -143,3 +143,13 @@ test('waiver wire keeps Sleeper rank order without research data', () => {
   assert.equal(w.hasResearch, false);
   assert.deepEqual(w.freeAgents.map((p) => p.id), ['1', '2']);
 });
+
+test('trending players at positions the league does not start are flagged', () => {
+  const w = waiverWire({
+    pool: [{ id: '1', pos: 'K' }, { id: '2', pos: 'WR' }],
+    trending: { add: [{ player_id: '1', count: 9 }, { player_id: '2', count: 5 }] },
+    rosterPositions: ['QB', 'WR', 'FLEX', 'BN'],
+  });
+  assert.deepEqual(w.trendingAdds.map((p) => p.offLeague), [true, false]);
+  assert.deepEqual(w.offLeaguePositions, ['K']);
+});

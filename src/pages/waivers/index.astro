@@ -8,6 +8,10 @@ const positions = [...new Set(w.freeAgents.map((p: any) => p.pos).filter(Boolean
 const order = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DL', 'LB', 'DB'];
 positions.sort((a: any, b: any) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
 const irCount = w.freeAgents.filter((p: any) => p.irEligible).length;
+// Positions in trending that Chisai has no lineup slot for (e.g. kickers). Hidden until toggled on.
+const offLeague: string[] = w.offLeaguePositions ?? [];
+const posNames: Record<string, string> = { K: 'kickers', DEF: 'team defenses', DL: 'defensive linemen', LB: 'linebackers', DB: 'defensive backs' };
+const offLeagueLabel = offLeague.map((p) => posNames[p] ?? p).join(' and ');
 const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(' GMT', ' UTC') : 'unknown');
 ---
 
@@ -29,7 +33,16 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
   <section class="card">
     <h2>Trending free agents</h2>
     <p class="muted small">Most added across all Sleeper leagues in the last 24 hours, limited to players nobody in Chisai has rostered.</p>
-    <PlayerTable rows={w.trendingAdds} countLabel="Adds" />
+    {
+      offLeague.length > 0 && (
+        <label class="ir-toggle" style="margin-bottom:0.5rem">
+          <input type="checkbox" id="show-off-league" /> Show {offLeagueLabel} (Chisai doesn't use {offLeague.length === 1 ? 'this position' : 'these positions'})
+        </label>
+      )
+    }
+    <div id="trending-table">
+      <PlayerTable rows={w.trendingAdds} countLabel="Adds" />
+    </div>
   </section>
 
   <section class="card">
@@ -82,6 +95,11 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
     if (empty) empty.hidden = shown > 0;
   };
   form?.addEventListener('change', apply);
+  document.getElementById('show-off-league')?.addEventListener('change', (e) => {
+    document.querySelectorAll('#trending-table tr[data-off-league]').forEach((row) => {
+      row.hidden = !e.target.checked;
+    });
+  });
   })();
 </script>
 </Layout>

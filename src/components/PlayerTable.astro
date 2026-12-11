@@ -35,7 +35,12 @@ const pct = (n: number | null) => (n == null ? '–' : `${n.toFixed(n >= 10 ? 0 
         </thead>
         <tbody>
           {rows.map((p) => (
-            <tr data-pos={filterable ? p.pos : undefined} data-ir={filterable ? String(p.irEligible) : undefined}>
+            <tr
+              data-pos={filterable ? p.pos : undefined}
+              data-ir={filterable ? String(p.irEligible) : undefined}
+              data-off-league={p.offLeague ? 'true' : undefined}
+              hidden={p.offLeague ? true : undefined}
+            >
               <td class="team-name">{p.name}</td>
               <td>{p.pos ?? '–'}</td>
               <td>{p.team ?? 'FA'}</td>
