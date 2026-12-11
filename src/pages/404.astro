@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+---
+
+<Layout title="Page not found">
+  <div class="card notice">
+    <h1>Fumble!</h1>
+    <p>That page doesn't exist. Head back to the <a href={url('/')}>league homepage</a>.</p>
+  </div>
+</Layout>
