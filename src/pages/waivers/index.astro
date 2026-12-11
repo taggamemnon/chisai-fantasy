@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PlayerTable from '../../components/PlayerTable.astro';
+import { site } from '../../lib/site';
+
+const w = site.waivers ?? { freeAgents: [], trendingAdds: [], trendingDrops: [], irRules: [], reserveSlots: 0 };
+const positions = [...new Set(w.freeAgents.map((p: any) => p.pos).filter(Boolean))];
+const order = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF', 'DL', 'LB', 'DB'];
+positions.sort((a: any, b: any) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+const irCount = w.freeAgents.filter((p: any) => p.irEligible).length;
+const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(' GMT', ' UTC') : 'unknown');
+---
+
+<Layout title="Waiver wire" description="Free agents, IR-eligible players and trending adds and drops for the Chisai league.">
+  <h1>Waiver wire</h1>
+  <p class="lede">
+    {
+      w.reserveSlots ? (
+        <>
+          Chisai has {w.reserveSlots} IR slot{w.reserveSlots === 1 ? '' : 's'}. Players marked <span class="badge ir">IR eligible</span>
+          can go in one right now. This league allows: {w.irRules.join(', ')}.
+        </>
+      ) : (
+        <>This league has no IR slots, so no players are marked IR eligible.</>
+      )
+    }
+  </p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Trending adds</h2>
+      <p class="muted small">Most added across all Sleeper leagues in the last 24 hours. Sleeper doesn't publish a % rostered number, so this is the closest thing.</p>
+      <PlayerTable rows={w.trendingAdds} countLabel="Adds" showOwner />
+    </section>
+    <section class="card">
+      <h2>Trending drops</h2>
+      <p class="muted small">Most dropped across all Sleeper leagues in the last 24 hours.</p>
+      <PlayerTable rows={w.trendingDrops} countLabel="Drops" showOwner />
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:1.25rem">
+    <div class="card-head">
+      <h2>Best available free agents</h2>
+      <span class="muted small">{irCount} IR eligible</span>
+    </div>
+    <p class="muted small">
+      Players no Chisai team has rostered, ordered by Sleeper's player ranking. Rosters as of the last data update; the
+      player list and injuries are refreshed once a day.
+    </p>
+    <form class="filters" id="fa-filters" aria-controls="fa-table">
+      <fieldset>
+        <legend class="visually-hidden">Position</legend>
+        <label><input type="radio" name="pos" value="" checked /> All</label>
+        {positions.map((p: any) => <label><input type="radio" name="pos" value={p} /> {p}</label>)}
+      </fieldset>
+      <label class="ir-toggle"><input type="checkbox" name="ir" /> IR eligible only</label>
+    </form>
+    <div id="fa-table">
+      <PlayerTable rows={w.freeAgents} filterable />
+    </div>
+    <p class="muted small" id="fa-empty" hidden>No free agents match these filters.</p>
+  </section>
+
+  <p class="muted small">
+    Trending data from <a href="https://sleeper.com/">Sleeper</a>, updated {asOf(w.trendingAt)}. Player list updated {asOf(w.playersAt)}.
+  </p>
+
+  <script is:inline>
+  (() => {
+  const form = document.getElementById('fa-filters');
+  const empty = document.getElementById('fa-empty');
+  const apply = () => {
+    if (!form) return;
+    const data = new FormData(form);
+    const pos = String(data.get('pos') ?? '');
+    const irOnly = data.get('ir') === 'on';
+    let shown = 0;
+    document.querySelectorAll('#fa-table tbody tr').forEach((row) => {
+      const ok = (!pos || row.dataset.pos === pos) && (!irOnly || row.dataset.ir === 'true');
+      row.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  };
+  form?.addEventListener('change', apply);
+  })();
+</script>
+</Layout>

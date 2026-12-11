@@ -232,3 +232,68 @@ export function completedWeeks(league, state, matchupsByWeek) {
   const last = Number(league.settings?.last_scored_leg ?? 0) || Math.max(0, Number(state?.week ?? 0) - 1);
   return played.filter((w) => w <= last);
 }
+
+// Injury designations that Sleeper lets a league allow on IR, and the league setting for each.
+// IR and PUP are always allowed when the league has IR slots.
+const RESERVE_RULES = [
+  { status: 'Out', key: 'reserve_allow_out' },
+  { status: 'Doubtful', key: 'reserve_allow_doubtful' },
+  { status: 'Sus', key: 'reserve_allow_sus', label: 'Suspended' },
+  { status: 'COV', key: 'reserve_allow_cov', label: 'COVID' },
+  { status: 'NA', key: 'reserve_allow_na', label: 'Not with team (NA)' },
+  { status: 'DNR', key: 'reserve_allow_dnr', label: 'Did not report' },
+];
+
+/** Which injury statuses this league accepts in IR slots. Empty when the league has no IR. */
+export function irRules(settings) {
+  if (!Number(settings?.reserve_slots)) return [];
+  return ['IR', 'PUP', ...RESERVE_RULES.filter((r) => settings[r.key]).map((r) => r.label ?? r.status)];
+}
+
+/** Can this player go in one of the league's IR slots right now? */
+export function irEligible(player, settings) {
+  if (!Number(settings?.reserve_slots)) return false;
+  const inj = String(player?.injury ?? '').toUpperCase();
+  const status = String(player?.status ?? '');
+  if (inj === 'IR' || inj === 'PUP' || status === 'Injured Reserve' || status === 'Physically Unable to Perform') return true;
+  const rule = RESERVE_RULES.find((r) => r.status.toUpperCase() === inj);
+  return rule ? Boolean(settings[rule.key]) : false;
+}
+
+/**
+ * Waiver wire: the best players nobody in the league has rostered, and what is trending
+ * across all of Sleeper. pool is sorted by Sleeper's search rank (most relevant first).
+ */
+export function waiverWire({ pool = [], trending = {}, rosters = [], dir, settings = {}, players = {}, limit = 200 }) {
+  const owner = new Map();
+  for (const r of rosters) {
+    for (const id of [...(r.players ?? []), ...(r.reserve ?? []), ...(r.taxi ?? [])]) owner.set(String(id), r.roster_id);
+  }
+  const byId = new Map(pool.map((p) => [p.id, p]));
+  const decorate = (p) => ({
+    id: p.id,
+    name: p.name,
+    pos: p.pos,
+    team: p.team,
+    injury: p.injury ?? null,
+    irEligible: irEligible(p, settings),
+    age: p.age ?? null,
+    exp: p.exp ?? null,
+  });
+  const freeAgents = pool.filter((p) => !owner.has(p.id)).slice(0, limit).map(decorate);
+  const trend = (rows) =>
+    (rows ?? []).map(({ player_id, count }) => {
+      const id = String(player_id);
+      const p = byId.get(id) ?? (players[id] ? { id, ...players[id] } : { id, name: `Player ${id}`, pos: null, team: null });
+      const rid = owner.get(id);
+      return { ...decorate(p), count, rosteredBy: rid != null ? dir?.get(rid)?.team ?? null : null };
+    });
+  return {
+    reserveSlots: Number(settings.reserve_slots) || 0,
+    irRules: irRules(settings),
+    freeAgents,
+    trendingAdds: trend(trending.add),
+    trendingDrops: trend(trending.drop),
+    trendingAt: trending.fetched_at ?? null,
+  };
+}

@@ -10,7 +10,7 @@ It is a static [Astro](https://astro.build/) site. League data is downloaded on 
 Sleeper API ──(daily GitHub Action)──> data/raw/*.json ──(build)──> src/data/site.json ──> Astro pages
 ```
 
-1. **`npm run fetch`** (`scripts/fetch-sleeper.mjs`) downloads the current league and follows `previous_league_id` back through every past season. Finished seasons are cached forever, only weeks that have started are fetched, and the 5 MB player list is downloaded at most once a day and trimmed to the players we use. A normal daily run is a few dozen calls.
+1. **`npm run fetch`** (`scripts/fetch-sleeper.mjs`) downloads the current league and follows `previous_league_id` back through every past season. Finished seasons are cached forever, only weeks that have started are fetched, and the 5 MB player list is downloaded at most once a day and trimmed to the players we use (plus a ranked pool of active players for the waiver wire). Trending adds/drops are 2 small calls per run. A normal daily run is a few dozen calls.
 2. **`npm run stats`** (`scripts/build-stats.mjs`) turns the raw data into `src/data/site.json`: standings, transaction counts, start/sit accuracy and record-book stats. The math lives in `scripts/lib/stats.mjs` and has tests.
 3. **`npm run build`** runs the stats step and builds the pages into `dist/`.
 
@@ -22,6 +22,7 @@ Sleeper API ──(daily GitHub Action)──> data/raw/*.json ──(build)─�
 | `/standings/` | Full standings with the playoff cut line |
 | `/transactions/` | Waivers, free agent pickups, trades and FAAB spent per team |
 | `/start-sit/` | Actual points vs. the best possible lineup each week |
+| `/waivers/` | Best available free agents with IR-eligible badges, plus Sleeper-wide trending adds and drops |
 | `/record-book/` | Champions, all-time standings, single-game and season records |
 | `/seasons/<year>/` | Standings, transactions and start/sit for one season |
 
@@ -36,6 +37,7 @@ Each block on the site is an Astro component in `src/components/` that takes pla
 - **Standings** use Sleeper's own regular-season wins, losses and points. Ties in the standings are broken by points for.
 - **Transactions** count completed waiver claims, free agent adds and trades. A trade counts once for each team in it. Failed claims and commissioner moves are ignored.
 - **Start/sit accuracy** compares each team's actual score with the best lineup it could have set from that week's roster (using Sleeper's `players_points`). Lineup slots are filled from the most restrictive (QB, K…) to the most flexible (FLEX, SUPER_FLEX). The current week is left out until it is fully scored.
+- **Waiver wire** lists players no Chisai team has rostered, ordered by Sleeper's player ranking (`search_rank`). A player is **IR eligible** when the league has IR slots and their injury status is IR or PUP, or a status the league allows on IR (Out, Doubtful, Suspended, etc., from the league's `reserve_allow_*` settings). Sleeper has no public "% rostered" number, so the page shows Sleeper-wide trending adds and drops instead.
 - **Record book** follows each manager's Sleeper user ID across seasons, so records stay with the person when they rename their team. Champions come from the winners bracket.
 
 ## Local development

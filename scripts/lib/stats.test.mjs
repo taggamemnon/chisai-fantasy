@@ -91,3 +91,33 @@ test('bracket results use the p=1 final', () => {
   assert.equal(r.third, 2);
   assert.deepEqual(r.playoffTeams.sort(), [1, 2, 3, 6]);
 });
+
+import { irEligible, waiverWire } from './stats.mjs';
+
+test('IR eligibility follows the league reserve settings', () => {
+  const settings = { reserve_slots: 2, reserve_allow_out: 1 };
+  assert.equal(irEligible({ injury: 'IR' }, settings), true);
+  assert.equal(irEligible({ injury: 'Out' }, settings), true);
+  assert.equal(irEligible({ injury: 'Doubtful' }, settings), false);
+  assert.equal(irEligible({ injury: 'Questionable' }, settings), false);
+  assert.equal(irEligible({ injury: 'IR' }, { reserve_slots: 0 }), false);
+});
+
+test('waiver wire leaves out rostered players and tags trending players', () => {
+  const dir = teamDirectory(rosters, users);
+  const w = waiverWire({
+    pool: [
+      { id: '1', name: 'Taken', pos: 'RB' },
+      { id: '2', name: 'Hurt', pos: 'WR', injury: 'IR' },
+      { id: '3', name: 'Healthy', pos: 'TE' },
+    ],
+    trending: { add: [{ player_id: '1', count: 500 }, { player_id: '9', count: 3 }] },
+    rosters: [{ roster_id: 1, players: ['1'] }],
+    dir,
+    settings: { reserve_slots: 1 },
+  });
+  assert.deepEqual(w.freeAgents.map((p) => p.name), ['Hurt', 'Healthy']);
+  assert.equal(w.freeAgents[0].irEligible, true);
+  assert.equal(w.trendingAdds[0].rosteredBy, 'Ants');
+  assert.equal(w.trendingAdds[1].name, 'Player 9');
+});

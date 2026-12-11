@@ -13,6 +13,7 @@ import {
   startSitAccuracy,
   teamDirectory,
   transactionLeaders,
+  waiverWire,
 } from './lib/stats.mjs';
 
 const TOP = 5;
@@ -185,6 +186,24 @@ async function main() {
   seasons.sort((a, b) => Number(b.season) - Number(a.season));
   const featured = seasons.find((s) => s.weeksPlayed > 0) ?? seasons[0];
 
+  // Waiver wire uses the current league's rosters and IR settings.
+  const currentId = history.seasons[0]?.league_id;
+  const currentDir = path.join(RAW_DIR, 'leagues', currentId ?? '');
+  const currentLeague = await readJson(path.join(currentDir, 'league.json'), {});
+  const currentRosters = await readJson(path.join(currentDir, 'rosters.json'), []);
+  const playersMeta = await readJson(path.join(RAW_DIR, 'players.meta.json'), {});
+  const waivers = {
+    ...waiverWire({
+      pool: await readJson(path.join(RAW_DIR, 'player_pool.json'), []),
+      trending: await readJson(path.join(RAW_DIR, 'trending.json'), {}),
+      rosters: currentRosters,
+      dir: teamDirectory(currentRosters, await readJson(path.join(currentDir, 'users.json'), [])),
+      settings: currentLeague.settings ?? {},
+      players,
+    }),
+    playersAt: playersMeta.fetched_at ?? null,
+  };
+
   const latestNames = new Map();
   for (const s of [...seasons].reverse()) for (const r of s.standings) latestNames.set(r.ownerId, r);
 
@@ -205,6 +224,7 @@ async function main() {
       regularSeasonWinner: s.standings[0] ?? null,
       topScorer: [...s.standings].sort((a, b) => b.pf - a.pf)[0] ?? null,
     })),
+    waivers,
     seasonDetails: seasons.map((s) => ({ ...s, games: undefined })),
     recordBook: {
       allTime: allTime(seasons, latestNames),

@@ -139,7 +139,7 @@ for (const s of seasons) {
   await write(path.join(dir, 'league.json'), {
     league_id: s.id, name: 'Chisai Fantasy League (mock)', season: s.season, status: s.status, previous_league_id: s.prev,
     roster_positions: ROSTER_POSITIONS, total_rosters: 10, avatar: null,
-    settings: { playoff_week_start: PLAYOFF_START, last_scored_leg: s.status === 'complete' ? 17 : CURRENT_WEEK - 1 },
+    settings: { reserve_slots: 2, reserve_allow_out: 1, playoff_week_start: PLAYOFF_START, last_scored_leg: s.status === 'complete' ? 17 : CURRENT_WEEK - 1 },
   });
   await write(path.join(dir, 'users.json'), users);
   await write(path.join(dir, 'rosters.json'), rosters);
@@ -147,6 +147,25 @@ for (const s of seasons) {
   await write(path.join(dir, 'losers_bracket.json'), []);
   await write(path.join(dir, 'meta.json'), { complete: s.status === 'complete', mock: true });
 }
+
+// Player pool for the waiver wire: every mock player plus some free agents, a few of them hurt.
+const INJURIES = [null, null, null, null, 'Questionable', 'Out', 'IR', 'Doubtful', 'PUP'];
+for (let i = 0; i < 60; i++) {
+  const id = String(nextId++);
+  const pos = pick(['QB', 'RB', 'RB', 'WR', 'WR', 'WR', 'TE', 'K']);
+  players[id] = { name: `Free Agent ${id}`, pos, fpos: [pos], team: pick(NFL) };
+}
+const pool = Object.entries(players).map(([id, p], i) => ({
+  id, ...p, injury: pick(INJURIES), status: 'Active', rank: i + 1, age: 22 + Math.floor(rand() * 12), exp: Math.floor(rand() * 10),
+}));
+const ids = Object.keys(players);
+await write(path.join(OUT, 'player_pool.json'), pool);
+await write(path.join(OUT, 'players.meta.json'), { fetched_at: new Date().toISOString() });
+await write(path.join(OUT, 'trending.json'), {
+  fetched_at: new Date().toISOString(),
+  add: Array.from({ length: 10 }, (_, i) => ({ player_id: pick(ids), count: 5000 - i * 400 })),
+  drop: Array.from({ length: 10 }, (_, i) => ({ player_id: pick(ids), count: 3000 - i * 250 })),
+});
 
 await write(path.join(OUT, 'state.json'), { season: '2026', week: CURRENT_WEEK, display_week: CURRENT_WEEK, season_type: 'regular' });
 await write(path.join(OUT, 'players.json'), players);

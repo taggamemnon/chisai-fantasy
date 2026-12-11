@@ -15,10 +15,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { API_BASE, LEAGUE_ID, MAX_WEEK, RAW_DIR } from './lib/config.mjs';
+import { SLOT_ELIGIBILITY } from './lib/stats.mjs';
 
 const FORCE = process.argv.includes('--force');
 const IF_MISSING = process.argv.includes('--if-missing');
-const PLAYERS_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+// 20 hours, so a once-a-day scheduled run is never skipped by a few minutes.
+const PLAYERS_MAX_AGE_MS = 20 * 60 * 60 * 1000;
+const POOL_SIZE = 1200;
+const TRENDING_LIMIT = 25;
 const PAUSE_MS = 150;
 
 let calls = 0;
@@ -146,39 +150,63 @@ async function collectPlayerIds(leagueIds) {
   return ids;
 }
 
-async function updatePlayers(leagueIds) {
+const slimPlayer = (id, p) => ({
+  name: p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || id,
+  pos: p.position ?? null,
+  fpos: p.fantasy_positions ?? (p.position ? [p.position] : []),
+  team: p.team ?? null,
+});
+
+/**
+ * Downloads the full player list (about 5 MB) at most once a day and saves two small files:
+ *   players.json      every player that appears in the league's history (names for old games)
+ *   player_pool.json  active NFL players at positions this league starts, used for the
+ *                     waiver wire page (injury status, rank, age)
+ */
+async function updatePlayers(leagueIds, rosterPositions) {
   const file = path.join(RAW_DIR, 'players.json');
   const metaFile = path.join(RAW_DIR, 'players.meta.json');
   const meta = await readJson(metaFile);
   const age = meta ? Date.now() - Date.parse(meta.fetched_at) : Infinity;
-  const ids = await collectPlayerIds(leagueIds);
-  const existing = (await readJson(file)) ?? {};
-  const missing = [...ids].filter((id) => !existing[id]);
 
   if (!FORCE && age < PLAYERS_MAX_AGE_MS) {
-    console.log(`players: fetched ${Math.round(age / 3600000)}h ago, skipping (${missing.length} unknown ids)`);
-    return;
-  }
-  if (!FORCE && missing.length === 0 && age < 7 * PLAYERS_MAX_AGE_MS) {
-    console.log('players: all players known, skipping');
+    console.log(`players: fetched ${Math.round(age / 3600000)}h ago, skipping`);
     return;
   }
 
   console.log('players: fetching full NFL player list (once a day at most)');
-  const all = await get('/players/nfl');
+  const all = (await get('/players/nfl')) ?? {};
+  const ids = await collectPlayerIds(leagueIds);
   const slim = {};
-  for (const id of ids) {
-    const p = all?.[id];
-    if (!p) continue;
-    slim[id] = {
-      name: p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || id,
-      pos: p.position ?? null,
-      fpos: p.fantasy_positions ?? (p.position ? [p.position] : []),
-      team: p.team ?? null,
-    };
-  }
+  for (const id of ids) if (all[id]) slim[id] = slimPlayer(id, all[id]);
+
+  const positions = new Set(rosterPositions.flatMap((s) => SLOT_ELIGIBILITY[s] ?? [s]));
+  const pool = Object.entries(all)
+    .filter(([, p]) => p.active && p.team && (p.fantasy_positions ?? [p.position]).some((x) => positions.has(x)))
+    .map(([id, p]) => ({
+      id,
+      ...slimPlayer(id, p),
+      injury: p.injury_status ?? null,
+      status: p.status ?? null,
+      rank: p.search_rank ?? null,
+      age: p.age ?? null,
+      exp: p.years_exp ?? null,
+    }))
+    .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9))
+    .slice(0, POOL_SIZE);
+
   await writeJson(file, slim);
-  await writeJson(metaFile, { fetched_at: new Date().toISOString(), count: Object.keys(slim).length });
+  await writeJson(path.join(RAW_DIR, 'player_pool.json'), pool);
+  await writeJson(metaFile, { fetched_at: new Date().toISOString(), count: Object.keys(slim).length, pool: pool.length });
+}
+
+/** Most added and dropped players across all of Sleeper in the last 24 hours (2 small calls). */
+async function updateTrending() {
+  const out = { fetched_at: new Date().toISOString(), lookback_hours: 24 };
+  for (const type of ['add', 'drop']) {
+    out[type] = (await get(`/players/nfl/trending/${type}?lookback_hours=24&limit=${TRENDING_LIMIT}`)) ?? [];
+  }
+  await writeJson(path.join(RAW_DIR, 'trending.json'), out);
 }
 
 async function main() {
@@ -190,11 +218,13 @@ async function main() {
   await writeJson(path.join(RAW_DIR, 'state.json'), state);
 
   const chain = [];
+  let rosterPositions = [];
   const seen = new Set();
   let id = LEAGUE_ID;
   while (id && id !== '0' && !seen.has(id)) {
     seen.add(id);
     const league = await fetchLeague(id, state);
+    if (!chain.length) rosterPositions = league.roster_positions ?? [];
     chain.push({ league_id: id, season: league.season, name: league.name });
     id = league.previous_league_id;
   }
@@ -204,7 +234,8 @@ async function main() {
     fetched_at: new Date().toISOString(),
   });
 
-  await updatePlayers(chain.map((c) => c.league_id));
+  await updatePlayers(chain.map((c) => c.league_id), rosterPositions);
+  await updateTrending();
   console.log(`Done. ${chain.length} season(s), ${calls} API call(s).`);
 }
 
