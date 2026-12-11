@@ -1,0 +1,16 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SeasonView from '../../../components/SeasonView.astro';
+import { site } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return (site.seasonDetails ?? []).map((s: any) => ({ params: { season: s.season }, props: { season: s } }));
+}
+const { season } = Astro.props;
+---
+
+<Layout title={`${season.season} season`}>
+  <h1>{season.season} season</h1>
+  <p class="lede">{season.status === 'complete' ? 'Final results.' : `In progress, through week ${season.lastWeek}.`}</p>
+  <SeasonView season={season} />
+</Layout>

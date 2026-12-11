@@ -1,0 +1,66 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AllTimeTable from '../../components/AllTimeTable.astro';
+import ChampionsList from '../../components/ChampionsList.astro';
+import RecordList from '../../components/RecordList.astro';
+import { fmt, record, site } from '../../lib/site';
+
+const rb = site.recordBook ?? { allTime: [], games: {}, seasons: {} };
+const g = rb.games ?? {};
+const s = rb.seasons ?? {};
+const when = (x: any) => `${x.season} week ${x.week}${x.playoffs ? ' (playoffs)' : ''}`;
+const seasonsCovered = (site.seasons ?? []).map((x: any) => x.season).sort();
+const span = seasonsCovered.length > 1 ? `${seasonsCovered[0]}–${seasonsCovered.at(-1)}` : seasonsCovered[0];
+---
+
+<Layout title="Record book">
+  <h1>Record book</h1>
+  <p class="lede">
+    All-time totals and league records for every Chisai season on Sleeper ({span}). Records follow the manager, not the
+    team name, so they carry over when someone renames their team.
+  </p>
+
+  <section class="card">
+    <h2>Champions</h2>
+    <ChampionsList seasons={site.seasons} />
+  </section>
+
+  <section class="card">
+    <h2>All-time standings</h2>
+    <p class="muted small">Regular-season record and points. Titles and playoff trips come from the winners bracket.</p>
+    <AllTimeTable rows={rb.allTime} />
+  </section>
+
+  <h2>Single-game records</h2>
+  <div class="grid">
+    <RecordList
+      title="Highest score"
+      items={(g.highestScore ?? []).map((x: any) => ({ who: x.team, detail: `${when(x)} vs ${x.opponent}`, value: fmt(x.points) }))}
+    />
+    <RecordList
+      title="Lowest score (regular season)"
+      items={(g.lowestScore ?? []).map((x: any) => ({ who: x.team, detail: `${when(x)} vs ${x.opponent}`, value: fmt(x.points) }))}
+    />
+    <RecordList
+      title="Biggest blowout"
+      items={(g.biggestBlowout ?? []).map((x: any) => ({ who: `${x.winner} over ${x.loser}`, detail: `${when(x)}, ${fmt(x.winnerPoints)}–${fmt(x.loserPoints)}`, value: `+${fmt(x.margin)}` }))}
+    />
+    <RecordList
+      title="Closest game"
+      items={(g.closestGame ?? []).map((x: any) => ({ who: `${x.winner} over ${x.loser}`, detail: `${when(x)}, ${fmt(x.winnerPoints)}–${fmt(x.loserPoints)}`, value: `+${fmt(x.margin)}` }))}
+    />
+    <RecordList
+      title="Highest combined score"
+      items={(g.highestCombined ?? []).map((x: any) => ({ who: `${x.winner} vs ${x.loser}`, detail: when(x), value: fmt(x.combined) }))}
+    />
+  </div>
+
+  <h2 style="margin-top:1.5rem">Season records</h2>
+  <div class="grid">
+    <RecordList title="Most points in a season" items={(s.mostPoints ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: fmt(x.pf) }))} />
+    <RecordList title="Fewest points in a season" items={(s.fewestPoints ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: fmt(x.pf) }))} />
+    <RecordList title="Best record" items={(s.bestRecord ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: record(x) }))} />
+    <RecordList title="Most transactions in a season" items={(s.mostTransactions ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: String(x.transactions) }))} />
+    <RecordList title="Best start/sit accuracy" items={(s.bestStartSit ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: `${fmt(x.accuracy, 1)}%` }))} />
+  </div>
+</Layout>

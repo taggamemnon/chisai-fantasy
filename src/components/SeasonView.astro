@@ -1,0 +1,32 @@
+---
+// Everything about one season: standings, transactions and start/sit accuracy.
+import Standings from './Standings.astro';
+import TransactionLeaders from './TransactionLeaders.astro';
+import StartSitAccuracy from './StartSitAccuracy.astro';
+
+interface Props {
+  season: any;
+}
+const { season: s } = Astro.props;
+---
+
+{
+  s.champion && (
+    <section class="card trophy">
+      <strong>🏆 {s.champion.team}</strong> <span class="muted">({s.champion.manager})</span> won the {s.season} title
+      {s.runnerUp && <>, beating {s.runnerUp.team} in the final</>}.
+    </section>
+  )
+}
+<section class="card">
+  <h2>Standings</h2>
+  <Standings rows={s.standings} playoffSpots={s.playoffSpots} />
+</section>
+<section class="card">
+  <h2>Transactions</h2>
+  <TransactionLeaders rows={s.transactions} />
+</section>
+<section class="card">
+  <h2>Start/sit accuracy</h2>
+  <StartSitAccuracy rows={s.startSit} />
+</section>

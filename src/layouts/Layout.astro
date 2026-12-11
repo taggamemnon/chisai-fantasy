@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import { asset, site, url } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const leagueName = site.league?.name ?? 'Chisai Fantasy Football';
+const pageTitle = title ? `${title} · ${leagueName}` : leagueName;
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/standings/', label: 'Standings' },
+  { href: '/transactions/', label: 'Transactions' },
+  { href: '/start-sit/', label: 'Start/Sit' },
+  { href: '/record-book/', label: 'Record Book' },
+];
+const current = Astro.url.pathname;
+const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description ?? `Standings, stats and records for ${leagueName}.`} />
+    <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url('/')}>
+          <span class="brand-mark" aria-hidden="true">🏈</span>
+          <span>{leagueName}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={url(item.href)} aria-current={current === url(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      {
+        site.empty ? (
+          <div class="card notice">
+            <h1>No league data yet</h1>
+            <p>
+              Run <code>npm run fetch</code> (or the "Update Sleeper data" workflow on GitHub) to download the league from
+              Sleeper, then rebuild the site.
+            </p>
+          </div>
+        ) : (
+          <slot />
+        )
+      }
+    </main>
+
+    <footer class="site-footer wrap">
+      <p>
+        Data from the <a href="https://docs.sleeper.com/">Sleeper API</a>
+        {updated && <>, last updated <time datetime={updated.toISOString()}>{updated.toUTCString().replace(' GMT', ' UTC')}</time></>}.
+      </p>
+    </footer>
+  </body>
+</html>

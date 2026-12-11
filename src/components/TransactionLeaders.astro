@@ -1,0 +1,41 @@
+---
+// Who has made the most moves: waivers, free agent pickups and trades.
+import TeamCell from './TeamCell.astro';
+
+interface Props {
+  rows: any[];
+  limit?: number;
+}
+const { rows = [], limit } = Astro.props;
+const shown = limit ? rows.slice(0, limit) : rows;
+const hasFaab = rows.some((r) => r.faabSpent > 0);
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th class="num">Total</th>
+        {!limit && <th class="num">Waivers</th>}
+        {!limit && <th class="num">Free agents</th>}
+        <th class="num">Trades</th>
+        {!limit && hasFaab && <th class="num">FAAB spent</th>}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        shown.map((r) => (
+          <tr>
+            <td><TeamCell team={r.team} manager={r.manager} avatar={r.avatar} /></td>
+            <td class="num"><strong>{r.total}</strong></td>
+            {!limit && <td class="num">{r.waivers}</td>}
+            {!limit && <td class="num">{r.freeAgents}</td>}
+            <td class="num">{r.trades}</td>
+            {!limit && hasFaab && <td class="num">${r.faabSpent}</td>}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

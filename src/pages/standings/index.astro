@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Standings from '../../components/Standings.astro';
+import { site, url } from '../../lib/site';
+
+const f = site.featured ?? {};
+---
+
+<Layout title="Standings">
+  <h1>{f.season} standings</h1>
+  <p class="lede">
+    Regular-season record, points for (PF) and points against (PA). Ties are broken by points for, the same way Sleeper does
+    it by default.{f.playoffSpots && ' The dashed line marks the playoff cut.'}
+  </p>
+  <section class="card">
+    <Standings rows={f.standings} playoffSpots={f.playoffSpots} />
+  </section>
+  <section class="card">
+    <h2>Past seasons</h2>
+    <ul class="season-links">
+      {(site.seasons ?? []).map((s: any) => <li><a href={url(`/seasons/${s.season}/`)}>{s.season}</a></li>)}
+    </ul>
+  </section>
+</Layout>

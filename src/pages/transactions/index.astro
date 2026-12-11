@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TransactionLeaders from '../../components/TransactionLeaders.astro';
+import { site } from '../../lib/site';
+
+const f = site.featured ?? {};
+---
+
+<Layout title="Transactions">
+  <h1>Who made the most moves?</h1>
+  <p class="lede">
+    Completed waiver claims, free agent pickups and trades in {f.season}. A trade counts once for each team in it. Failed
+    waiver claims and commissioner moves are not counted.
+  </p>
+  <section class="card">
+    <TransactionLeaders rows={f.transactions} />
+  </section>
+</Layout>

@@ -1,0 +1,93 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { bracketResults, games, optimalLineup, standings, teamDirectory, transactionLeaders } from './stats.mjs';
+
+const players = {
+  q1: { fpos: ['QB'] }, q2: { fpos: ['QB'] },
+  r1: { fpos: ['RB'] }, r2: { fpos: ['RB'] }, r3: { fpos: ['RB'] },
+  w1: { fpos: ['WR'] }, w2: { fpos: ['WR'] },
+  t1: { fpos: ['TE'] },
+};
+
+test('optimal lineup fills fixed slots before flex slots', () => {
+  const positions = ['QB', 'RB', 'WR', 'TE', 'FLEX', 'SUPER_FLEX', 'BN', 'BN'];
+  const points = { q1: 20, q2: 25, r1: 10, r2: 30, r3: 2, w1: 5, w2: 8, t1: 1 };
+  const { total, lineup } = optimalLineup(positions, points, players);
+  // QB q2 25, RB r2 30, WR w2 8, TE t1 1, FLEX r1 10, SUPER_FLEX q1 20
+  assert.equal(total, 94);
+  assert.equal(lineup.length, 6);
+});
+
+test('team defenses are recognised by their team code', () => {
+  const { total } = optimalLineup(['DEF'], { KC: 12 }, {});
+  assert.equal(total, 12);
+});
+
+test('empty slots are skipped when no player fits', () => {
+  const { total } = optimalLineup(['QB', 'K'], { q1: 10 }, players);
+  assert.equal(total, 10);
+});
+
+const users = [{ user_id: 'a', display_name: 'Ann', metadata: { team_name: 'Ants' } }, { user_id: 'b', display_name: 'Bo' }];
+const rosters = [
+  { roster_id: 1, owner_id: 'a', settings: { wins: 5, losses: 2, ties: 0, fpts: 800, fpts_decimal: 50 } },
+  { roster_id: 2, owner_id: 'b', settings: { wins: 5, losses: 2, ties: 0, fpts: 900, fpts_decimal: 0 } },
+];
+
+test('standings sort by wins then points for', () => {
+  const dir = teamDirectory(rosters, users);
+  const rows = standings(rosters, dir);
+  assert.equal(rows[0].manager, 'Bo');
+  assert.equal(rows[0].team, 'Bo');
+  assert.equal(rows[1].pf, 800.5);
+  assert.equal(rows[1].team, 'Ants');
+});
+
+test('transactions count only completed moves, trades count for both sides', () => {
+  const dir = teamDirectory(rosters, users);
+  const rows = transactionLeaders(
+    [
+      { type: 'waiver', status: 'complete', roster_ids: [1], adds: { x: 1 }, settings: { waiver_bid: 7 } },
+      { type: 'waiver', status: 'failed', roster_ids: [1], adds: { y: 1 } },
+      { type: 'free_agent', status: 'complete', roster_ids: [2], adds: { z: 2 } },
+      { type: 'trade', status: 'complete', roster_ids: [1, 2] },
+      { type: 'commissioner', status: 'complete', roster_ids: [2] },
+    ],
+    dir,
+  );
+  const ann = rows.find((r) => r.manager === 'Ann');
+  const bo = rows.find((r) => r.manager === 'Bo');
+  assert.deepEqual([ann.total, ann.waivers, ann.trades, ann.faabSpent], [2, 1, 1, 7]);
+  assert.deepEqual([bo.total, bo.freeAgents, bo.trades], [2, 1, 1]);
+});
+
+test('games pair matchups and skip unplayed or bye rows', () => {
+  const g = games(
+    {
+      1: [
+        { roster_id: 1, matchup_id: 1, points: 100 },
+        { roster_id: 2, matchup_id: 1, points: 90 },
+        { roster_id: 3, matchup_id: null, points: 50 },
+      ],
+      2: [
+        { roster_id: 1, matchup_id: 1, points: 0 },
+        { roster_id: 2, matchup_id: 1, points: 0 },
+      ],
+    },
+    15,
+  );
+  assert.equal(g.length, 1);
+  assert.equal(g[0].playoffs, false);
+});
+
+test('bracket results use the p=1 final', () => {
+  const r = bracketResults([
+    { r: 1, m: 1, t1: 3, t2: 6, w: 3, l: 6 },
+    { r: 2, m: 3, t1: 1, t2: 3, w: 1, l: 3, p: 1 },
+    { r: 2, m: 4, t1: 6, t2: 2, w: 2, l: 6, p: 3 },
+  ]);
+  assert.equal(r.champion, 1);
+  assert.equal(r.runnerUp, 3);
+  assert.equal(r.third, 2);
+  assert.deepEqual(r.playoffTeams.sort(), [1, 2, 3, 6]);
+});

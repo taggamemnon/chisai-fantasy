@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StartSitAccuracy from '../../components/StartSitAccuracy.astro';
+import { site } from '../../lib/site';
+
+const f = site.featured ?? {};
+---
+
+<Layout title="Start/sit accuracy">
+  <h1>Start/sit accuracy</h1>
+  <p class="lede">
+    Each week we work out the best lineup a manager could have started from the players on their roster that week, then
+    compare it with the points their actual starters scored. 100% means a perfect lineup. "Left on bench" is the total
+    points the better lineup would have added. Covers {f.weeksPlayed} scored week{f.weeksPlayed === 1 ? '' : 's'} of {f.season}.
+  </p>
+  <section class="card">
+    <StartSitAccuracy rows={f.startSit} />
+  </section>
+</Layout>
