@@ -1,3 +1,8 @@
+/* Mirza for page titles, to match the "Chīsai" lettering on chisaisushiclub.com. */
+@import '@fontsource/mirza/latin-700.css';
+@import '@fontsource/mirza/latin-ext-700.css';
+@import './palette.css';
+
 :root {
   color-scheme: light dark;
   --bg: #f4f6fa;
@@ -43,7 +48,7 @@ a { color: var(--accent); }
 .site-header nav a[aria-current='page'] { background: rgb(255 255 255 / 0.15); opacity: 1; }
 
 main { padding-block: 1.5rem 2rem; }
-h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 0.25rem; }
+h1 { font-family: 'Mirza', Georgia, serif; font-weight: 700; font-size: clamp(1.9rem, 3.5vw, 2.6rem); line-height: 1.15; margin: 0 0 0.25rem; }
 h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
 h3 { font-size: 1rem; margin: 0 0 0.5rem; }
 .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 70ch; }
@@ -62,6 +67,18 @@ th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; colo
 td.num, th.num { text-align: right; }
 tbody tr:last-child td { border-bottom: 0; }
 tr.cutoff td { border-bottom: 2px dashed var(--accent); }
+.rank { color: var(--muted); }
+
+/* Phone-friendly tables, opt in per cell:
+   .pin  keeps the team or player column in place while the rest scrolls sideways
+   .lo   low-priority column, hidden under 480px so the key numbers fit on an iPhone mini */
+th.pin, td.pin { position: sticky; left: -0.25rem; z-index: 1; background: var(--card); }
+@media (max-width: 480px) {
+  .lo { display: none; }
+  table { font-size: 0.9375rem; }
+  td.pin { white-space: normal; min-width: 7.5rem; max-width: 12rem; line-height: 1.25; }
+  .team img, .team .avatar-fallback { width: 26px; height: 26px; }
+}
 
 .team { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
 .team img, .team .avatar-fallback { width: 30px; height: 30px; border-radius: 50%; flex: none; object-fit: cover; }

@@ -18,6 +18,7 @@
     "node": ">=22.23.4"
   },
   "dependencies": {
+    "@fontsource/mirza": "^5.3.1",
     "astro": "~7.4.14"
   }
 }
