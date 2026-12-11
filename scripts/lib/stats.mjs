@@ -304,8 +304,8 @@ export function waiverWire({ pool = [], trending = {}, research = null, rosters 
     reserveSlots: Number(settings.reserve_slots) || 0,
     irRules: irRules(settings),
     freeAgents,
-    trendingAdds: trend(trending.add),
-    trendingDrops: trend(trending.drop),
+    // Only players nobody in Chisai has, since those are the ones you can pick up.
+    trendingAdds: trend(trending.add).filter((p) => !p.rosteredBy).slice(0, 25),
     trendingAt: trending.fetched_at ?? null,
     hasResearch,
     researchAt: hasResearch ? research.fetched_at ?? null : null,

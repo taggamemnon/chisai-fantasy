@@ -22,7 +22,8 @@ const IF_MISSING = process.argv.includes('--if-missing');
 // 20 hours, so a once-a-day scheduled run is never skipped by a few minutes.
 const PLAYERS_MAX_AGE_MS = 20 * 60 * 60 * 1000;
 const POOL_SIZE = 1200;
-const TRENDING_LIMIT = 25;
+// Fetch extra, since players already rostered in Chisai are filtered out on the page.
+const TRENDING_LIMIT = 50;
 const PAUSE_MS = 150;
 
 let calls = 0;
@@ -200,12 +201,10 @@ async function updatePlayers(leagueIds, rosterPositions) {
   await writeJson(metaFile, { fetched_at: new Date().toISOString(), count: Object.keys(slim).length, pool: pool.length });
 }
 
-/** Most added and dropped players across all of Sleeper in the last 24 hours (2 small calls). */
+/** Most added players across all of Sleeper in the last 24 hours (1 small call). */
 async function updateTrending() {
   const out = { fetched_at: new Date().toISOString(), lookback_hours: 24 };
-  for (const type of ['add', 'drop']) {
-    out[type] = (await get(`/players/nfl/trending/${type}?lookback_hours=24&limit=${TRENDING_LIMIT}`)) ?? [];
-  }
+  out.add = (await get(`/players/nfl/trending/add?lookback_hours=24&limit=${TRENDING_LIMIT}`)) ?? [];
   await writeJson(path.join(RAW_DIR, 'trending.json'), out);
 }
 

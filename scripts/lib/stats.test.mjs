@@ -103,7 +103,7 @@ test('IR eligibility follows the league reserve settings', () => {
   assert.equal(irEligible({ injury: 'IR' }, { reserve_slots: 0 }), false);
 });
 
-test('waiver wire leaves out rostered players and tags trending players', () => {
+test('waiver wire leaves out rostered players, including from trending adds', () => {
   const dir = teamDirectory(rosters, users);
   const w = waiverWire({
     pool: [
@@ -118,8 +118,8 @@ test('waiver wire leaves out rostered players and tags trending players', () => 
   });
   assert.deepEqual(w.freeAgents.map((p) => p.name), ['Hurt', 'Healthy']);
   assert.equal(w.freeAgents[0].irEligible, true);
-  assert.equal(w.trendingAdds[0].rosteredBy, 'Ants');
-  assert.equal(w.trendingAdds[1].name, 'Player 9');
+  // Player 1 is on a Chisai roster, so only the free agent is listed.
+  assert.deepEqual(w.trendingAdds.map((p) => p.name), ['Player 9']);
 });
 
 test('waiver wire sorts by % rostered when research data is present', () => {

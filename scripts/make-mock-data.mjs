@@ -164,7 +164,6 @@ await write(path.join(OUT, 'players.meta.json'), { fetched_at: new Date().toISOS
 await write(path.join(OUT, 'trending.json'), {
   fetched_at: new Date().toISOString(),
   add: Array.from({ length: 10 }, (_, i) => ({ player_id: pick(ids), count: 5000 - i * 400 })),
-  drop: Array.from({ length: 10 }, (_, i) => ({ player_id: pick(ids), count: 3000 - i * 250 })),
 });
 
 const research = {};
