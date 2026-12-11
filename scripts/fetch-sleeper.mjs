@@ -21,7 +21,6 @@ const FORCE = process.argv.includes('--force');
 const IF_MISSING = process.argv.includes('--if-missing');
 // 20 hours, so a once-a-day scheduled run is never skipped by a few minutes.
 const PLAYERS_MAX_AGE_MS = 20 * 60 * 60 * 1000;
-const POOL_SIZE = 1200;
 // Fetch extra, since players already rostered in Chisai are filtered out on the page.
 const TRENDING_LIMIT = 50;
 const PAUSE_MS = 150;
@@ -181,9 +180,13 @@ async function updatePlayers(leagueIds, rosterPositions) {
   const slim = {};
   for (const id of ids) if (all[id]) slim[id] = slimPlayer(id, all[id]);
 
+  // Keep every active player at a position Chisai starts (a few thousand), plus anyone currently
+  // trending, so trending players always have names even on days the list isn't re-downloaded.
   const positions = new Set(rosterPositions.flatMap((s) => SLOT_ELIGIBILITY[s] ?? [s]));
+  const trending = (await readJson(path.join(RAW_DIR, 'trending.json'))) ?? {};
+  const trendingIds = new Set((trending.add ?? []).map((t) => String(t.player_id)));
   const pool = Object.entries(all)
-    .filter(([, p]) => p.active && p.team && (p.fantasy_positions ?? [p.position]).some((x) => positions.has(x)))
+    .filter(([id, p]) => trendingIds.has(id) || (p.active && p.team && (p.fantasy_positions ?? [p.position]).some((x) => positions.has(x))))
     .map(([id, p]) => ({
       id,
       ...slimPlayer(id, p),
@@ -193,8 +196,7 @@ async function updatePlayers(leagueIds, rosterPositions) {
       age: p.age ?? null,
       exp: p.years_exp ?? null,
     }))
-    .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9))
-    .slice(0, POOL_SIZE);
+    .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
 
   await writeJson(file, slim);
   await writeJson(path.join(RAW_DIR, 'player_pool.json'), pool);
@@ -278,8 +280,8 @@ async function main() {
     fetched_at: new Date().toISOString(),
   });
 
-  await updatePlayers(chain.map((c) => c.league_id), rosterPositions);
   await updateTrending();
+  await updatePlayers(chain.map((c) => c.league_id), rosterPositions);
   await updateResearch(state);
   console.log(`Done. ${chain.length} season(s), ${calls} API call(s).`);
 }
