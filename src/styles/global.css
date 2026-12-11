@@ -122,3 +122,24 @@ td.status-cell .badge { margin-block: 0.1rem; }
   th, td { padding-inline: 0.35rem; }
   .card { padding-inline: 0.8rem; }
 }
+
+/* Transaction log: one compact block per move, so it reads on an iPhone mini without sideways scroll. */
+#tx-team { font: inherit; font-size: 0.9rem; padding: 0.25rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: inherit; max-width: 100%; }
+.tx-log { list-style: none; padding: 0; margin: 0; }
+.tx-log > li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.tx-log > li:last-child { border-bottom: 0; }
+.tx-log > li[hidden] { display: none; }
+.tx-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.85rem; margin-bottom: 0.2rem; }
+.tx-meta .badge { margin-right: 0; }
+.badge.tx-waiver { background: var(--accent-soft); color: var(--accent); }
+.badge.tx-free_agent { background: #e7f5ea; color: #1d6b34; }
+.badge.tx-trade { background: #fff4dc; color: #8a5a00; }
+@media (prefers-color-scheme: dark) {
+  .badge.tx-free_agent { background: #173a22; color: #9fe0b1; }
+  .badge.tx-trade { background: #3d2f10; color: #f3cf7a; }
+}
+.tx-side { display: flex; flex-direction: column; font-size: 0.92rem; line-height: 1.35; overflow-wrap: anywhere; }
+.tx-side + .tx-side { margin-top: 0.35rem; }
+.tx-add > span:first-child { color: #1d8a43; font-weight: 700; }
+.tx-drop { color: var(--muted); }
+.tx-drop > span:first-child { color: #c23b3b; font-weight: 700; }

@@ -140,6 +140,54 @@ export function transactionLeaders(transactions, dir) {
 }
 
 /**
+ * Every completed move in a season, newest first, with player names filled in.
+ * Each move lists the teams in it and what each one added and dropped. For a trade,
+ * "adds" is what that team received (players and draft picks) and "drops" what it sent away.
+ */
+export function transactionLog(transactions, dir, players = {}) {
+  const label = (id) => {
+    const p = players?.[id];
+    if (!p) return /^[A-Z]{2,3}$/.test(String(id)) ? `${id} D/ST` : `Player ${id}`;
+    const meta = [p.pos, p.team].filter(Boolean).join(', ');
+    return meta ? `${p.name} (${meta})` : p.name;
+  };
+  const out = [];
+  for (const tx of transactions) {
+    if (tx.status !== 'complete') continue;
+    if (!['waiver', 'free_agent', 'trade'].includes(tx.type)) continue;
+    const rids = tx.type === 'trade' ? tx.roster_ids ?? [] : (tx.roster_ids ?? []).slice(0, 1);
+    const sides = rids
+      .map((rid) => {
+        const t = dir.get(rid);
+        if (!t) return null;
+        const adds = Object.entries(tx.adds ?? {}).filter(([, r]) => r === rid).map(([id]) => label(id));
+        const drops = Object.entries(tx.drops ?? {}).filter(([, r]) => r === rid).map(([id]) => label(id));
+        for (const pk of tx.draft_picks ?? []) {
+          const name = `${pk.season} round ${pk.round} pick`;
+          if (pk.owner_id === rid) adds.push(name);
+          if (pk.previous_owner_id === rid) drops.push(name);
+        }
+        for (const b of tx.waiver_budget ?? []) {
+          if (b.receiver === rid) adds.push(`$${b.amount} FAAB`);
+          if (b.sender === rid) drops.push(`$${b.amount} FAAB`);
+        }
+        return { rosterId: rid, team: t.team, manager: t.manager, avatar: t.avatar ?? null, adds, drops };
+      })
+      .filter(Boolean);
+    if (!sides.length) continue;
+    out.push({
+      id: tx.transaction_id ?? null,
+      type: tx.type,
+      week: Number(tx.leg) || null,
+      at: Number(tx.status_updated ?? tx.created) || null,
+      faab: tx.type === 'waiver' && tx.settings?.waiver_bid != null ? Number(tx.settings.waiver_bid) : null,
+      sides,
+    });
+  }
+  return out.sort((a, b) => (b.at ?? 0) - (a.at ?? 0) || (b.week ?? 0) - (a.week ?? 0));
+}
+
+/**
  * Pair up each week's matchups into games.
  * matchupsByWeek: { [week]: matchup[] }. Returns one entry per game.
  */
