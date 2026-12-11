@@ -64,7 +64,12 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
         <label><input type="radio" name="pos" value="" checked /> All</label>
         {positions.map((p: any) => <label><input type="radio" name="pos" value={p} /> {p}</label>)}
       </fieldset>
-      <label class="ir-toggle"><input type="checkbox" name="ir" /> IR eligible only</label>
+      <fieldset>
+        <legend class="visually-hidden">IR</legend>
+        <label><input type="radio" name="ir" value="" checked /> Any status</label>
+        <label title="Players who can go in an open IR slot"><input type="radio" name="ir" value="only" /> IR ✓ only</label>
+        <label title="Hide IR-eligible players, so only players who can play are listed"><input type="radio" name="ir" value="none" /> No IR</label>
+      </fieldset>
     </form>
     <div id="fa-table">
       <PlayerTable rows={w.freeAgents} filterable />
@@ -94,8 +99,9 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
   const render = () => {
     const data = form ? new FormData(form) : new Map();
     const pos = String(data.get('pos') ?? '');
-    const irOnly = data.get('ir') === 'on';
-    const matches = rows.filter((row) => (!pos || row.dataset.pos === pos) && (!irOnly || row.dataset.ir === 'true'));
+    const ir = String(data.get('ir') ?? '');
+    const irOk = (row) => !ir || (ir === 'only' ? row.dataset.ir === 'true' : row.dataset.ir !== 'true');
+    const matches = rows.filter((row) => (!pos || row.dataset.pos === pos) && irOk(row));
     const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
     page = Math.min(Math.max(0, page), pages - 1);
     const visible = new Set(matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE));
