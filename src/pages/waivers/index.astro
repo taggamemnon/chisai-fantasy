@@ -70,6 +70,11 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
       <PlayerTable rows={w.freeAgents} filterable />
     </div>
     <p class="muted small" id="fa-empty" hidden>No free agents match these filters.</p>
+    <nav class="pager" id="fa-pager" aria-label="Free agent pages" hidden>
+      <button type="button" data-step="-1">‹ Previous</button>
+      <span id="fa-page-label" aria-live="polite"></span>
+      <button type="button" data-step="1">Next ›</button>
+    </nav>
   </section>
 
   <p class="muted small">
@@ -79,22 +84,41 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
 
   <script is:inline>
   (() => {
+  const PAGE_SIZE = 20;
   const form = document.getElementById('fa-filters');
   const empty = document.getElementById('fa-empty');
-  const apply = () => {
-    if (!form) return;
-    const data = new FormData(form);
+  const pager = document.getElementById('fa-pager');
+  const label = document.getElementById('fa-page-label');
+  const rows = [...document.querySelectorAll('#fa-table tbody tr')];
+  let page = 0;
+  const render = () => {
+    const data = form ? new FormData(form) : new Map();
     const pos = String(data.get('pos') ?? '');
     const irOnly = data.get('ir') === 'on';
-    let shown = 0;
-    document.querySelectorAll('#fa-table tbody tr').forEach((row) => {
-      const ok = (!pos || row.dataset.pos === pos) && (!irOnly || row.dataset.ir === 'true');
-      row.hidden = !ok;
-      if (ok) shown++;
-    });
-    if (empty) empty.hidden = shown > 0;
+    const matches = rows.filter((row) => (!pos || row.dataset.pos === pos) && (!irOnly || row.dataset.ir === 'true'));
+    const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+    page = Math.min(Math.max(0, page), pages - 1);
+    const visible = new Set(matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE));
+    rows.forEach((row) => { row.hidden = !visible.has(row); });
+    if (empty) empty.hidden = matches.length > 0;
+    if (pager) {
+      pager.hidden = pages < 2;
+      const first = page * PAGE_SIZE + 1;
+      const last = Math.min(matches.length, (page + 1) * PAGE_SIZE);
+      label.textContent = `${first}–${last} of ${matches.length}`;
+      pager.querySelector('[data-step="-1"]').disabled = page === 0;
+      pager.querySelector('[data-step="1"]').disabled = page >= pages - 1;
+    }
   };
-  form?.addEventListener('change', apply);
+  form?.addEventListener('change', () => { page = 0; render(); });
+  pager?.addEventListener('click', (e) => {
+    const step = Number(e.target.closest('button')?.dataset.step);
+    if (!step) return;
+    page += step;
+    render();
+    document.getElementById('fa-filters')?.scrollIntoView({ block: 'nearest' });
+  });
+  render();
   document.getElementById('show-off-league')?.addEventListener('change', (e) => {
     document.querySelectorAll('#trending-table tr[data-off-league]').forEach((row) => {
       row.hidden = !e.target.checked;

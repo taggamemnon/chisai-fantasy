@@ -264,7 +264,7 @@ export function irEligible(player, settings) {
  * Waiver wire: the best players nobody in the league has rostered, and what is trending
  * across all of Sleeper. pool is sorted by Sleeper's search rank (most relevant first).
  */
-export function waiverWire({ pool = [], trending = {}, research = null, rosters = [], dir, settings = {}, players = {}, rosterPositions = [], limit = 200 }) {
+export function waiverWire({ pool = [], trending = {}, research = null, rosters = [], dir, settings = {}, players = {}, rosterPositions = [], limit = 100 }) {
   // Positions this league can start. Others (e.g. K in a league without kickers) are flagged so
   // the page can hide them by default.
   const leaguePositions = new Set(rosterPositions.flatMap((s) => SLOT_ELIGIBILITY[s] ?? []));
