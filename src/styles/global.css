@@ -92,7 +92,7 @@ tr.cutoff td { border-bottom: 2px dashed var(--accent); }
 
 .site-footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 2rem; }
 
-.badge { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-right: 0.25rem; }
+.badge { white-space: nowrap; display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-right: 0.25rem; }
 .badge.injury { background: #fde8e8; color: #a12222; }
 .badge.ir { background: var(--accent-soft); color: var(--accent); }
 .badge.free { background: #fff4dc; color: #8a5a00; }
@@ -113,3 +113,12 @@ tr.cutoff td { border-bottom: 2px dashed var(--accent); }
 .pager button { font: inherit; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; }
 .pager button:disabled { color: var(--muted); cursor: default; opacity: 0.6; }
 .pager[hidden] { display: none; }
+
+/* Player tables stay readable on small phones: status badges wrap instead of pushing columns off screen. */
+td.status-cell, td.player-cell { white-space: normal; }
+td.player-cell { min-width: 6.5rem; }
+td.status-cell .badge { margin-block: 0.1rem; }
+@media (max-width: 420px) {
+  th, td { padding-inline: 0.35rem; }
+  .card { padding-inline: 0.8rem; }
+}

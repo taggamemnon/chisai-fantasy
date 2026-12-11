@@ -21,7 +21,7 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
     {
       w.reserveSlots ? (
         <>
-          Chisai has {w.reserveSlots} IR slot{w.reserveSlots === 1 ? '' : 's'}. Players marked <span class="badge ir">IR eligible</span>
+          Chisai has {w.reserveSlots} IR slot{w.reserveSlots === 1 ? '' : 's'}. Players marked <span class="badge ir">IR ✓</span>
           can go in one right now. This league allows: {w.irRules.join(', ')}.
         </>
       ) : (
@@ -84,7 +84,7 @@ const asOf = (iso: string | null) => (iso ? new Date(iso).toUTCString().replace(
 
   <script is:inline>
   (() => {
-  const PAGE_SIZE = 20;
+  const PAGE_SIZE = 12;
   const form = document.getElementById('fa-filters');
   const empty = document.getElementById('fa-empty');
   const pager = document.getElementById('fa-pager');

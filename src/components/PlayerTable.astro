@@ -12,6 +12,11 @@ interface Props {
 const { rows = [], countLabel, showOwner, filterable } = Astro.props;
 // % rostered / % started come from an undocumented Sleeper endpoint; hide the columns if it's missing.
 const showPct = rows.some((p) => p.rostered != null);
+// Short injury tags like the Sleeper app (Q, D, O), so tables fit on small phones.
+const SHORT: Record<string, string> = { Questionable: 'Q', Doubtful: 'D', Out: 'O', Suspended: 'SUS', Sus: 'SUS' };
+const injuryShort = (s: string) => SHORT[s] ?? s;
+const compact = (n: number | null | undefined) =>
+  n == null ? '–' : n.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 const pct = (n: number | null) => (n == null ? '–' : `${n.toFixed(n >= 10 ? 0 : 1)}%`);
 ---
 
@@ -24,11 +29,9 @@ const pct = (n: number | null) => (n == null ? '–' : `${n.toFixed(n >= 10 ? 0 
         <thead>
           <tr>
             <th>Player</th>
-            <th>Pos</th>
-            <th>Team</th>
             <th>Status</th>
-            {showPct && <th class="num" title="Share of all Sleeper leagues where this player is on a roster">% Rost</th>}
-            {showPct && <th class="num" title="Share of all Sleeper leagues where this player is in the starting lineup">% Start</th>}
+            {showPct && <th class="num" title="Share of all Sleeper leagues where this player is on a roster">Rost</th>}
+            {showPct && <th class="num" title="Share of all Sleeper leagues where this player is in the starting lineup">Start</th>}
             {showOwner && <th>In Chisai</th>}
             {countLabel && <th class="num">{countLabel}</th>}
           </tr>
@@ -41,18 +44,19 @@ const pct = (n: number | null) => (n == null ? '–' : `${n.toFixed(n >= 10 ? 0 
               data-off-league={p.offLeague ? 'true' : undefined}
               hidden={p.offLeague ? true : undefined}
             >
-              <td class="team-name">{p.name}</td>
-              <td>{p.pos ?? '–'}</td>
-              <td>{p.team ?? 'FA'}</td>
-              <td>
-                {p.injury && <span class="badge injury">{p.injury}</span>}
-                {p.irEligible && <span class="badge ir" title="Can go in one of the league's IR slots">IR eligible</span>}
+              <td class="player-cell">
+                <span class="team-name">{p.name}</span>
+                <span class="team-manager">{p.pos ?? '–'} · {p.team ?? 'FA'}</span>
+              </td>
+              <td class="status-cell">
+                {p.injury && <span class="badge injury" title={p.injury}>{injuryShort(p.injury)}</span>}
+                {p.irEligible && <span class="badge ir" title="Can go in one of the league's IR slots">IR ✓</span>}
                 {!p.injury && !p.irEligible && <span class="muted">Healthy</span>}
               </td>
               {showPct && <td class="num">{pct(p.rostered)}</td>}
               {showPct && <td class="num">{pct(p.started)}</td>}
               {showOwner && <td>{p.rosteredBy ?? <span class="badge free">Free agent</span>}</td>}
-              {countLabel && <td class="num">{p.count?.toLocaleString('en-US')}</td>}
+              {countLabel && <td class="num" title={p.count?.toLocaleString('en-US')}>{compact(p.count)}</td>}
             </tr>
           ))}
         </tbody>
