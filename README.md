@@ -1,2 +1,92 @@
-# chisai-fantasy
-Chisai fantasy football site
+# Chisai Fantasy Football
+
+The homepage for the Chisai fantasy football league: standings, transaction leaders, start/sit accuracy and an all-time record book, built from the [Sleeper API](https://docs.sleeper.com/).
+
+It is a static [Astro](https://astro.build/) site. League data is downloaded on a schedule and saved in the repo, so visiting the site never calls Sleeper.
+
+## How it works
+
+```
+Sleeper API ──(daily GitHub Action)──> data/raw/*.json ──(build)──> src/data/site.json ──> Astro pages
+```
+
+1. **`npm run fetch`** (`scripts/fetch-sleeper.mjs`) downloads the current league and follows `previous_league_id` back through every past season. Finished seasons are cached forever, only weeks that have started are fetched, and the 5 MB player list is downloaded at most once a day and trimmed to the players we use. A normal daily run is a few dozen calls.
+2. **`npm run stats`** (`scripts/build-stats.mjs`) turns the raw data into `src/data/site.json`: standings, transaction counts, start/sit accuracy and record-book stats. The math lives in `scripts/lib/stats.mjs` and has tests.
+3. **`npm run build`** runs the stats step and builds the pages into `dist/`.
+
+### Pages
+
+| URL | What it shows |
+| --- | --- |
+| `/` | Current standings, top 5 transaction leaders, top 5 start/sit accuracy, reigning champion |
+| `/standings/` | Full standings with the playoff cut line |
+| `/transactions/` | Waivers, free agent pickups, trades and FAAB spent per team |
+| `/start-sit/` | Actual points vs. the best possible lineup each week |
+| `/record-book/` | Champions, all-time standings, single-game and season records |
+| `/seasons/<year>/` | Standings, transactions and start/sit for one season |
+
+All URLs end in `/` and are served as `folder/index.html`, so there are no redirects.
+
+### Components
+
+Each block on the site is an Astro component in `src/components/` that takes plain data as props: `Standings`, `TransactionLeaders`, `StartSitAccuracy`, `AllTimeTable`, `ChampionsList`, `RecordList`, `SeasonView` and `TeamCell`. Pages in `src/pages/` just pick data from `site.json` and pass it to them.
+
+### How the stats are worked out
+
+- **Standings** use Sleeper's own regular-season wins, losses and points. Ties in the standings are broken by points for.
+- **Transactions** count completed waiver claims, free agent adds and trades. A trade counts once for each team in it. Failed claims and commissioner moves are ignored.
+- **Start/sit accuracy** compares each team's actual score with the best lineup it could have set from that week's roster (using Sleeper's `players_points`). Lineup slots are filled from the most restrictive (QB, K…) to the most flexible (FLEX, SUPER_FLEX). The current week is left out until it is fully scored.
+- **Record book** follows each manager's Sleeper user ID across seasons, so records stay with the person when they rename their team. Champions come from the winners bracket.
+
+## Local development
+
+Requires Node 22.
+
+```sh
+npm install
+npm run fetch     # download league data into data/raw (skip this to use mock data)
+npm run dev       # http://localhost:4321/
+```
+
+To work on the design without calling Sleeper at all:
+
+```sh
+npm run mock
+DATA_DIR=.mock-data npm run dev
+```
+
+Run the tests with `npm test`.
+
+## Deploying (Netlify)
+
+The repo is set up for Netlify, which gives every pull request its own preview URL.
+
+1. Sign in at [app.netlify.com](https://app.netlify.com/) with GitHub.
+2. Choose **Add new project → Import an existing project → GitHub**, and pick `taggamemnon/chisai-fantasy`. Allow the Netlify GitHub app to access the repo when asked.
+3. Netlify reads `netlify.toml`, so leave the build settings as they are (build command `npm run build:deploy`, publish folder `dist`). Click **Deploy**.
+4. Optional: under **Domain management**, rename the site (for example `chisai.netlify.app`) or add your own domain.
+
+After that:
+
+- **Every pull request** gets a Deploy Preview. Netlify posts its URL as a check on the PR ("deploy-preview-N--your-site.netlify.app").
+- **Every push to `main`** deploys the live site.
+- **The "Update Sleeper data" workflow** runs every day at 10:00 UTC, commits any new data to `main`, and that push redeploys the site. You can also run it by hand from the repo's **Actions** tab (**Update Sleeper data → Run workflow**), for example right after merging this PR so the data is in the repo.
+
+If a build has no cached data yet (like the very first preview), `build:deploy` fetches it once from Sleeper. Otherwise deploys use the committed data and never call the API.
+
+Vercel works too: import the repo, set the build command to `npm run build:deploy` and the output folder to `dist`. For GitHub Pages, set `SITE_BASE=/chisai-fantasy/` when building.
+
+## Later: editorial posts from WordPress
+
+The plan leaves room for a headless WordPress (via [WPGraphQL](https://www.wpgraphql.com/)) for things like weekly recaps or trade-deadline posts. That would be a new data step (fetch posts from the GraphQL endpoint at build time) plus a `Posts` component and a `/news/` page. Nothing else needs to change, since the Sleeper pages don't depend on it.
+
+## Settings
+
+| Env variable | Default | Purpose |
+| --- | --- | --- |
+| `SLEEPER_LEAGUE_ID` | `1396664234179305472` | The current season's league. Update it when the league renews for a new season. |
+| `DATA_DIR` | `data` | Where raw data is read from and written to. |
+| `SITE_BASE` | `/` | Base path, if the site is not served from the root of its domain. |
+| `SITE_URL` | – | Full site URL, used for canonical links if set. |
+
+When Sleeper renews the league for a new season it gets a new league ID. Update `LEAGUE_ID` in `scripts/lib/config.mjs` (or set `SLEEPER_LEAGUE_ID`) and the old seasons are still found through `previous_league_id`.

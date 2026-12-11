@@ -1,0 +1,47 @@
+---
+// All-time totals per manager across every season, following previous_league_id.
+import TeamCell from './TeamCell.astro';
+import { fmt, record } from '../lib/site';
+
+interface Props {
+  rows: any[];
+}
+const { rows = [] } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Manager</th>
+        <th class="num">Seasons</th>
+        <th class="num">Record</th>
+        <th class="num">Win %</th>
+        <th class="num">Titles</th>
+        <th class="num">Runner-up</th>
+        <th class="num">Playoffs</th>
+        <th class="num">PF</th>
+        <th class="num">PA</th>
+        <th class="num">Moves</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <td><TeamCell team={r.team} manager={r.manager} avatar={r.avatar} /></td>
+            <td class="num">{r.seasons}</td>
+            <td class="num">{record(r)}</td>
+            <td class="num">{fmt(r.winPct, 1)}</td>
+            <td class="num" title={r.titleYears.join(', ')}>{r.titles ? `🏆 ${r.titles}` : '0'}</td>
+            <td class="num">{r.runnerUps}</td>
+            <td class="num">{r.playoffApps}</td>
+            <td class="num">{fmt(r.pf)}</td>
+            <td class="num">{fmt(r.pa)}</td>
+            <td class="num">{r.transactions}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Standings from '../components/Standings.astro';
+import TransactionLeaders from '../components/TransactionLeaders.astro';
+import StartSitAccuracy from '../components/StartSitAccuracy.astro';
+import { site, url } from '../lib/site';
+
+const f = site.featured ?? {};
+const lastChamp = (site.seasons ?? []).find((s: any) => s.champion);
+const inSeason = f.status !== 'complete';
+---
+
+<Layout>
+  <div class="hero">
+    <div>
+      <span class="pill">{f.season} season{inSeason && f.lastWeek ? ` · through week ${f.lastWeek}` : ' · final'}</span>
+      <h1>{site.league?.name}</h1>
+    </div>
+    {
+      lastChamp && (
+        <div class="card trophy" style="margin:0">
+          <span class="muted small">Reigning champion ({lastChamp.season})</span>
+          <div><strong>🏆 {lastChamp.champion.team}</strong> <span class="muted">{lastChamp.champion.manager}</span></div>
+        </div>
+      )
+    }
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Standings</h2>
+      <a href={url('/standings/')}>Full standings</a>
+    </div>
+    <Standings rows={f.standings} playoffSpots={f.playoffSpots} />
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h2>Most transactions</h2>
+        <a href={url('/transactions/')}>All moves</a>
+      </div>
+      <TransactionLeaders rows={f.transactions} limit={5} />
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>Start/sit accuracy</h2>
+        <a href={url('/start-sit/')}>Details</a>
+      </div>
+      <StartSitAccuracy rows={f.startSit} limit={5} />
+    </section>
+  </div>
+</Layout>

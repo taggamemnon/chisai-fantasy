@@ -1,0 +1,23 @@
+{
+  "name": "chisai-fantasy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Homepage for the Chisai fantasy football league, built from Sleeper data.",
+  "scripts": {
+    "fetch": "node scripts/fetch-sleeper.mjs",
+    "stats": "node scripts/build-stats.mjs",
+    "mock": "node scripts/make-mock-data.mjs",
+    "dev": "npm run stats && astro dev",
+    "build": "npm run stats && astro build",
+    "preview": "astro preview",
+    "test": "node --test \"scripts/**/*.test.mjs\"",
+    "build:deploy": "node scripts/fetch-sleeper.mjs --if-missing && npm run build"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "~7.4.14"
+  }
+}

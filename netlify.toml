@@ -1,0 +1,8 @@
+# Netlify builds the site from the Sleeper data committed in data/raw.
+# Pull requests get a Deploy Preview URL automatically once the repo is connected.
+[build]
+  command = "npm run build:deploy"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

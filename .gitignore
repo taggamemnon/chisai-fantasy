@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+# Generated at build time from data/raw by scripts/build-stats.mjs
+src/data/site.json
+# Local mock data (npm run mock)
+.mock-data/
+.DS_Store

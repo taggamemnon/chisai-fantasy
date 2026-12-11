@@ -1,0 +1,234 @@
+// Pure functions that turn raw Sleeper data into the numbers the site shows.
+// Nothing here touches the network or the file system, so it is easy to test.
+
+const round2 = (n) => Math.round(n * 100) / 100;
+
+/** Sleeper stores season points as an integer plus a hundredths field. */
+export const pts = (whole, decimal) => round2(Number(whole || 0) + Number(decimal || 0) / 100);
+
+// Which player positions can fill each lineup slot.
+export const SLOT_ELIGIBILITY = {
+  QB: ['QB'],
+  RB: ['RB'],
+  WR: ['WR'],
+  TE: ['TE'],
+  K: ['K'],
+  DEF: ['DEF'],
+  FLEX: ['RB', 'WR', 'TE'],
+  WRRB_FLEX: ['RB', 'WR'],
+  REC_FLEX: ['WR', 'TE'],
+  SUPER_FLEX: ['QB', 'RB', 'WR', 'TE'],
+  DL: ['DL', 'DE', 'DT'],
+  LB: ['LB'],
+  DB: ['DB', 'CB', 'S'],
+  IDP_FLEX: ['DL', 'DE', 'DT', 'LB', 'DB', 'CB', 'S'],
+};
+const NON_STARTING = new Set(['BN', 'IR', 'TAXI']);
+
+/** Positions a player can play. Team defenses use the team code as their id. */
+export function playerPositions(id, players) {
+  const p = players?.[id];
+  if (p?.fpos?.length) return p.fpos;
+  if (p?.pos) return [p.pos];
+  if (/^[A-Z]{2,3}$/.test(String(id))) return ['DEF'];
+  return [];
+}
+
+/**
+ * Best possible lineup score for one week.
+ * Slots are filled from the most restrictive (e.g. QB) to the least (e.g. SUPER_FLEX),
+ * each with the highest scorer still available. Because Sleeper's flex slots are nested
+ * supersets of the fixed positions, this greedy fill gives the true optimum.
+ */
+export function optimalLineup(rosterPositions, playersPoints, players) {
+  const slots = rosterPositions
+    .filter((s) => !NON_STARTING.has(s))
+    .map((s) => ({ slot: s, ok: SLOT_ELIGIBILITY[s] ?? [s] }))
+    .sort((a, b) => a.ok.length - b.ok.length);
+
+  const pool = Object.entries(playersPoints ?? {})
+    .map(([id, p]) => ({ id, points: Number(p) || 0, pos: playerPositions(id, players) }))
+    .sort((a, b) => b.points - a.points);
+
+  const used = new Set();
+  let total = 0;
+  const lineup = [];
+  for (const { slot, ok } of slots) {
+    const pick = pool.find((p) => !used.has(p.id) && p.pos.some((x) => ok.includes(x)));
+    if (!pick) continue;
+    used.add(pick.id);
+    total += pick.points;
+    lineup.push({ slot, id: pick.id, points: pick.points });
+  }
+  return { total: round2(total), lineup };
+}
+
+/** Map roster_id -> { ownerId, team, manager, avatar } for one season. */
+export function teamDirectory(rosters, users) {
+  const byUser = new Map(users.map((u) => [u.user_id, u]));
+  const dir = new Map();
+  for (const r of rosters) {
+    const u = byUser.get(r.owner_id);
+    dir.set(r.roster_id, {
+      rosterId: r.roster_id,
+      ownerId: r.owner_id ?? `roster-${r.roster_id}`,
+      manager: u?.display_name ?? `Team ${r.roster_id}`,
+      team: u?.metadata?.team_name || u?.display_name || `Team ${r.roster_id}`,
+      avatar: u?.avatar ?? null,
+    });
+  }
+  return dir;
+}
+
+/** Regular-season standings, using Sleeper's own win/loss and points totals. */
+export function standings(rosters, dir) {
+  return rosters
+    .map((r) => {
+      const s = r.settings ?? {};
+      const games = (s.wins ?? 0) + (s.losses ?? 0) + (s.ties ?? 0);
+      return {
+        ...dir.get(r.roster_id),
+        wins: s.wins ?? 0,
+        losses: s.losses ?? 0,
+        ties: s.ties ?? 0,
+        winPct: games ? round2(((s.wins ?? 0) + (s.ties ?? 0) / 2) / games) : 0,
+        pf: pts(s.fpts, s.fpts_decimal),
+        pa: pts(s.fpts_against, s.fpts_against_decimal),
+        maxPf: s.ppts != null ? pts(s.ppts, s.ppts_decimal) : null,
+        streak: r.metadata?.streak ?? null,
+        record: r.metadata?.record ?? null,
+      };
+    })
+    .sort((a, b) => b.wins - a.wins || b.ties - a.ties || b.pf - a.pf)
+    .map((row, i) => ({ rank: i + 1, ...row }));
+}
+
+/** Transaction counts per team. Only completed moves count; commissioner moves are left out. */
+export function transactionLeaders(transactions, dir) {
+  const counts = new Map();
+  const bump = (rid) => {
+    if (!counts.has(rid)) {
+      counts.set(rid, { ...dir.get(rid), total: 0, waivers: 0, freeAgents: 0, trades: 0, faabSpent: 0, adds: 0 });
+    }
+    return counts.get(rid);
+  };
+  for (const rid of dir.keys()) bump(rid);
+
+  for (const tx of transactions) {
+    if (tx.status !== 'complete') continue;
+    if (tx.type === 'trade') {
+      for (const rid of tx.roster_ids ?? []) {
+        const c = bump(rid);
+        c.trades++;
+        c.total++;
+      }
+    } else if (tx.type === 'waiver' || tx.type === 'free_agent') {
+      const rid = tx.roster_ids?.[0];
+      if (rid == null) continue;
+      const c = bump(rid);
+      if (tx.type === 'waiver') {
+        c.waivers++;
+        c.faabSpent += Number(tx.settings?.waiver_bid ?? 0);
+      } else {
+        c.freeAgents++;
+      }
+      c.adds += Object.keys(tx.adds ?? {}).length;
+      c.total++;
+    }
+  }
+  return [...counts.values()].filter((c) => c.team).sort((a, b) => b.total - a.total || b.trades - a.trades);
+}
+
+/**
+ * Pair up each week's matchups into games.
+ * matchupsByWeek: { [week]: matchup[] }. Returns one entry per game.
+ */
+export function games(matchupsByWeek, playoffWeekStart) {
+  const out = [];
+  for (const [weekStr, rows] of Object.entries(matchupsByWeek)) {
+    const week = Number(weekStr);
+    const groups = new Map();
+    for (const m of rows ?? []) {
+      if (m.matchup_id == null) continue;
+      if (!groups.has(m.matchup_id)) groups.set(m.matchup_id, []);
+      groups.get(m.matchup_id).push(m);
+    }
+    for (const pair of groups.values()) {
+      if (pair.length !== 2) continue;
+      const [a, b] = pair;
+      const pa = Number(a.points ?? 0);
+      const pb = Number(b.points ?? 0);
+      if (pa === 0 && pb === 0) continue; // not played yet
+      out.push({
+        week,
+        playoffs: Boolean(playoffWeekStart && week >= playoffWeekStart),
+        a: { rosterId: a.roster_id, points: round2(pa) },
+        b: { rosterId: b.roster_id, points: round2(pb) },
+      });
+    }
+  }
+  return out.sort((x, y) => x.week - y.week);
+}
+
+/**
+ * Start/sit accuracy: points scored by the starters each week, compared with the best
+ * lineup the manager could have set from the same roster.
+ */
+export function startSitAccuracy(matchupsByWeek, weeks, rosterPositions, players, dir) {
+  const acc = new Map();
+  for (const week of weeks) {
+    for (const m of matchupsByWeek[week] ?? []) {
+      if (!m.players_points) continue;
+      const actual = Number(m.points ?? 0);
+      const optimal = optimalLineup(rosterPositions, m.players_points, players).total;
+      if (optimal <= 0) continue;
+      if (!acc.has(m.roster_id)) {
+        acc.set(m.roster_id, { ...dir.get(m.roster_id), actual: 0, optimal: 0, weeks: 0, perfectWeeks: 0, worstWeek: null });
+      }
+      const a = acc.get(m.roster_id);
+      const lost = round2(Math.max(0, optimal - actual));
+      a.actual += actual;
+      a.optimal += optimal;
+      a.weeks++;
+      if (lost < 0.01) a.perfectWeeks++;
+      if (!a.worstWeek || lost > a.worstWeek.lost) a.worstWeek = { week, lost };
+    }
+  }
+  return [...acc.values()]
+    .filter((a) => a.team)
+    .map((a) => ({
+      ...a,
+      actual: round2(a.actual),
+      optimal: round2(a.optimal),
+      benchLeft: round2(a.optimal - a.actual),
+      accuracy: a.optimal ? round2((a.actual / a.optimal) * 100) : 0,
+    }))
+    .sort((x, y) => y.accuracy - x.accuracy);
+}
+
+/** Champion, runner-up and third place from Sleeper's winners bracket (roster ids). */
+export function bracketResults(winnersBracket) {
+  const wb = winnersBracket ?? [];
+  const final = wb.find((g) => g.p === 1) ?? [...wb].sort((a, b) => b.r - a.r || a.m - b.m)[0];
+  const third = wb.find((g) => g.p === 3);
+  const playoffTeams = new Set();
+  for (const g of wb) {
+    if (typeof g.t1 === 'number') playoffTeams.add(g.t1);
+    if (typeof g.t2 === 'number') playoffTeams.add(g.t2);
+  }
+  return {
+    champion: final?.w ?? null,
+    runnerUp: final?.l ?? null,
+    third: third?.w ?? null,
+    playoffTeams: [...playoffTeams],
+  };
+}
+
+/** Weeks that are fully scored for a season. */
+export function completedWeeks(league, state, matchupsByWeek) {
+  const weeks = Object.keys(matchupsByWeek).map(Number).sort((a, b) => a - b);
+  const played = weeks.filter((w) => (matchupsByWeek[w] ?? []).some((m) => Number(m.points) > 0));
+  if (league.status === 'complete') return played;
+  const last = Number(league.settings?.last_scored_leg ?? 0) || Math.max(0, Number(state?.week ?? 0) - 1);
+  return played.filter((w) => w <= last);
+}

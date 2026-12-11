@@ -1,0 +1,29 @@
+---
+// A short ranked list for one record-book category.
+interface Props {
+  title: string;
+  items: { who: string; detail?: string; value: string }[];
+}
+const { title, items = [] } = Astro.props;
+---
+
+<section class="card">
+  <h3>{title}</h3>
+  {
+    items.length === 0 ? (
+      <p class="muted small">Not enough games yet.</p>
+    ) : (
+      <ol class="record-list">
+        {items.map((i) => (
+          <li>
+            <span class="who">
+              {i.who}
+              {i.detail && <span class="team-manager">{i.detail}</span>}
+            </span>
+            <span class="val">{i.value}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</section>
