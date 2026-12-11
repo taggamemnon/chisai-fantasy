@@ -29,14 +29,14 @@ const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description ?? `Standings, stats and records for ${leagueName}.`} />
     <link rel="icon" href={asset('/favicon.svg')} type="image/svg+xml" />
-    <meta name="theme-color" content="#12304a" />
+    <meta name="theme-color" content="#16171b" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href={url('/')} aria-label={`${leagueName} home`}>
-          <Logo size={44} />
+          <Logo size={46} />
         </a>
         <nav aria-label="Main">
           <ul>
@@ -75,15 +75,17 @@ const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
       }
     </main>
 
-    <footer class="site-footer wrap">
-      <p>
-        Data from the <a href="https://docs.sleeper.com/">Sleeper API</a>
-        {updated && <>, last updated <time datetime={updated.toISOString()}>{updated.toUTCString().replace(' GMT', ' UTC')}</time></>}.
-      </p>
-      <p>
-        <span class="koi-pair" aria-hidden="true"><Logo mark size={24} /><Logo mark size={24} /></span>
-        <a href={url('/design/')}>Style guide</a>
-      </p>
+    <footer class="site-footer">
+      <div class="wrap">
+        <Logo variant="badge" size={64} />
+        <div>
+          <p>
+            Data from the <a href="https://docs.sleeper.com/">Sleeper API</a>
+            {updated && <>, last updated <time datetime={updated.toISOString()}>{updated.toUTCString().replace(' GMT', ' UTC')}</time></>}.
+          </p>
+          <p>A league that eats at <a href="https://chisaisushiclub.com/">Chīsai Sushi Club</a>, Bernal Heights. <a href={url('/design/')}>Style guide</a></p>
+        </div>
+      </div>
     </footer>
   </body>
 </html>

@@ -1,7 +1,8 @@
 /* Site styles. Every color, size and font comes from tokens.css; see /design/ for the style guide. */
 @import '@fontsource-variable/inter/wght.css';
-@import '@fontsource/barlow-condensed/600.css';
-@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/overlock/400.css';
+@import '@fontsource/overlock/700.css';
+@import '@fontsource/overlock/900.css';
 @import './tokens.css';
 
 * { box-sizing: border-box; }
@@ -21,15 +22,15 @@ a:hover { text-decoration-thickness: 2px; }
 .wrap { max-width: var(--content-max); margin: 0 auto; padding: 0 var(--space-4); }
 
 /* ---------- Type ---------- */
-h1, h2, h3, .display {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
+/* Display: the restaurant's flared, calligraphic humanist face (Overlock). Labels: the gift card's
+   clean, widely spaced caps (Inter). */
+h1, h3, .display { font-family: var(--font-display); line-height: 1.15; }
+h1 { font-size: var(--text-xl); font-weight: 900; margin: 0 0 var(--space-1); text-transform: uppercase; letter-spacing: 0.02em; }
+h2, .label {
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.3;
+  text-transform: uppercase; letter-spacing: 0.14em; margin: 0 0 var(--space-3);
 }
-h1 { font-size: var(--text-xl); margin: 0 0 var(--space-1); text-transform: uppercase; }
-h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); text-transform: uppercase; letter-spacing: 0.03em; }
-h3 { font-size: 1.1rem; margin: 0 0 var(--space-2); font-weight: 600; }
+h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 var(--space-2); }
 .lede { color: var(--text-muted); margin: 0 0 var(--space-5); max-width: 70ch; }
 .muted { color: var(--text-muted); }
 .small { font-size: var(--text-sm); }
@@ -39,8 +40,8 @@ code { font-size: 0.9em; background: var(--surface-sunken); padding: 0.05em 0.35
 .site-header {
   background: var(--header-bg);
   color: var(--header-text);
-  border-bottom: 4px solid var(--c-maguro-600); /* red and gold stripe: a nod to the hometown team */
-  box-shadow: inset 0 -3px 0 var(--c-goma-500);
+  border-bottom: 4px solid var(--c-red-600); /* red and gold stripe: a nod to the hometown team */
+  box-shadow: inset 0 -3px 0 var(--c-gold-500);
 }
 .header-inner {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -57,8 +58,8 @@ code { font-size: 0.9em; background: var(--surface-sunken); padding: 0.05em 0.35
   display: flex; align-items: center; min-height: var(--tap); white-space: nowrap;
   color: var(--header-text); text-decoration: none; padding: 0 var(--space-3);
   border-radius: var(--radius-pill);
-  font-family: var(--font-display); font-weight: 600; font-size: 1.05rem;
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); opacity: 0.82;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  text-transform: uppercase; letter-spacing: var(--tracking-caps); opacity: 0.85;
 }
 .site-header nav a:hover { opacity: 1; background: rgb(255 255 255 / 0.08); }
 .site-header nav a[aria-current='page'] { opacity: 1; background: var(--brand); color: var(--on-brand); }
@@ -66,17 +67,33 @@ code { font-size: 0.9em; background: var(--surface-sunken); padding: 0.05em 0.35
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: var(--space-2); }
 .logo-mark { flex: none; overflow: visible; }
-.logo-rice { fill: var(--logo-rice); stroke: var(--logo-ink); stroke-width: 2.5; }
-.logo-grain { stroke: #c9bb9b; stroke-width: 1.6; stroke-linecap: round; }
-.logo-koi { fill: var(--logo-koi); stroke: var(--logo-ink); stroke-width: 2.5; stroke-linejoin: round; }
-.logo-fin { stroke-width: 2; }
-.logo-ink { fill: var(--logo-ink); }
-.logo-barbel { fill: none; stroke: var(--logo-ink); stroke-width: 1.6; stroke-linecap: round; }
-.logo-laces { stroke: var(--logo-rice); stroke-width: 2; stroke-linecap: round; }
-.logo-word { display: flex; flex-direction: column; line-height: 1; font-family: var(--font-display); text-transform: uppercase; }
-.logo-name { font-size: 1.6rem; font-weight: 700; letter-spacing: 0.04em; }
-.logo-sub { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; color: var(--gold); }
-.site-header .logo-sub { color: var(--c-goma-300); }
+.logo-rope { fill: var(--logo-gold); stroke: var(--logo-ink); stroke-width: 2.5; }
+.logo-rope-twist { fill: none; stroke: var(--logo-cream); stroke-width: 2; stroke-dasharray: 4 2.2; }
+.logo-field { fill: var(--logo-ink); }
+.logo-shadow { fill: var(--logo-shadow); }
+.logo-body { fill: var(--logo-cream); stroke: var(--logo-ink); stroke-width: 2.2; stroke-linejoin: round; }
+.logo-fin { stroke-width: 1.6; }
+.logo-koi { fill: var(--logo-koi); }
+.logo-spot { fill: var(--logo-ink); }
+.logo-line { fill: none; stroke: var(--logo-ink); stroke-width: 1.3; stroke-linecap: round; }
+.logo-laces { stroke: var(--logo-ink); stroke-width: 1.5; stroke-linecap: round; }
+.logo-blossom { fill: var(--logo-blossom); stroke: var(--logo-ink); stroke-width: 1; }
+.logo-blossom-eye { fill: var(--logo-gold); }
+.logo-ribbon { fill: var(--logo-cream); stroke: var(--logo-ink); stroke-width: 1.8; stroke-linejoin: round; }
+.logo-ribbon .logo-fold { fill: var(--logo-ribbon-fold); }
+.logo-ribbon-text { font-family: var(--font-display); font-weight: 900; fill: var(--logo-ink); text-anchor: middle; letter-spacing: 0.02em; }
+/* One-color version: ink lines on white, like a stamp. */
+.logo--mono {
+  --logo-gold: #fff; --logo-cream: #fff; --logo-ribbon-fold: #fff; --logo-koi: #fff;
+  --logo-shadow: #fff; --logo-blossom: #fff; --logo-ink: var(--c-ink-900);
+}
+.logo--mono .logo-rope-twist { stroke: var(--c-ink-900); stroke-width: 1; }
+.logo--mono .logo-koi { stroke: var(--c-ink-900); stroke-width: 1; }
+.logo--mono .logo-field { fill: var(--c-ink-900); }
+.logo-word { display: flex; flex-direction: column; line-height: 1; }
+.logo-name { font-family: var(--font-display); font-size: 1.65rem; font-weight: 900; }
+.logo-sub { white-space: nowrap; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); margin-top: 2px; }
+.site-header .logo-sub { color: var(--c-gold-300); }
 
 /* ---------- Layout ---------- */
 main { padding-block: var(--space-5) var(--space-6); }
@@ -109,14 +126,14 @@ main { padding-block: var(--space-5) var(--space-6); }
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums lining-nums; }
 th, td { padding: var(--space-2); text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; vertical-align: middle; }
 th {
-  font-family: var(--font-display); font-size: 0.85rem; font-weight: 600;
-  text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-muted);
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);
   border-bottom: 2px solid var(--line-strong);
 }
 td.num, th.num { text-align: right; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover td { background: var(--row-hover); }
-tr.cutoff td { border-bottom: 2px dashed var(--brand); }
+tr.cutoff td { border-bottom: 2px dashed var(--highlight); }
 td strong { font-weight: 700; }
 th.pin, td.pin { position: sticky; left: calc(var(--space-2) * -1); z-index: 1; background: var(--surface); }
 tbody tr:hover td.pin { background: var(--row-hover); }
@@ -144,13 +161,13 @@ tbody tr:hover td.pin { background: var(--row-hover); }
 .team-manager { display: block; color: var(--text-muted); font-size: 0.8rem; }
 
 .bar { position: relative; height: 8px; background: var(--surface-sunken); border-radius: var(--radius-pill); min-width: 64px; overflow: hidden; }
-.bar > span { position: absolute; inset: 0 auto 0 0; background: var(--brand); border-radius: inherit; }
+.bar > span { position: absolute; inset: 0 auto 0 0; background: var(--highlight); border-radius: inherit; }
 
 /* ---------- Small components ---------- */
 .pill {
   display: inline-block; padding: 0.1rem 0.65rem; border-radius: var(--radius-pill);
   background: var(--gold-soft); color: var(--gold-text);
-  font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-caps);
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
 }
 .trophy { border-left: 4px solid var(--gold); }
 .trophy strong { color: var(--gold-text); }
@@ -185,14 +202,14 @@ tbody tr:hover td.pin { background: var(--row-hover); }
   display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 0.8rem;
   border: 1px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer; font-size: 0.9rem; font-weight: 600;
 }
-.filters fieldset label:has(input:checked) { background: var(--c-ocean-800); border-color: var(--c-ocean-800); color: #fff; }
+.filters fieldset label:has(input:checked) { background: var(--c-ink-900); border-color: var(--c-ink-900); color: #fff; }
 .filters fieldset input { position: absolute; opacity: 0; pointer-events: none; }
 .filters fieldset label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 @media (prefers-color-scheme: dark) {
-  .filters fieldset label:has(input:checked) { background: var(--c-shari-50); border-color: var(--c-shari-50); color: var(--c-ocean-900); }
+  .filters fieldset label:has(input:checked) { background: var(--c-cream-50); border-color: var(--c-cream-50); color: var(--c-ink-900); }
 }
 .ir-toggle { font-size: 0.9rem; display: flex; gap: 0.5rem; align-items: center; min-height: var(--tap); }
-.ir-toggle input { width: 1.1rem; height: 1.1rem; accent-color: var(--brand); }
+.ir-toggle input { width: 1.1rem; height: 1.1rem; accent-color: var(--c-koi-700); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .pager { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-3); font-size: 0.9rem; }
@@ -208,7 +225,15 @@ td.status-cell, td.player-cell { white-space: normal; }
 td.player-cell { min-width: 6.5rem; }
 td.status-cell .badge { margin-block: 0.1rem; }
 
-.site-footer { color: var(--text-muted); font-size: var(--text-sm); padding-bottom: var(--space-6); border-top: 1px solid var(--line); padding-top: var(--space-4); }
+.site-footer { background: var(--c-ink-900); color: var(--c-slate-300); font-size: var(--text-sm); }
+.site-footer .wrap { display: flex; gap: var(--space-4); align-items: center; padding-block: var(--space-5); }
 .site-footer p { margin: 0 0 var(--space-2); }
-.koi-pair { display: inline-flex; gap: 2px; vertical-align: middle; margin-right: var(--space-2); }
-.koi-pair .logo:last-child { transform: scale(-1, -1); } /* two koi circling: good things come in pairs */
+.site-footer a { color: var(--c-gold-300); }
+
+/* Slate band, like the restaurant's panels: for page intros. */
+.band { background: var(--band-bg); color: var(--band-text); border-radius: var(--radius); padding: var(--space-4); }
+.band .muted, .band .lede { color: rgb(255 255 255 / 0.82); }
+.button-gold {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 1.1rem; border: 0; border-radius: var(--radius-sm);
+  background: var(--c-gold-500); color: var(--c-ink-900); font: 600 0.8rem/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; text-decoration: none;
+}

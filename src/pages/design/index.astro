@@ -6,13 +6,13 @@ import TeamCell from '../../components/TeamCell.astro';
 import { asset } from '../../lib/site';
 
 const palette = [
-  { name: 'Shari', note: 'Rice paper background', vars: ['--c-shari-50', '--c-shari-100', '--c-shari-200'] },
-  { name: 'Sumi', note: 'Ink for text', vars: ['--c-sumi-900', '--c-sumi-700', '--c-sumi-500'] },
-  { name: 'Ocean', note: 'Header, the restaurant’s blue walls', vars: ['--c-ocean-900', '--c-ocean-800', '--c-ocean-600', '--c-ocean-100'] },
-  { name: 'Koi', note: 'Brand orange: logo, active tab, bars', vars: ['--c-koi-600', '--c-koi-500', '--c-koi-100'] },
-  { name: 'Maguro', note: 'Links and injuries (hometown red)', vars: ['--c-maguro-700', '--c-maguro-600', '--c-maguro-400', '--c-maguro-100'] },
-  { name: 'Goma', note: 'Trophies and highlights (hometown gold)', vars: ['--c-goma-700', '--c-goma-500', '--c-goma-300', '--c-goma-100'] },
-  { name: 'Wasabi', note: 'Good news: IR eligible, wins', vars: ['--c-wasabi-700', '--c-wasabi-100'] },
+  { name: 'Ink', note: 'Badge field, header and footer, text', vars: ['--c-ink-900', '--c-ink-800', '--c-ink-600'] },
+  { name: 'Cream', note: 'Ribbon cream: page background', vars: ['--c-cream-50', '--c-cream-100', '--c-cream-200', '--c-cream-300'] },
+  { name: 'Slate', note: 'The restaurant’s walls and panels', vars: ['--c-slate-700', '--c-slate-500', '--c-slate-300', '--c-slate-100'] },
+  { name: 'Gold', note: 'Rope border and Reservations button; trophies, active tab', vars: ['--c-gold-700', '--c-gold-500', '--c-gold-300', '--c-gold-100'] },
+  { name: 'Koi', note: 'Sidewalk koi orange: links, bars, playoff line', vars: ['--c-koi-700', '--c-koi-500', '--c-koi-100'] },
+  { name: 'Red', note: 'Hometown red: header stripe, injuries', vars: ['--c-red-700', '--c-red-600', '--c-red-100'] },
+  { name: 'Blossom and wasabi', note: 'Badge flowers; good news like IR eligible', vars: ['--c-blossom-400', '--c-wasabi-700', '--c-wasabi-100'] },
 ];
 const sample = [
   { rank: 1, team: 'Spicy Tuna Rolls', manager: 'tagg', rec: '10-3', pf: '1,642.18', pa: '1,401.55', max: '1,798.40', strk: 'W4' },
@@ -24,18 +24,22 @@ const sample = [
 <Layout title="Style guide" description="Colors, type and components of the Chisai site.">
   <h1>Style guide</h1>
   <p class="lede">
-    The Chisai design system: rice paper, ink and ocean blue from the sushi counter, the orange-and-black koi from the
-    sidewalk out front, and a red and gold stripe for the home team. Tokens live in <code>src/styles/tokens.css</code>.
+    The Chisai design system, taken from Chīsai Sushi Club: the ink, gold and cream of its badge, its slate walls, the
+    orange-and-black koi on the sidewalk out front, and a red and gold stripe for the home team. Tokens live in <code>src/styles/tokens.css</code>.
   </p>
 
   <section class="card">
     <h2>Logo</h2>
-    <p class="muted small">A koi with a football for a body, served nigiri-style on rice. Use the full lockup in the header and the mark alone for icons.</p>
+    <p class="muted small">
+      A tattoo-flash oval badge with gold rope, cream ribbons and blossoms, like the restaurant’s, holding a koi whose
+      body is a football. Use the lockup in the header, the full badge for heroes and print, the oval for icons and the
+      one-color version for stamps and stickers.
+    </p>
     <div class="ds-row">
       <div class="ds-tile ds-tile-dark"><Logo size={56} /></div>
-      <div class="ds-tile"><Logo size={56} /></div>
-      <div class="ds-tile"><Logo mark size={96} /></div>
-      <div class="ds-tile"><Logo mark size={32} /><Logo mark size={20} /><img src={asset('/favicon.svg')} width="32" height="32" alt="Favicon" /></div>
+      <div class="ds-tile"><Logo variant="badge" size={180} /></div>
+      <div class="ds-tile ds-tile-white"><Logo variant="badge" mono size={180} /></div>
+      <div class="ds-tile"><Logo variant="mark" size={72} /><Logo variant="mark" size={32} /><img src={asset('/favicon.svg')} width="25" height="32" alt="Favicon" /></div>
     </div>
   </section>
 
@@ -63,11 +67,11 @@ const sample = [
 
   <section class="card">
     <h2>Type</h2>
-    <p class="muted small">Barlow Condensed for headings, tabs and table headers (condensed caps save width on a phone). Inter for everything you read, with tabular numbers so stats line up.</p>
+    <p class="muted small">Overlock, a flared calligraphic humanist face like the restaurant’s ribbons and menu, for page titles, tabs and the wordmark. Inter for everything else: widely spaced caps for labels, like the gift card, and tabular numbers so stats line up.</p>
     <div class="stack">
-      <div><h1 style="margin:0">Record book</h1><span class="muted small">Page title · Barlow Condensed 700, caps</span></div>
-      <div><h2 style="margin:0">Standings</h2><span class="muted small">Card title · Barlow Condensed 700, caps</span></div>
-      <div><h3 style="margin:0">Most points in a week</h3><span class="muted small">Sub-heading · Barlow Condensed 600</span></div>
+      <div><h1 style="margin:0">Record book</h1><span class="muted small">Page title · Overlock 900, caps</span></div>
+      <div><h2 style="margin:0">Standings</h2><span class="muted small">Card title and labels · Inter 600, caps, 0.14em spacing</span></div>
+      <div><h3 style="margin:0">Most points in a week</h3><span class="muted small">Sub-heading · Overlock 700</span></div>
       <div><p style="margin:0">Body text is Inter at 16px. Stats use tabular numbers: 1,642.18 · 987.40 · 12.06</p><span class="muted small">Body · Inter 400</span></div>
     </div>
   </section>
@@ -109,12 +113,13 @@ const sample = [
         </tbody>
       </table>
     </div>
-    <p class="muted small">Dashed koi line: playoff cutoff. Add <code>class="pin"</code> to the name column and <code>class="lo"</code> to optional columns.</p>
+    <p class="muted small">Dashed koi-orange line: playoff cutoff. Add <code>class="pin"</code> to the name column and <code>class="lo"</code> to optional columns.</p>
   </section>
 
   <div class="grid">
     <section class="card">
       <h2>Badges and pills</h2>
+      <div class="band" style="margin-bottom:1rem"><strong class="display" style="font-size:1.2rem">SLATE BAND</strong><p class="small" style="margin:.25rem 0 .75rem">For page intros, like the restaurant’s panels.</p><a class="button-gold" href="#">Gold button</a></div>
       <p>
         <span class="pill">2026 season · week 14</span>
       </p>
@@ -162,7 +167,8 @@ const sample = [
     border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg);
   }
   .ds-tile-dark { background: var(--header-bg); color: var(--header-text); }
-  .ds-tile-dark .logo-sub { color: var(--c-goma-300); }
+  .ds-tile-dark :global(.logo-sub) { color: var(--c-gold-300); }
+  .ds-tile-white { background: #fff; }
   .ds-palette { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
   .ds-palette p { margin: 0 0 var(--space-2); }
   .ds-swatches { display: flex; gap: var(--space-2); flex-wrap: wrap; }

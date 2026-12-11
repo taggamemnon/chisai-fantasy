@@ -1,29 +1,85 @@
 ---
-// Chisai Fantasy logo: an orange-and-black koi whose body is a football, laid on rice like nigiri.
-// A nod to the sidewalk koi outside the restaurant, drawn from scratch for this site.
-// `mark` draws only the icon; the default adds the wordmark. Colors come from tokens.css.
+// Chisai Fantasy logo: a tattoo-flash style oval badge, in the spirit of the restaurant's badge,
+// holding an orange-and-black koi whose body is a football (a nod to the sidewalk koi out front).
+// Drawn from scratch for this site.
+//   variant="lockup" (default): small oval mark + "Chīsai / Fantasy Football" wordmark, for the header
+//   variant="badge": the full badge with ribbon banners, for hero and print
+//   variant="mark": the oval only, for icons
+//   mono: one-color ink line version (stickers, stamps, single-color print)
+// Colors come from tokens.css (--logo-*).
 interface Props {
-  mark?: boolean;
+  variant?: 'lockup' | 'badge' | 'mark';
+  mono?: boolean;
   size?: number;
   class?: string;
 }
-const { mark = false, size = 40, class: className } = Astro.props;
+const { variant = 'lockup', mono = false, size = 40, class: className } = Astro.props;
+const badge = variant === 'badge';
+const uid = `logo-${Math.random().toString(36).slice(2, 8)}`;
+// The badge is taller than wide; the oval-only mark is cropped to the oval.
+const viewBox = badge ? '0 0 120 150' : '12 14 96 122';
+const height = size;
+const width = Math.round((size * (badge ? 120 : 96)) / (badge ? 150 : 122));
+const blossom = (x: number, y: number) => `translate(${x} ${y})`;
 ---
 
-<span class:list={['logo', className]}>
-  <svg class="logo-mark" viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" focusable="false">
-    <path class="logo-rice" d="M7 44c0-6.5 11-9.5 25-9.5s25 3 25 9.5-11 10-25 10S7 50.5 7 44z" />
-    <path class="logo-grain" d="M14 48.5l1.5.6M20.5 50.6l1.6.4M28 51.6h1.8M35.5 51.5l1.8-.2M43 50.4l1.6-.5M49.5 48.2l1.3-.7" />
-    <path class="logo-koi" d="M46 31 59 21.5c-2.4 6-2.4 13 0 19z" />
-    <path class="logo-koi logo-fin" d="M17 38c-1.5 3.5-4.5 5.5-8 6 .8-3.6 3-6 6.5-7.5" />
-    <path class="logo-koi" d="M5 31c7.5-12.5 35-12.5 43 0-8 12.5-35.5 12.5-43 0z" />
-    <path class="logo-ink" d="M30 22.3c4 .4 8.5 2.2 11.5 4.7-3.5 1.5-8 .5-11.5-4.7zM36 37c3-.8 5.8-2.4 8-4.2-3.5-.4-6.4 1.2-8 4.2zM17 35.5c3 2.6 7 3.6 10 3.2-2-2.6-6-4-10-3.2z" />
-    <path class="logo-barbel" d="M6.5 33c-1.5 1.2-2.8 3-3 5" />
-    <circle class="logo-ink" cx="11.5" cy="29" r="1.9" />
-    <path class="logo-laces" d="M19 28.5h14M21.5 26v5M25 26v5M28.5 26v5M31 26.2v4.6" />
+<span class:list={['logo', `logo--${variant}`, { 'logo--mono': mono }, className]}>
+  <svg class="logo-mark" viewBox={viewBox} width={width} height={height} aria-hidden="true" focusable="false">
+    <ellipse class="logo-rope" cx="60" cy="75" rx="45" ry="58" />
+    <ellipse class="logo-rope-twist" cx="60" cy="75" rx="41.5" ry="54.5" />
+    <ellipse class="logo-field" cx="60" cy="75" rx="38" ry="51" />
+    <g transform="translate(62.5 75) rotate(-32) scale(-1 1) scale(1.02)" class="logo-shadow">
+      <path d="M27 0 41 -10c-2.6 6-2.6 14 0 20z" />
+      <path d="M-31 0C-23-14 23-14 31 0 23 14-23 14-31 0z" />
+    </g>
+    <g transform="translate(60 72) rotate(-32) scale(-1 1) scale(1.02)">
+      <path class="logo-body" d="M27 0 41 -10c-2.6 6-2.6 14 0 20z" />
+      <path class="logo-line" d="M32 -3 37.5 -6M32 3 37.5 6" />
+      <path class="logo-body logo-fin" d="M-13 8c-1 6-5 10-11 11 1-5 4-9 8-11.5M-3 -9.5c2-5 6-8 11-8.5-1 4-3 7-6 9" />
+      <path class="logo-body" d="M-31 0C-23-14 23-14 31 0 23 14-23 14-31 0z" />
+      <path class="logo-koi" d="M-14-8.4C-6-11.5 7-11 15-6.5 11-1 1 1.5-5-1.5-9-3.5-12-5.5-14-8.4zM4 9.8C10 6 17 4 24 3.5 20 8 13 10.5 4 9.8z" />
+      <path class="logo-spot" d="M16-6c4 1 8 3 10 5-4 1-8-1-10-5zM-6 5c3-2 7-2 9 .5-3 2.5-7 2-9-.5zM-20-8c2 0 4 1 4 3-2 1-4 0-4-3z" />
+      <circle class="logo-spot" cx="-23" cy="-2.5" r="1.7" />
+      <path class="logo-line" d="M-30.5 1.5c-2 1.5-3.5 3.5-4 6" />
+      <path class="logo-laces" d="M-7 0.5h16M-4.5-2v5M-1.2-2v5M2.2-2v5M5.5-2v5" />
+    </g>
+    {
+      badge && (
+        <>
+          <g class="logo-blossom">
+            {[blossom(60, 17), blossom(60, 133)].map((t) => (
+              <g transform={t}>
+                <circle r="3.2" cx="0" cy="-3" />
+                <circle r="3.2" cx="2.9" cy="-0.9" />
+                <circle r="3.2" cx="1.8" cy="2.4" />
+                <circle r="3.2" cx="-1.8" cy="2.4" />
+                <circle r="3.2" cx="-2.9" cy="-0.9" />
+                <circle class="logo-blossom-eye" r="1.4" />
+              </g>
+            ))}
+          </g>
+          <g class="logo-ribbon">
+            <path class="logo-fold" d="M14 30 2 31l6 7-6 7 14-1z" />
+            <path class="logo-fold" d="M106 30l12 1-6 7 6 7-14-1z" />
+            <path d="M12 28Q60 14 108 28L106 46Q60 32 14 46z" />
+            <path class="logo-fold" d="M14 114 2 113l6-7-6-7 14 1z" />
+            <path class="logo-fold" d="M106 114l12-1-6-7 6-7-14 1z" />
+            <path d="M14 98Q60 112 106 98L108 116Q60 130 12 116z" />
+          </g>
+          <path id={`${uid}-top`} d="M16 40Q60 26 104 40" fill="none" />
+          <path id={`${uid}-bottom`} d="M16 110Q60 124 104 110" fill="none" />
+          <text class="logo-ribbon-text" font-size="13.5">
+            <textPath href={`#${uid}-top`} startOffset="50%">Chīsai</textPath>
+          </text>
+          <text class="logo-ribbon-text" font-size="10.5">
+            <textPath href={`#${uid}-bottom`} startOffset="50%">Fantasy Football</textPath>
+          </text>
+        </>
+      )
+    }
   </svg>
   {
-    !mark && (
+    variant === 'lockup' && (
       <span class="logo-word">
         <span class="logo-name">Chīsai</span>
         <span class="logo-sub">Fantasy Football</span>
