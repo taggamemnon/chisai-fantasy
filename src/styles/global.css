@@ -91,3 +91,34 @@ tr.cutoff td { border-bottom: 2px dashed var(--accent); }
 .season-links a { display: inline-block; padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; }
 
 .site-footer { color: var(--muted); font-size: 0.85rem; padding-bottom: 2rem; }
+
+.badge { white-space: nowrap; display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-right: 0.25rem; }
+.badge.injury { background: #fde8e8; color: #a12222; }
+.badge.ir { background: var(--accent-soft); color: var(--accent); }
+.badge.free { background: #fff4dc; color: #8a5a00; }
+@media (prefers-color-scheme: dark) {
+  .badge.injury { background: #4a1d1d; color: #ffb4b4; }
+  .badge.free { background: #3d2f10; color: #f3cf7a; }
+}
+.filters { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin: 0.5rem 0 0.75rem; }
+.filters fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.filters fieldset label { padding: 0.2rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: 0.9rem; }
+.filters fieldset label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filters fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+.filters fieldset label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ir-toggle { font-size: 0.9rem; display: flex; gap: 0.4rem; align-items: center; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.pager { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 0.75rem; font-size: 0.9rem; }
+.pager button { font: inherit; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--accent); cursor: pointer; }
+.pager button:disabled { color: var(--muted); cursor: default; opacity: 0.6; }
+.pager[hidden] { display: none; }
+
+/* Player tables stay readable on small phones: status badges wrap instead of pushing columns off screen. */
+td.status-cell, td.player-cell { white-space: normal; }
+td.player-cell { min-width: 6.5rem; }
+td.status-cell .badge { margin-block: 0.1rem; }
+@media (max-width: 420px) {
+  th, td { padding-inline: 0.35rem; }
+  .card { padding-inline: 0.8rem; }
+}

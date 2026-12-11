@@ -91,3 +91,65 @@ test('bracket results use the p=1 final', () => {
   assert.equal(r.third, 2);
   assert.deepEqual(r.playoffTeams.sort(), [1, 2, 3, 6]);
 });
+
+import { irEligible, waiverWire } from './stats.mjs';
+
+test('IR eligibility follows the league reserve settings', () => {
+  const settings = { reserve_slots: 2, reserve_allow_out: 1 };
+  assert.equal(irEligible({ injury: 'IR' }, settings), true);
+  assert.equal(irEligible({ injury: 'Out' }, settings), true);
+  assert.equal(irEligible({ injury: 'Doubtful' }, settings), false);
+  assert.equal(irEligible({ injury: 'Questionable' }, settings), false);
+  assert.equal(irEligible({ injury: 'IR' }, { reserve_slots: 0 }), false);
+});
+
+test('waiver wire leaves out rostered players, including from trending adds', () => {
+  const dir = teamDirectory(rosters, users);
+  const w = waiverWire({
+    pool: [
+      { id: '1', name: 'Taken', pos: 'RB' },
+      { id: '2', name: 'Hurt', pos: 'WR', injury: 'IR' },
+      { id: '3', name: 'Healthy', pos: 'TE' },
+    ],
+    trending: { add: [{ player_id: '1', count: 500 }, { player_id: '9', count: 3 }] },
+    rosters: [{ roster_id: 1, players: ['1'] }],
+    dir,
+    settings: { reserve_slots: 1 },
+  });
+  assert.deepEqual(w.freeAgents.map((p) => p.name), ['Hurt', 'Healthy']);
+  assert.equal(w.freeAgents[0].irEligible, true);
+  // Player 1 is on a Chisai roster, so only the free agent is listed.
+  assert.deepEqual(w.trendingAdds.map((p) => p.name), ['Player 9']);
+});
+
+test('waiver wire sorts by % rostered when research data is present', () => {
+  const w = waiverWire({
+    pool: [
+      { id: '1', name: 'Ranked first' },
+      { id: '2', name: 'More rostered' },
+      { id: '3', name: 'No data' },
+    ],
+    research: { fetched_at: 'x', week: 14, players: { 1: [10.5, 2], 2: [80, 41.2] } },
+  });
+  assert.equal(w.hasResearch, true);
+  assert.deepEqual(w.freeAgents.map((p) => p.id), ['2', '1', '3']);
+  assert.equal(w.freeAgents[0].rostered, 80);
+  assert.equal(w.freeAgents[0].started, 41.2);
+  assert.equal(w.freeAgents[2].rostered, null);
+});
+
+test('waiver wire keeps Sleeper rank order without research data', () => {
+  const w = waiverWire({ pool: [{ id: '1' }, { id: '2' }] });
+  assert.equal(w.hasResearch, false);
+  assert.deepEqual(w.freeAgents.map((p) => p.id), ['1', '2']);
+});
+
+test('trending players at positions the league does not start are flagged', () => {
+  const w = waiverWire({
+    pool: [{ id: '1', pos: 'K' }, { id: '2', pos: 'WR' }],
+    trending: { add: [{ player_id: '1', count: 9 }, { player_id: '2', count: 5 }] },
+    rosterPositions: ['QB', 'WR', 'FLEX', 'BN'],
+  });
+  assert.deepEqual(w.trendingAdds.map((p) => p.offLeague), [true, false]);
+  assert.deepEqual(w.offLeaguePositions, ['K']);
+});

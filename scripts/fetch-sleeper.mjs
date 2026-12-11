@@ -14,18 +14,22 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { API_BASE, LEAGUE_ID, MAX_WEEK, RAW_DIR } from './lib/config.mjs';
+import { API_BASE, API_COM_BASE, LEAGUE_ID, MAX_WEEK, RAW_DIR } from './lib/config.mjs';
+import { SLOT_ELIGIBILITY } from './lib/stats.mjs';
 
 const FORCE = process.argv.includes('--force');
 const IF_MISSING = process.argv.includes('--if-missing');
-const PLAYERS_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+// 20 hours, so a once-a-day scheduled run is never skipped by a few minutes.
+const PLAYERS_MAX_AGE_MS = 20 * 60 * 60 * 1000;
+// Fetch extra, since players already rostered in Chisai are filtered out on the page.
+const TRENDING_LIMIT = 50;
 const PAUSE_MS = 150;
 
 let calls = 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function get(urlPath) {
-  const url = `${API_BASE}${urlPath}`;
+async function get(urlPath, base = API_BASE) {
+  const url = `${base}${urlPath}`;
   for (let attempt = 1; attempt <= 5; attempt++) {
     calls++;
     const res = await fetch(url, { headers: { 'User-Agent': 'chisai-fantasy-site' } });
@@ -146,39 +150,109 @@ async function collectPlayerIds(leagueIds) {
   return ids;
 }
 
-async function updatePlayers(leagueIds) {
+const slimPlayer = (id, p) => ({
+  name: p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || id,
+  pos: p.position ?? null,
+  fpos: p.fantasy_positions ?? (p.position ? [p.position] : []),
+  team: p.team ?? null,
+});
+
+/**
+ * Downloads the full player list (about 5 MB) at most once a day and saves two small files:
+ *   players.json      every player that appears in the league's history (names for old games)
+ *   player_pool.json  active NFL players at positions this league starts, used for the
+ *                     waiver wire page (injury status, rank, age)
+ */
+async function updatePlayers(leagueIds, rosterPositions) {
   const file = path.join(RAW_DIR, 'players.json');
   const metaFile = path.join(RAW_DIR, 'players.meta.json');
   const meta = await readJson(metaFile);
   const age = meta ? Date.now() - Date.parse(meta.fetched_at) : Infinity;
-  const ids = await collectPlayerIds(leagueIds);
-  const existing = (await readJson(file)) ?? {};
-  const missing = [...ids].filter((id) => !existing[id]);
 
   if (!FORCE && age < PLAYERS_MAX_AGE_MS) {
-    console.log(`players: fetched ${Math.round(age / 3600000)}h ago, skipping (${missing.length} unknown ids)`);
-    return;
-  }
-  if (!FORCE && missing.length === 0 && age < 7 * PLAYERS_MAX_AGE_MS) {
-    console.log('players: all players known, skipping');
+    console.log(`players: fetched ${Math.round(age / 3600000)}h ago, skipping`);
     return;
   }
 
   console.log('players: fetching full NFL player list (once a day at most)');
-  const all = await get('/players/nfl');
+  const all = (await get('/players/nfl')) ?? {};
+  const ids = await collectPlayerIds(leagueIds);
   const slim = {};
-  for (const id of ids) {
-    const p = all?.[id];
-    if (!p) continue;
-    slim[id] = {
-      name: p.full_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || id,
-      pos: p.position ?? null,
-      fpos: p.fantasy_positions ?? (p.position ? [p.position] : []),
-      team: p.team ?? null,
-    };
-  }
+  for (const id of ids) if (all[id]) slim[id] = slimPlayer(id, all[id]);
+
+  // Keep every active player at a position Chisai starts (a few thousand), plus anyone currently
+  // trending, so trending players always have names even on days the list isn't re-downloaded.
+  const positions = new Set(rosterPositions.flatMap((s) => SLOT_ELIGIBILITY[s] ?? [s]));
+  const trending = (await readJson(path.join(RAW_DIR, 'trending.json'))) ?? {};
+  const trendingIds = new Set((trending.add ?? []).map((t) => String(t.player_id)));
+  const pool = Object.entries(all)
+    .filter(([id, p]) => trendingIds.has(id) || (p.active && p.team && (p.fantasy_positions ?? [p.position]).some((x) => positions.has(x))))
+    .map(([id, p]) => ({
+      id,
+      ...slimPlayer(id, p),
+      injury: p.injury_status ?? null,
+      status: p.status ?? null,
+      rank: p.search_rank ?? null,
+      age: p.age ?? null,
+      exp: p.years_exp ?? null,
+    }))
+    .sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+
   await writeJson(file, slim);
-  await writeJson(metaFile, { fetched_at: new Date().toISOString(), count: Object.keys(slim).length });
+  await writeJson(path.join(RAW_DIR, 'player_pool.json'), pool);
+  await writeJson(metaFile, { fetched_at: new Date().toISOString(), count: Object.keys(slim).length, pool: pool.length });
+}
+
+/** Most added players across all of Sleeper in the last 24 hours (1 small call). */
+async function updateTrending() {
+  const out = { fetched_at: new Date().toISOString(), lookback_hours: 24 };
+  out.add = (await get(`/players/nfl/trending/add?lookback_hours=24&limit=${TRENDING_LIMIT}`)) ?? [];
+  await writeJson(path.join(RAW_DIR, 'trending.json'), out);
+}
+
+/**
+ * % rostered and % started across all Sleeper leagues, as shown in the Sleeper mobile app.
+ * This endpoint is NOT in Sleeper's public docs, so it may change or vanish. It is called at
+ * most once a day, and any failure is logged and ignored: the site then hides those columns.
+ */
+async function updateResearch(state) {
+  const file = path.join(RAW_DIR, 'research.json');
+  const cached = await readJson(file);
+  const age = cached?.fetched_at ? Date.now() - Date.parse(cached.fetched_at) : Infinity;
+  if (!FORCE && age < PLAYERS_MAX_AGE_MS) {
+    console.log(`research: fetched ${Math.round(age / 3600000)}h ago, skipping`);
+    return;
+  }
+  const type = ['regular', 'post'].includes(state.season_type) ? state.season_type : null;
+  const week = Number(state.display_week || state.week || 0);
+  if (!type || !week) {
+    console.log('research: no NFL week in progress, skipping');
+    return;
+  }
+  try {
+    const raw = await get(`/players/nfl/research/${type}/${state.season}/${week}`, API_COM_BASE);
+    // Seen as { [player_id]: { owned, started } }; also accept an array of { player_id, owned, started }.
+    const entries = Array.isArray(raw)
+      ? raw.map((r) => [String(r.player_id ?? r.playerId), r])
+      : Object.entries(raw ?? {});
+    // Keep only players the site can show, so the committed file stays small.
+    const keep = new Set([
+      ...((await readJson(path.join(RAW_DIR, 'player_pool.json'))) ?? []).map((p) => p.id),
+      ...Object.keys((await readJson(path.join(RAW_DIR, 'players.json'))) ?? {}),
+    ]);
+    const players = {};
+    for (const [id, r] of entries) {
+      if (keep.size && !keep.has(id)) continue;
+      const owned = Number(r?.owned);
+      const started = Number(r?.started);
+      if (Number.isFinite(owned)) players[id] = [Math.round(owned * 10) / 10, Number.isFinite(started) ? Math.round(started * 10) / 10 : null];
+    }
+    if (!Object.keys(players).length) throw new Error('empty or unrecognised response');
+    await writeJson(file, { fetched_at: new Date().toISOString(), season: state.season, week, players });
+    console.log(`research: saved % rostered for ${Object.keys(players).length} players`);
+  } catch (err) {
+    console.warn(`research: skipped (${err.message}). The site will hide % rostered.`);
+  }
 }
 
 async function main() {
@@ -190,11 +264,13 @@ async function main() {
   await writeJson(path.join(RAW_DIR, 'state.json'), state);
 
   const chain = [];
+  let rosterPositions = [];
   const seen = new Set();
   let id = LEAGUE_ID;
   while (id && id !== '0' && !seen.has(id)) {
     seen.add(id);
     const league = await fetchLeague(id, state);
+    if (!chain.length) rosterPositions = league.roster_positions ?? [];
     chain.push({ league_id: id, season: league.season, name: league.name });
     id = league.previous_league_id;
   }
@@ -204,7 +280,9 @@ async function main() {
     fetched_at: new Date().toISOString(),
   });
 
-  await updatePlayers(chain.map((c) => c.league_id));
+  await updateTrending();
+  await updatePlayers(chain.map((c) => c.league_id), rosterPositions);
+  await updateResearch(state);
   console.log(`Done. ${chain.length} season(s), ${calls} API call(s).`);
 }
 
