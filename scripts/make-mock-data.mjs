@@ -99,12 +99,16 @@ for (const s of seasons) {
       const type = rand() < 0.1 ? 'trade' : rand() < 0.5 ? 'waiver' : 'free_agent';
       const add = String(nextId++);
       players[add] = { name: `Player ${add}`, pos: 'WR', fpos: ['WR'], team: pick(NFL) };
+      const other = (rid % owners.length) + 1;
+      const back = String(nextId++);
+      players[back] = { name: `Player ${back}`, pos: 'RB', fpos: ['RB'], team: pick(NFL) };
       tx.push({
         type,
         status: rand() < 0.9 ? 'complete' : 'failed',
-        roster_ids: type === 'trade' ? [rid, (rid % owners.length) + 1] : [rid],
-        adds: { [add]: rid },
-        drops: null,
+        roster_ids: type === 'trade' ? [rid, other] : [rid],
+        adds: type === 'trade' ? { [add]: rid, [back]: other } : { [add]: rid },
+        drops: type === 'trade' ? { [add]: other, [back]: rid } : rand() < 0.8 ? { [back]: rid } : null,
+        status_updated: Date.UTC(Number(s.season), 8, 1 + w * 7, 10 + k),
         settings: type === 'waiver' ? { waiver_bid: Math.floor(rand() * 20) } : null,
         leg: w,
         created: Date.now(),

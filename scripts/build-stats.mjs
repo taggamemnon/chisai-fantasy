@@ -13,6 +13,7 @@ import {
   startSitAccuracy,
   teamDirectory,
   transactionLeaders,
+  transactionLog,
   waiverWire,
 } from './lib/stats.mjs';
 
@@ -76,6 +77,7 @@ async function loadSeason(leagueId, state, players) {
     lastWeek: weeks.at(-1) ?? 0,
     standings: standings(rosters, dir_),
     transactions: transactionLeaders(transactions, dir_),
+    txLog: transactionLog(transactions, dir_, players),
     startSit: startSitAccuracy(scoredMatchups, weeks, league.roster_positions ?? [], players, dir_),
     champion: team(bracket.champion),
     runnerUp: team(bracket.runnerUp),
@@ -113,7 +115,7 @@ function seasonRecords(seasons) {
     s.standings.map((r) => {
       const tx = s.transactions.find((t) => t.rosterId === r.rosterId);
       const ss = s.startSit.find((t) => t.rosterId === r.rosterId);
-      return { season: s.season, complete: s.status === 'complete', team: r.team, manager: r.manager, wins: r.wins, losses: r.losses, ties: r.ties, pf: r.pf, games: r.wins + r.losses + r.ties, transactions: tx?.total ?? 0, accuracy: ss?.accuracy ?? null };
+      return { season: s.season, complete: s.status === 'complete', team: r.team, manager: r.manager, wins: r.wins, losses: r.losses, ties: r.ties, pf: r.pf, games: r.wins + r.losses + r.ties, transactions: tx?.total ?? 0, txBreakdown: tx ? { waivers: tx.waivers, freeAgents: tx.freeAgents, trades: tx.trades } : null, accuracy: ss?.accuracy ?? null };
     }),
   );
   const done = rows.filter((r) => r.complete && r.games > 0);
@@ -121,7 +123,7 @@ function seasonRecords(seasons) {
     mostPoints: [...done].sort((a, b) => b.pf - a.pf).slice(0, TOP),
     fewestPoints: [...done].sort((a, b) => a.pf - b.pf).slice(0, TOP),
     bestRecord: [...done].sort((a, b) => b.wins / b.games - a.wins / a.games || b.pf - a.pf).slice(0, TOP),
-    mostTransactions: [...rows].sort((a, b) => b.transactions - a.transactions).slice(0, TOP),
+    mostTransactions: rows.filter((r) => r.transactions > 0).sort((a, b) => b.transactions - a.transactions || a.season.localeCompare(b.season)).slice(0, TOP),
     bestStartSit: done.filter((r) => r.accuracy != null).sort((a, b) => b.accuracy - a.accuracy).slice(0, TOP),
   };
 }
@@ -185,6 +187,8 @@ async function main() {
   // Newest season first. Show the newest one that has games as the "featured" season.
   seasons.sort((a, b) => Number(b.season) - Number(a.season));
   const featured = seasons.find((s) => s.weeksPlayed > 0) ?? seasons[0];
+  // The Transactions page always shows the current league year, even before week 1.
+  const current = seasons[0];
 
   // Waiver wire uses the current league's rosters and IR settings.
   const currentId = history.seasons[0]?.league_id;
@@ -214,7 +218,14 @@ async function main() {
     fetchedAt: history.fetched_at,
     nflWeek: state.display_week ?? state.week ?? null,
     league: { name: seasons[0]?.name ?? 'Chisai', avatar: seasons[0]?.avatar ?? null, currentSeason: seasons[0]?.season, status: seasons[0]?.status },
-    featured: featured && { ...featured, games: undefined },
+    featured: featured && { ...featured, games: undefined, txLog: undefined },
+    currentTransactions: current && {
+      season: current.season,
+      status: current.status,
+      lastWeek: current.lastWeek,
+      leaders: current.transactions,
+      log: current.txLog,
+    },
     seasons: seasons.map((s) => ({
       season: s.season,
       leagueId: s.leagueId,
@@ -227,7 +238,7 @@ async function main() {
       topScorer: [...s.standings].sort((a, b) => b.pf - a.pf)[0] ?? null,
     })),
     waivers,
-    seasonDetails: seasons.map((s) => ({ ...s, games: undefined })),
+    seasonDetails: seasons.map((s) => ({ ...s, games: undefined, txLog: undefined })),
     recordBook: {
       allTime: allTime(seasons, latestNames),
       games: gameRecords(seasons),

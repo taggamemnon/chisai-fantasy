@@ -1,18 +1,96 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import TransactionLeaders from '../../components/TransactionLeaders.astro';
-import { site } from '../../lib/site';
+import TransactionLog from '../../components/TransactionLog.astro';
+import { site, url } from '../../lib/site';
 
-const f = site.featured ?? {};
+// Always the current league year, so the page resets when Sleeper starts a new season.
+const c = site.currentTransactions ?? { leaders: [], log: [] };
+const teams = [...(c.leaders ?? [])].sort((a: any, b: any) => a.team.localeCompare(b.team));
+const types = [...new Set((c.log ?? []).map((m: any) => m.type))];
+const TYPE: Record<string, string> = { waiver: 'Waivers', free_agent: 'Free agents', trade: 'Trades' };
 ---
 
-<Layout title="Transactions">
+<Layout title="Transactions" description={`Every waiver claim, free agent pickup and trade in the Chisai league's ${c.season} season.`}>
   <h1>Who made the most moves?</h1>
   <p class="lede">
-    Completed waiver claims, free agent pickups and trades in {f.season}. A trade counts once for each team in it. Failed
-    waiver claims and commissioner moves are not counted.
+    Completed waiver claims, free agent pickups and trades in the {c.season} season{c.status !== 'complete' && ' so far'}. A
+    trade counts once for each team in it. Failed waiver claims and commissioner moves are not counted. The most moves in
+    any one season is in the <a href={url('/record-book/')}>record book</a>.
   </p>
   <section class="card">
-    <TransactionLeaders rows={f.transactions} />
+    <TransactionLeaders rows={c.leaders} />
   </section>
+
+  <section class="card">
+    <h2>Every move in {c.season}</h2>
+    {
+      c.log?.length > 0 && (
+        <form class="filters" id="tx-filters" aria-controls="tx-log">
+          <label class="visually-hidden" for="tx-team">Team</label>
+          <select id="tx-team" name="team">
+            <option value="">All teams</option>
+            {teams.map((t: any) => <option value={t.rosterId}>{t.team}</option>)}
+          </select>
+          {types.length > 1 && (
+            <fieldset>
+              <legend class="visually-hidden">Type</legend>
+              <label><input type="radio" name="type" value="" checked /> All</label>
+              {types.map((t: any) => <label><input type="radio" name="type" value={t} /> {TYPE[t] ?? t}</label>)}
+            </fieldset>
+          )}
+        </form>
+      )
+    }
+    <TransactionLog moves={c.log} />
+    <p class="muted small" id="tx-empty" hidden>No moves match these filters.</p>
+    <nav class="pager" id="tx-pager" aria-label="Transaction pages" hidden>
+      <button type="button" data-step="-1">‹ Previous</button>
+      <span id="tx-page-label" aria-live="polite"></span>
+      <button type="button" data-step="1">Next ›</button>
+    </nav>
+  </section>
+
+  <script is:inline>
+  (() => {
+  const PAGE_SIZE = 12;
+  const form = document.getElementById('tx-filters');
+  const empty = document.getElementById('tx-empty');
+  const pager = document.getElementById('tx-pager');
+  const label = document.getElementById('tx-page-label');
+  const list = document.getElementById('tx-log');
+  const items = [...document.querySelectorAll('#tx-log > li')];
+  let page = 0;
+  const render = () => {
+    const data = form ? new FormData(form) : new Map();
+    const team = String(data.get('team') ?? '');
+    const type = String(data.get('type') ?? '');
+    const matches = items.filter(
+      (li) => (!team || li.dataset.teams.split(' ').includes(team)) && (!type || li.dataset.type === type),
+    );
+    const pages = Math.max(1, Math.ceil(matches.length / PAGE_SIZE));
+    page = Math.min(Math.max(0, page), pages - 1);
+    const visible = new Set(matches.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE));
+    items.forEach((li) => { li.hidden = !visible.has(li); });
+    if (empty) empty.hidden = matches.length > 0 || items.length === 0;
+    if (pager) {
+      pager.hidden = pages < 2;
+      const first = matches.length ? page * PAGE_SIZE + 1 : 0;
+      const last = Math.min(matches.length, (page + 1) * PAGE_SIZE);
+      label.textContent = `${first}–${last} of ${matches.length}`;
+      pager.querySelector('[data-step="-1"]').disabled = page === 0;
+      pager.querySelector('[data-step="1"]').disabled = page >= pages - 1;
+    }
+  };
+  form?.addEventListener('change', () => { page = 0; render(); });
+  pager?.addEventListener('click', (e) => {
+    const step = Number(e.target.closest('button')?.dataset.step);
+    if (!step) return;
+    page += step;
+    render();
+    list?.scrollIntoView({ block: 'nearest' });
+  });
+  render();
+  })();
+  </script>
 </Layout>

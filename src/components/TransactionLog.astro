@@ -1,0 +1,37 @@
+---
+// Every completed move in one season, newest first. Each move is one list item;
+// the page script pages and filters items by their data attributes.
+interface Props {
+  moves: any[];
+}
+const { moves = [] } = Astro.props;
+
+const TYPE: Record<string, string> = { waiver: 'Waiver', free_agent: 'Free agent', trade: 'Trade' };
+const day = (ms: number | null) =>
+  ms ? new Date(ms).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' }) : null;
+---
+
+{
+  moves.length === 0 ? (
+    <p class="muted">No moves yet this season.</p>
+  ) : (
+    <ol class="tx-log" id="tx-log">
+      {moves.map((m) => (
+        <li data-type={m.type} data-teams={m.sides.map((s: any) => s.rosterId).join(' ')}>
+          <div class="tx-meta">
+            <span class={`badge tx-${m.type}`}>{TYPE[m.type] ?? m.type}</span>
+            {m.faab != null && <span>${m.faab}</span>}
+            <span class="muted">{[m.week && `Week ${m.week}`, day(m.at)].filter(Boolean).join(' · ')}</span>
+          </div>
+          {m.sides.map((s: any) => (
+            <div class="tx-side">
+              <span class="team-name">{s.team}</span>
+              {s.adds.map((a: string) => <span class="tx-add"><span aria-label={m.type === 'trade' ? 'Gets' : 'Added'}>+</span> {a}</span>)}
+              {s.drops.map((d: string) => <span class="tx-drop"><span aria-label={m.type === 'trade' ? 'Sends' : 'Dropped'}>−</span> {d}</span>)}
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+  )
+}

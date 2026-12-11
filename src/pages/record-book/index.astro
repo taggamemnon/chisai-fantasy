@@ -9,6 +9,12 @@ const rb = site.recordBook ?? { allTime: [], games: {}, seasons: {} };
 const g = rb.games ?? {};
 const s = rb.seasons ?? {};
 const when = (x: any) => `${x.season} week ${x.week}${x.playoffs ? ' (playoffs)' : ''}`;
+// "2025 · 12 waivers, 5 FA, 2 trades", with "so far" while that season is still going.
+const txDetail = (x: any) => {
+  const b = x.txBreakdown;
+  const parts = b ? [b.waivers && `${b.waivers} waivers`, b.freeAgents && `${b.freeAgents} FA`, b.trades && `${b.trades} trade${b.trades === 1 ? '' : 's'}`].filter(Boolean) : [];
+  return `${x.season}${x.complete ? '' : ' (so far)'}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
+};
 const seasonsCovered = (site.seasons ?? []).map((x: any) => x.season).sort();
 const span = seasonsCovered.length > 1 ? `${seasonsCovered[0]}–${seasonsCovered.at(-1)}` : seasonsCovered[0];
 ---
@@ -60,7 +66,7 @@ const span = seasonsCovered.length > 1 ? `${seasonsCovered[0]}–${seasonsCovere
     <RecordList title="Most points in a season" items={(s.mostPoints ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: fmt(x.pf) }))} />
     <RecordList title="Fewest points in a season" items={(s.fewestPoints ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: fmt(x.pf) }))} />
     <RecordList title="Best record" items={(s.bestRecord ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: record(x) }))} />
-    <RecordList title="Most transactions in a season" items={(s.mostTransactions ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: String(x.transactions) }))} />
+    <RecordList title="Most transactions in a season" items={(s.mostTransactions ?? []).map((x: any) => ({ who: x.team, detail: txDetail(x), value: String(x.transactions) }))} />
     <RecordList title="Best start/sit accuracy" items={(s.bestStartSit ?? []).map((x: any) => ({ who: x.team, detail: x.season, value: `${fmt(x.accuracy, 1)}%` }))} />
   </div>
 </Layout>

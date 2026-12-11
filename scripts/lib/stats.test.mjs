@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { bracketResults, games, optimalLineup, standings, teamDirectory, transactionLeaders } from './stats.mjs';
+import { bracketResults, games, optimalLineup, standings, teamDirectory, transactionLeaders, transactionLog } from './stats.mjs';
 
 const players = {
   q1: { fpos: ['QB'] }, q2: { fpos: ['QB'] },
@@ -152,4 +152,30 @@ test('trending players at positions the league does not start are flagged', () =
   });
   assert.deepEqual(w.trendingAdds.map((p) => p.offLeague), [true, false]);
   assert.deepEqual(w.offLeaguePositions, ['K']);
+});
+
+test('transaction log lists completed moves newest first, with each side of a trade', () => {
+  const dir = teamDirectory(
+    [{ roster_id: 1, owner_id: 'a' }, { roster_id: 2, owner_id: 'b' }],
+    [{ user_id: 'a', display_name: 'Ann' }, { user_id: 'b', display_name: 'Bo' }],
+  );
+  const names = { p1: { name: 'Pat One', pos: 'RB', team: 'SF' }, p2: { name: 'Pete Two', pos: 'WR', team: 'KC' } };
+  const log = transactionLog(
+    [
+      { type: 'waiver', status: 'complete', roster_ids: [1], adds: { p1: 1 }, drops: { p2: 1 }, settings: { waiver_bid: 4 }, leg: 2, status_updated: 100 },
+      { type: 'waiver', status: 'failed', roster_ids: [2], adds: { p1: 2 }, leg: 2, status_updated: 100 },
+      { type: 'trade', status: 'complete', roster_ids: [1, 2], adds: { p1: 2, p2: 1 }, drops: { p1: 1, p2: 2 },
+        draft_picks: [{ season: '2027', round: 2, owner_id: 1, previous_owner_id: 2 }], leg: 3, status_updated: 200 },
+      { type: 'commissioner', status: 'complete', roster_ids: [2], leg: 3, status_updated: 300 },
+    ],
+    dir,
+    names,
+  );
+  assert.equal(log.length, 2);
+  assert.equal(log[0].type, 'trade');
+  const ann = log[0].sides.find((s) => s.manager === 'Ann');
+  assert.deepEqual(ann.adds, ['Pete Two (WR, KC)', '2027 round 2 pick']);
+  assert.deepEqual(ann.drops, ['Pat One (RB, SF)']);
+  assert.equal(log[1].faab, 4);
+  assert.deepEqual(log[1].sides[0].drops, ['Pete Two (WR, KC)']);
 });
