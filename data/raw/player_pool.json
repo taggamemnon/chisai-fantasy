@@ -374,7 +374,7 @@
   "injury": "Questionable",
   "status": "Active",
   "rank": 19,
-  "age": 23,
+  "age": 24,
   "exp": 2
  },
  {
@@ -1267,7 +1267,7 @@
    "WR"
   ],
   "team": "JAX",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 68,
   "age": 24,
@@ -1379,7 +1379,7 @@
    "WR"
   ],
   "team": "JAX",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 77,
   "age": 30,
@@ -1940,8 +1940,8 @@
    "RB"
   ],
   "team": "NYG",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": "Questionable",
+  "status": "Active",
   "rank": 110,
   "age": 27,
   "exp": 2
@@ -2444,8 +2444,8 @@
    "RB"
   ],
   "team": "PHI",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": "Questionable",
+  "status": "Active",
   "rank": 147,
   "age": 24,
   "exp": 3
@@ -2528,8 +2528,8 @@
    "RB"
   ],
   "team": "DET",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": "Questionable",
+  "status": "Active",
   "rank": 151,
   "age": 27,
   "exp": 4
@@ -3788,7 +3788,7 @@
    "WR"
   ],
   "team": "DET",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 287,
   "age": 33,
@@ -4236,7 +4236,7 @@
    "RB"
   ],
   "team": "IND",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 375,
   "age": 25,
@@ -5317,7 +5317,7 @@
   "injury": null,
   "status": "Active",
   "rank": 497,
-  "age": 23,
+  "age": 24,
   "exp": 1
  },
  {
@@ -6294,7 +6294,7 @@
    "TE"
   ],
   "team": "JAX",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 550,
   "age": 27,
@@ -7571,7 +7571,7 @@
   "injury": "Out",
   "status": "Active",
   "rank": 610,
-  "age": 24,
+  "age": 25,
   "exp": 0
  },
  {
@@ -7904,7 +7904,7 @@
    "TE"
   ],
   "team": "PIT",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 619,
   "age": 32,
@@ -7960,8 +7960,8 @@
    "WR"
   ],
   "team": "WAS",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 620,
   "age": 25,
   "exp": 2
@@ -8189,6 +8189,20 @@
   "rank": 630,
   "age": 32,
   "exp": 8
+ },
+ {
+  "id": "5938",
+  "name": "Lil'Jordan Humphrey",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "DEN",
+  "injury": null,
+  "status": "Active",
+  "rank": 630,
+  "age": 28,
+  "exp": 7
  },
  {
   "id": "11582",
