@@ -40,6 +40,33 @@ Each block on the site is an Astro component in `src/components/` that takes pla
 - **Waiver wire** lists players no Chisai team has rostered, ordered by Sleeper's player ranking (`search_rank`). A player is **IR eligible** when the league has IR slots and their injury status is IR or PUP, or a status the league allows on IR (Out, Doubtful, Suspended, etc., from the league's `reserve_allow_*` settings). It also shows **% Rostered / % Start** across all Sleeper leagues (the numbers in Sleeper's mobile app), from the undocumented `api.sleeper.com/players/nfl/research/<type>/<season>/<week>` endpoint, fetched once a day. If that endpoint fails or changes, the fetch logs a warning, the columns are hidden and free agents fall back to Sleeper's player ranking. Sleeper-wide trending adds (last 24 hours) are shown too, limited to players nobody in Chisai has rostered.
 - **Record book** follows each manager's Sleeper user ID across seasons, so records stay with the person when they rename their team. Champions come from the winners bracket.
 
+## The 2025 Yahoo season
+
+Before moving to Sleeper in 2026, Chisai played on Yahoo. The 2025 Yahoo season (league 522741) is downloaded once and committed in `data/yahoo/2025/`, so it shows up in the record book, the champions list and at `/seasons/2025/`, and the site never calls Yahoo for it again.
+
+- `scripts/lib/yahoo-client.mjs` is a small, reusable Yahoo Fantasy API client (OAuth token refresh, rate-limit retries, helpers for Yahoo's JSON shape). Use it for future Yahoo features too.
+- `scripts/lib/yahoo.mjs` turns the saved responses into the same season shape as the Sleeper seasons (standings, games, transactions, start/sit from weekly lineups). It has tests.
+- `scripts/fetch-yahoo.mjs` (`npm run fetch:yahoo`) does the download: league, settings, standings, transactions, every week's scoreboard and every team's weekly lineup (about 220 calls). Files already saved are skipped, so a run that stops part way can be run again.
+- **Managers:** records follow the person, so each Yahoo manager has to be matched to their Sleeper user. Exact matches of Yahoo nickname or team name to Sleeper names happen automatically; the rest go in `data/yahoo/managers.json` (Yahoo manager guid → Sleeper user ID). `npm run stats` lists anyone not matched.
+
+### Credentials
+
+Never commit Yahoo keys or tokens. They live in GitHub Actions secrets (**Settings → Secrets and variables → Actions**):
+
+| Secret | What it is |
+| --- | --- |
+| `YAHOO_CLIENT_ID` | The Yahoo app's Client ID (Consumer Key) |
+| `YAHOO_CLIENT_SECRET` | The Yahoo app's Client Secret (Consumer Secret) |
+| `YAHOO_REFRESH_TOKEN` | Optional. Only needed for features that call Yahoo on a schedule. Get one with `npm run yahoo:auth` on your own computer. |
+
+Netlify does not need any of them: deploys use the committed data.
+
+### Running the import
+
+1. Open `https://api.login.yahoo.com/oauth2/request_auth?client_id=<YAHOO_CLIENT_ID>&redirect_uri=https%3A%2F%2Flocalhost%3A8080&response_type=code`, sign in and click **Agree**.
+2. The browser lands on a `https://localhost:8080/?code=...` page that does not load. That is expected. Copy the code after `code=`.
+3. Within 10 minutes, go to **Actions → Import Yahoo season → Run workflow**, paste the code into the first box and run it. It commits `data/yahoo/2025/` to `main`, which redeploys the site.
+
 ## Local development
 
 Requires Node 22.

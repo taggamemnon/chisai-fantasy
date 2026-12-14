@@ -19,6 +19,7 @@ const nav = [
 ];
 const current = Astro.url.pathname;
 const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
+const yahooYears = (site.seasons ?? []).filter((s: any) => s.source === 'yahoo').map((s: any) => s.season).sort();
 ---
 
 <!doctype html>
@@ -72,6 +73,7 @@ const updated = site.fetchedAt ? new Date(site.fetchedAt) : null;
     <footer class="site-footer wrap">
       <p>
         Data from the <a href="https://docs.sleeper.com/">Sleeper API</a>
+        {yahooYears.length > 0 && <> and Yahoo Fantasy ({yahooYears.join(', ')})</>}
         {updated && <>, last updated <time datetime={updated.toISOString()}>{updated.toUTCString().replace(' GMT', ' UTC')}</time></>}.
       </p>
     </footer>
