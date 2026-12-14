@@ -217,6 +217,10 @@ function allTime(seasons, latestNames) {
     .sort((x, y) => y.titles - x.titles || y.winPct - x.winPct || y.pf - x.pf);
 }
 
+function recordBook(seasons, latestNames) {
+  return { allTime: allTime(seasons, latestNames), games: gameRecords(seasons), seasons: seasonRecords(seasons) };
+}
+
 async function main() {
   const history = await readJson(path.join(RAW_DIR, 'history.json'));
   if (!history) {
@@ -290,11 +294,9 @@ async function main() {
     })),
     waivers,
     seasonDetails: seasons.map((s) => ({ ...s, games: undefined, txLog: undefined })),
-    recordBook: {
-      allTime: allTime(seasons, latestNames),
-      games: gameRecords(seasons),
-      seasons: seasonRecords(seasons),
-    },
+    recordBook: recordBook(seasons, latestNames),
+    // The same record book without the Yahoo season, for the "Sleeper seasons only" switch.
+    recordBookSleeper: seasons.some((s) => s.source === 'yahoo') ? recordBook(seasons.filter((s) => s.source !== 'yahoo'), latestNames) : null,
   };
 
   await fs.mkdir(path.dirname(SITE_JSON), { recursive: true });
