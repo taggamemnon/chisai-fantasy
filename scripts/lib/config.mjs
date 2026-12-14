@@ -21,3 +21,8 @@ export const MAX_WEEK = 18;
 
 // Undocumented host the Sleeper apps use for % rostered / % started ("research").
 export const API_COM_BASE = process.env.SLEEPER_COM_BASE || 'https://api.sleeper.com';
+
+// Seasons imported once from Yahoo (before the league moved to Sleeper). See scripts/fetch-yahoo.mjs.
+export const YAHOO_DIR = path.join(DATA_DIR, 'yahoo');
+// Hand-kept Yahoo manager -> Sleeper user map. Always read from the repo's data/, also with mock data.
+export const YAHOO_MANAGERS = path.join(root, 'data', 'yahoo', 'managers.json');

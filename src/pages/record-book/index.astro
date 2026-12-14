@@ -16,13 +16,14 @@ const txDetail = (x: any) => {
   return `${x.season}${x.complete ? '' : ' (so far)'}${parts.length ? ` · ${parts.join(', ')}` : ''}`;
 };
 const seasonsCovered = (site.seasons ?? []).map((x: any) => x.season).sort();
+const hasYahoo = (site.seasons ?? []).some((x: any) => x.source === 'yahoo');
 const span = seasonsCovered.length > 1 ? `${seasonsCovered[0]}–${seasonsCovered.at(-1)}` : seasonsCovered[0];
 ---
 
 <Layout title="Record book">
   <h1>Record book</h1>
   <p class="lede">
-    All-time totals and league records for every Chisai season on Sleeper ({span}). Records follow the manager, not the
+    All-time totals and league records for every Chisai season{hasYahoo ? ' on Yahoo and Sleeper' : ' on Sleeper'} ({span}). Records follow the manager, not the
     team name, so they carry over when someone renames their team.
   </p>
 

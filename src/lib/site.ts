@@ -17,8 +17,9 @@ export const fmt = (n: number | null | undefined, digits = 2) =>
 export const record = (r: { wins: number; losses: number; ties?: number }) =>
   `${r.wins}-${r.losses}${r.ties ? `-${r.ties}` : ''}`;
 
+/** Sleeper avatar ids become CDN links; Yahoo seasons already store a full logo URL. */
 export const avatarUrl = (id: string | null | undefined) =>
-  id ? `https://sleepercdn.com/avatars/thumbs/${id}` : null;
+  !id ? null : /^https?:\/\//.test(id) ? id : `https://sleepercdn.com/avatars/thumbs/${id}`;
 
 /** Link to a file in public/ (no trailing slash). */
 export function asset(path: string): string {

@@ -11,6 +11,6 @@ const { season } = Astro.props;
 
 <Layout title={`${season.season} season`}>
   <h1>{season.season} season</h1>
-  <p class="lede">{season.status === 'complete' ? 'Final results.' : `In progress, through week ${season.lastWeek}.`}</p>
+  <p class="lede">{season.status === 'complete' ? 'Final results.' : `In progress, through week ${season.lastWeek}.`}{season.source === 'yahoo' && ' Played on Yahoo, before the league moved to Sleeper.'}</p>
   <SeasonView season={season} />
 </Layout>

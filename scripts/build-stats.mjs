@@ -4,7 +4,8 @@
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { RAW_DIR, SITE_JSON } from './lib/config.mjs';
+import { RAW_DIR, SITE_JSON, YAHOO_DIR, YAHOO_MANAGERS } from './lib/config.mjs';
+import { yahooSeason } from './lib/yahoo.mjs';
 import {
   bracketResults,
   completedWeeks,
@@ -85,6 +86,54 @@ async function loadSeason(leagueId, state, players) {
     playoffTeams: bracket.playoffTeams.map((rid) => team(rid)?.ownerId).filter(Boolean),
     games: seasonGames.map((g) => ({ ...g, a: { ...g.a, ...team(g.a.rosterId) }, b: { ...g.b, ...team(g.b.rosterId) } })),
   };
+}
+
+/**
+ * Seasons imported from Yahoo (data/yahoo/<season>/). A season that fails to load is skipped with
+ * a warning so the site still builds.
+ */
+async function loadYahooSeasons(sleeperSeasons) {
+  let dirs = [];
+  try {
+    dirs = (await fs.readdir(YAHOO_DIR, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
+  } catch {
+    return [];
+  }
+  const sleeperYears = new Set(sleeperSeasons.map((s) => s.season));
+  const sleeperPeople = sleeperSeasons.flatMap((s) => s.standings);
+  const manualMap = (await readJson(YAHOO_MANAGERS, {}))?.map ?? {};
+  const out = [];
+  for (const name of dirs.sort()) {
+    const dir = path.join(YAHOO_DIR, name);
+    try {
+      const league = await readJson(path.join(dir, 'league.json'));
+      if (!league) continue;
+      const rosters = {};
+      for (const f of await fs.readdir(path.join(dir, 'rosters')).catch(() => [])) {
+        if (/^\d+\.json$/.test(f)) rosters[path.basename(f, '.json')] = await readJson(path.join(dir, 'rosters', f), {});
+      }
+      const s = yahooSeason(
+        {
+          league,
+          settings: await readJson(path.join(dir, 'settings.json')),
+          standings: await readJson(path.join(dir, 'standings.json')),
+          transactions: await readJson(path.join(dir, 'transactions.json')),
+          scoreboards: await readWeeks(path.join(dir, 'scoreboard')),
+          rosters,
+        },
+        { sleeperPeople, manualMap },
+      );
+      if (sleeperYears.has(s.season)) continue;
+      const unmatched = s.managerMatches.filter((m) => m.how === 'none');
+      console.log(`Yahoo ${s.season}: ${s.standings.length} teams, ${s.games.length} games. Managers matched to Sleeper: ${s.managerMatches.length - unmatched.length}/${s.managerMatches.length}.`);
+      for (const m of unmatched) console.log(`  Not matched: ${m.team} (${m.nickname ?? 'name hidden'}), guid ${m.guid}. Add it to data/yahoo/managers.json.`);
+      delete s.managerMatches;
+      out.push(s);
+    } catch (err) {
+      console.warn(`Skipping Yahoo data in ${name}: ${err.message}`);
+    }
+  }
+  return out;
 }
 
 function gameRecords(seasons) {
@@ -184,6 +233,7 @@ async function main() {
     const s = await loadSeason(league_id, state, players);
     if (s) seasons.push(s);
   }
+  seasons.push(...(await loadYahooSeasons(seasons)));
   // Newest season first. Show the newest one that has games as the "featured" season.
   seasons.sort((a, b) => Number(b.season) - Number(a.season));
   const featured = seasons.find((s) => s.weeksPlayed > 0) ?? seasons[0];
@@ -229,6 +279,7 @@ async function main() {
     seasons: seasons.map((s) => ({
       season: s.season,
       leagueId: s.leagueId,
+      source: s.source ?? 'sleeper',
       status: s.status,
       weeksPlayed: s.weeksPlayed,
       champion: s.champion,

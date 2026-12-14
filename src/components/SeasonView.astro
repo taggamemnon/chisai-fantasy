@@ -13,7 +13,7 @@ const { season: s } = Astro.props;
 {
   s.champion && (
     <section class="card trophy">
-      <strong>🏆 {s.champion.team}</strong> <span class="muted">({s.champion.manager})</span> won the {s.season} title
+      <strong>🏆 {s.champion.team}</strong> {s.champion.manager !== s.champion.team && <span class="muted">({s.champion.manager})</span>} won the {s.season} title
       {s.runnerUp && <>, beating {s.runnerUp.team} in the final</>}.
     </section>
   )

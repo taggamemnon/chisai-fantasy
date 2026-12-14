@@ -1,0 +1,72 @@
+name: Import Yahoo season
+
+# One-time download of the 2025 Yahoo season (before Chisai moved to Sleeper) into data/yahoo/.
+# Run it by hand from the Actions tab. It needs the YAHOO_CLIENT_ID and YAHOO_CLIENT_SECRET
+# repository secrets, plus a fresh sign-in code (or a YAHOO_REFRESH_TOKEN secret).
+# The saved files are committed to main, which redeploys the site.
+
+on:
+  workflow_dispatch:
+    inputs:
+      auth_code:
+        description: 'Sign-in code from Yahoo (the part after code= in the address bar). Works once, for about 10 minutes.'
+        required: false
+      season:
+        description: 'Yahoo season'
+        default: '2025'
+      league_id:
+        description: 'Yahoo league ID'
+        default: '522741'
+      force:
+        description: 'Download again even if already saved'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hide the sign-in code in logs
+        run: |
+          code="$(jq -r '.inputs.auth_code // empty' "$GITHUB_EVENT_PATH")"
+          [ -n "$code" ] && echo "::add-mask::$code" || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download from Yahoo
+        env:
+          YAHOO_CLIENT_ID: ${{ secrets.YAHOO_CLIENT_ID }}
+          YAHOO_CLIENT_SECRET: ${{ secrets.YAHOO_CLIENT_SECRET }}
+          YAHOO_REFRESH_TOKEN: ${{ secrets.YAHOO_REFRESH_TOKEN }}
+          YAHOO_AUTH_CODE: ${{ inputs.auth_code }}
+          YAHOO_SEASON: ${{ inputs.season }}
+          YAHOO_LEAGUE_ID: ${{ inputs.league_id }}
+        run: npm run fetch:yahoo -- ${{ inputs.force && '--force' || '' }}
+      # Save whatever was downloaded, even if the run stopped part way; a re-run picks up from there.
+      - name: Commit Yahoo data
+        if: always()
+        env:
+          SEASON: ${{ inputs.season }}
+        run: |
+          if [ -z "$(git status --porcelain data/yahoo)" ]; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/yahoo
+          git commit -m "Import Yahoo $SEASON season"
+          git pull --rebase
+          git push
+      - name: Check the site still builds
+        run: npm run build
