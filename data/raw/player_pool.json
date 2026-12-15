@@ -791,7 +791,7 @@
    "QB"
   ],
   "team": "JAX",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 42,
   "age": 27,
@@ -833,7 +833,7 @@
    "RB"
   ],
   "team": "JAX",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 44,
   "age": 23,
@@ -1043,7 +1043,7 @@
    "WR"
   ],
   "team": "SF",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 60,
   "age": 33,
@@ -1169,7 +1169,7 @@
    "RB"
   ],
   "team": "PIT",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 65,
   "age": 28,
@@ -1183,7 +1183,7 @@
    "TE"
   ],
   "team": "GB",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 65,
   "age": 26,
@@ -2143,20 +2143,6 @@
   "exp": 2
  },
  {
-  "id": "2747",
-  "name": "Jason Myers",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "SEA",
-  "injury": null,
-  "status": "Active",
-  "rank": 124,
-  "age": 35,
-  "exp": 11
- },
- {
   "id": "13305",
   "name": "Mike Washington Jr.",
   "pos": "RB",
@@ -2192,7 +2178,7 @@
    "RB"
   ],
   "team": "JAX",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 125,
   "age": 27,
@@ -2223,7 +2209,7 @@
   "injury": "IR",
   "status": "Inactive",
   "rank": 126,
-  "age": 23,
+  "age": 24,
   "exp": 1
  },
  {
@@ -2262,7 +2248,7 @@
    "WR"
   ],
   "team": "SF",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 130,
   "age": 30,
@@ -2290,7 +2276,7 @@
    "TE"
   ],
   "team": "LAC",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 131,
   "age": 30,
@@ -2490,20 +2476,6 @@
   "status": "Active",
   "rank": 148,
   "age": 24,
-  "exp": 3
- },
- {
-  "id": "11539",
-  "name": "Jake Bates",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "DET",
-  "injury": null,
-  "status": "Active",
-  "rank": 148,
-  "age": 27,
   "exp": 3
  },
  {
@@ -3067,20 +3039,6 @@
   "exp": 3
  },
  {
-  "id": "2020",
-  "name": "Cairo Santos",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "CHI",
-  "injury": null,
-  "status": "Active",
-  "rank": 190,
-  "age": 35,
-  "exp": 12
- },
- {
   "id": "11579",
   "name": "Audric Estime",
   "pos": "RB",
@@ -3557,20 +3515,6 @@
   "exp": 2
  },
  {
-  "id": "6083",
-  "name": "Matt Gay",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "LV",
-  "injury": null,
-  "status": "Active",
-  "rank": 239,
-  "age": 32,
-  "exp": 7
- },
- {
   "id": "11633",
   "name": "Jamari Thrash",
   "pos": "WR",
@@ -3886,7 +3830,7 @@
    "RB"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 316,
   "age": 28,
@@ -4138,7 +4082,7 @@
    "QB"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 362,
   "age": 22,
@@ -4418,7 +4362,7 @@
    "QB"
   ],
   "team": "SF",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 403,
   "age": 28,
@@ -5174,7 +5118,7 @@
    "RB"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 488,
   "age": 23,
@@ -6245,6 +6189,20 @@
   "exp": 2
  },
  {
+  "id": "12851",
+  "name": "Rivaldo Fairweather",
+  "pos": "TE",
+  "fpos": [
+   "TE"
+  ],
+  "team": "CHI",
+  "injury": null,
+  "status": "Active",
+  "rank": 549,
+  "age": 24,
+  "exp": 1
+ },
+ {
   "id": "13516",
   "name": "Max Bredeson",
   "pos": "RB",
@@ -6336,7 +6294,7 @@
    "TE"
   ],
   "team": "CHI",
-  "injury": "Doubtful",
+  "injury": "Out",
   "status": "Active",
   "rank": 552,
   "age": 30,
@@ -6620,6 +6578,20 @@
   "status": "Active",
   "rank": 570,
   "age": 24,
+  "exp": 0
+ },
+ {
+  "id": "13603",
+  "name": "Gregory Desrosiers Jr.",
+  "pos": "RB",
+  "fpos": [
+   "RB"
+  ],
+  "team": "LAC",
+  "injury": null,
+  "status": "Active",
+  "rank": 570,
+  "age": 25,
   "exp": 0
  },
  {
@@ -8436,7 +8408,7 @@
    "WR"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 636,
   "age": 24,
@@ -9379,20 +9351,6 @@
   "rank": 659,
   "age": 29,
   "exp": 3
- },
- {
-  "id": "1264",
-  "name": "Justin Tucker",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "KC",
-  "injury": null,
-  "status": "Active",
-  "rank": 660,
-  "age": 37,
-  "exp": 14
  },
  {
   "id": "6130",
@@ -10802,7 +10760,7 @@
    "WR"
   ],
   "team": "JAX",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 688,
   "age": 23,
