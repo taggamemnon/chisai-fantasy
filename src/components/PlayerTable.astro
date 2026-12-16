@@ -28,7 +28,7 @@ const pct = (n: number | null) => (n == null ? '–' : `${n.toFixed(n >= 10 ? 0 
       <table>
         <thead>
           <tr>
-            <th>Player</th>
+            <th class="pin">Player</th>
             <th>Status</th>
             {showPct && <th class="num" title="Share of all Sleeper leagues where this player is on a roster">Rost</th>}
             {showPct && <th class="num" title="Share of all Sleeper leagues where this player is in the starting lineup">Start</th>}
@@ -44,7 +44,7 @@ const pct = (n: number | null) => (n == null ? '–' : `${n.toFixed(n >= 10 ? 0 
               data-off-league={p.offLeague ? 'true' : undefined}
               hidden={p.offLeague ? true : undefined}
             >
-              <td class="player-cell">
+              <td class="player-cell pin">
                 <span class="team-name">{p.name}</span>
                 <span class="team-manager">{p.pos ?? '–'} · {p.team ?? 'FA'}</span>
               </td>

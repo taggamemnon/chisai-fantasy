@@ -12,22 +12,22 @@ const { seasons = [] } = Astro.props;
   <table>
     <thead>
       <tr>
-        <th>Season</th>
+        <th class="pin">Season</th>
         <th>Champion</th>
         <th>Runner-up</th>
-        <th>Regular season #1</th>
-        <th>Most points</th>
+        <th class="lo">Regular season #1</th>
+        <th class="lo">Most points</th>
       </tr>
     </thead>
     <tbody>
       {
         seasons.map((s) => (
           <tr>
-            <td><a href={url(`/seasons/${s.season}/`)}>{s.season}</a></td>
+            <td class="pin"><a href={url(`/seasons/${s.season}/`)}>{s.season}</a></td>
             <td>{s.champion ? <strong>🏆 {s.champion.team}</strong> : <span class="muted">{s.status === 'complete' ? '–' : 'In progress'}</span>}</td>
             <td>{s.runnerUp?.team ?? '–'}</td>
-            <td>{s.regularSeasonWinner?.team ?? '–'}</td>
-            <td>{s.topScorer?.team ?? '–'}</td>
+            <td class="lo">{s.regularSeasonWinner?.team ?? '–'}</td>
+            <td class="lo">{s.topScorer?.team ?? '–'}</td>
           </tr>
         ))
       }

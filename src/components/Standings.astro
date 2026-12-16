@@ -17,26 +17,26 @@ const hasMax = shown.some((r) => r.maxPf != null);
   <table>
     <thead>
       <tr>
-        <th class="num">#</th>
-        <th>Team</th>
+        <th class="num rank">#</th>
+        <th class="pin">Team</th>
         <th class="num">Record</th>
         <th class="num">PF</th>
-        <th class="num">PA</th>
-        {hasMax && <th class="num">Max PF</th>}
-        {!limit && <th class="num">Streak</th>}
+        <th class="num lo">PA</th>
+        {hasMax && <th class="num lo">Max PF</th>}
+        {!limit && <th class="num lo">Strk</th>}
       </tr>
     </thead>
     <tbody>
       {
         shown.map((r) => (
           <tr class={playoffSpots && r.rank === playoffSpots ? 'cutoff' : undefined}>
-            <td class="num">{r.rank}</td>
-            <td><TeamCell team={r.team} manager={r.manager} avatar={r.avatar} /></td>
+            <td class="num rank">{r.rank}</td>
+            <td class="pin"><TeamCell team={r.team} manager={r.manager} avatar={r.avatar} /></td>
             <td class="num">{record(r)}</td>
             <td class="num">{fmt(r.pf)}</td>
-            <td class="num">{fmt(r.pa)}</td>
-            {hasMax && <td class="num">{fmt(r.maxPf)}</td>}
-            {!limit && <td class="num">{r.streak ?? '–'}</td>}
+            <td class="num lo">{fmt(r.pa)}</td>
+            {hasMax && <td class="num lo">{fmt(r.maxPf)}</td>}
+            {!limit && <td class="num lo">{r.streak ?? '–'}</td>}
           </tr>
         ))
       }

@@ -1,0 +1,33 @@
+/*
+ * Chīsai Sushi Club palette, kept for later. Nothing on the site uses these yet.
+ * Drawn from the restaurant's badge (ink field, gold rope, cream ribbons, pink blossoms),
+ * its slate walls and gold Reservations button, and the orange-and-black sidewalk koi.
+ * The red is a nod to the hometown team, by color only.
+ * To try them, point the site's variables in global.css (e.g. --accent, --header) at these.
+ */
+:root {
+  --c-cream-50: #fbf8f0;   /* ribbon cream */
+  --c-cream-100: #f4eddc;
+  --c-cream-200: #e6dcc3;
+  --c-cream-300: #d9ceb0;
+  --c-ink-900: #16171b;    /* badge field and footer */
+  --c-ink-800: #23252c;
+  --c-ink-600: #454a59;
+  --c-slate-700: #4e5468;  /* walls and panels, white text safe */
+  --c-slate-500: #7a8093;  /* the restaurant's panel color */
+  --c-slate-300: #b3b8c6;
+  --c-slate-100: #e6e8ee;
+  --c-gold-700: #7d5f17;   /* gold for text on light */
+  --c-gold-500: #c9a24a;   /* rope border, Reservations button */
+  --c-gold-300: #e3c983;
+  --c-gold-100: #f6ecd2;
+  --c-koi-700: #a8461a;    /* koi orange, text-safe on light */
+  --c-koi-500: #f07a28;    /* sidewalk koi */
+  --c-koi-100: #fde5d3;
+  --c-blossom-400: #e98f98;
+  --c-red-700: #a3231b;    /* hometown red */
+  --c-red-600: #c0302a;
+  --c-red-100: #fbe3df;
+  --c-wasabi-700: #3f6b25;
+  --c-wasabi-100: #e3efd8;
+}
