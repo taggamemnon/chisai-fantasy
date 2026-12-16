@@ -1568,6 +1568,20 @@
   "exp": 4
  },
  {
+  "id": "11533",
+  "name": "Brandon Aubrey",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "DAL",
+  "injury": null,
+  "status": "Active",
+  "rank": 91,
+  "age": 31,
+  "exp": 3
+ },
+ {
   "id": "13294",
   "name": "Makai Lemon",
   "pos": "WR",
@@ -2486,7 +2500,7 @@
    "WR"
   ],
   "team": "SEA",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 150,
   "age": 28,
@@ -3893,6 +3907,20 @@
   "exp": 6
  },
  {
+  "id": "12154",
+  "name": "Messiah Swinson",
+  "pos": "TE",
+  "fpos": [
+   "TE"
+  ],
+  "team": "CAR",
+  "injury": null,
+  "status": "Active",
+  "rank": 335,
+  "age": 26,
+  "exp": 2
+ },
+ {
   "id": "10210",
   "name": "Cameron Latu",
   "pos": "TE",
@@ -3904,6 +3932,20 @@
   "status": "Active",
   "rank": 336,
   "age": 26,
+  "exp": 3
+ },
+ {
+  "id": "11311",
+  "name": "Jason Brownlee",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "LV",
+  "injury": null,
+  "status": "Active",
+  "rank": 336,
+  "age": 27,
   "exp": 3
  },
  {
@@ -4003,6 +4045,20 @@
   "rank": 351,
   "age": 27,
   "exp": 2
+ },
+ {
+  "id": "5113",
+  "name": "Cedrick Wilson Jr.",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "DET",
+  "injury": null,
+  "status": "Active",
+  "rank": 353,
+  "age": 31,
+  "exp": 8
  },
  {
   "id": "2505",
@@ -4743,7 +4799,7 @@
   "injury": "IR",
   "status": "Inactive",
   "rank": 454,
-  "age": 26,
+  "age": 27,
   "exp": 2
  },
  {
@@ -5293,20 +5349,6 @@
   "exp": 0
  },
  {
-  "id": "7559",
-  "name": "Ihmir Smith-Marsette",
-  "pos": "WR",
-  "fpos": [
-   "WR"
-  ],
-  "team": "BAL",
-  "injury": null,
-  "status": "Active",
-  "rank": 499,
-  "age": 27,
-  "exp": 5
- },
- {
   "id": "12775",
   "name": "Max Brosmer",
   "pos": "QB",
@@ -5457,7 +5499,7 @@
   "injury": "Out",
   "status": "Active",
   "rank": 503,
-  "age": 23,
+  "age": 24,
   "exp": 1
  },
  {
@@ -5821,7 +5863,7 @@
   "injury": null,
   "status": "Active",
   "rank": 527,
-  "age": 23,
+  "age": 24,
   "exp": 0
  },
  {
@@ -6294,8 +6336,8 @@
    "TE"
   ],
   "team": "CHI",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 552,
   "age": 30,
   "exp": 7
@@ -6451,7 +6493,7 @@
   "injury": "IR",
   "status": "Inactive",
   "rank": 563,
-  "age": 24,
+  "age": 25,
   "exp": 1
  },
  {
@@ -8044,7 +8086,7 @@
    "TE"
   ],
   "team": "BUF",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 627,
   "age": 24,
@@ -9153,7 +9195,7 @@
   "injury": "Out",
   "status": "Active",
   "rank": 655,
-  "age": 24,
+  "age": 25,
   "exp": 1
  },
  {
@@ -9178,7 +9220,7 @@
    "TE"
   ],
   "team": "LAR",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 655,
   "age": 24,
@@ -9332,7 +9374,7 @@
    "WR"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 658,
   "age": 25,
@@ -9675,6 +9717,20 @@
   "exp": 4
  },
  {
+  "id": "12860",
+  "name": "Theo Wease Jr.",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "LAC",
+  "injury": null,
+  "status": "Active",
+  "rank": 666,
+  "age": 25,
+  "exp": 1
+ },
+ {
   "id": "13315",
   "name": "Dean Connors",
   "pos": "RB",
@@ -9710,8 +9766,8 @@
    "TE"
   ],
   "team": "MIN",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 667,
   "age": 23,
   "exp": 1
@@ -9757,6 +9813,20 @@
   "rank": 668,
   "age": 26,
   "exp": 3
+ },
+ {
+  "id": "13110",
+  "name": "Zach Horton",
+  "pos": "TE",
+  "fpos": [
+   "TE"
+  ],
+  "team": "LAR",
+  "injury": null,
+  "status": "Active",
+  "rank": 668,
+  "age": 24,
+  "exp": 1
  },
  {
   "id": "8122",
