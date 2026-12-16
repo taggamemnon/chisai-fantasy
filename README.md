@@ -99,7 +99,17 @@ After that:
 
 - **Every pull request** gets a Deploy Preview. Netlify posts its URL as a check on the PR ("deploy-preview-N--your-site.netlify.app").
 - **Every push to `main`** deploys the live site.
-- **The "Update Sleeper data" workflow** runs every day at 10:00 UTC, commits any new data to `main`, and that push redeploys the site. You can also run it by hand from the repo's **Actions** tab (**Update Sleeper data → Run workflow**), for example right after merging this PR so the data is in the repo.
+- **The "Update Sleeper data" workflow** checks Sleeper every day at 10:00 UTC and commits new data to `main`, which redeploys the site. You can also run it by hand from the repo's **Actions** tab (**Update Sleeper data → Run workflow**).
+- **Pushes that only change the README or `.github/`** skip the Netlify build (see `ignore` in `netlify.toml`).
+
+### Keeping Netlify credits in check
+
+On Netlify's Free plan every production deploy costs 15 of the 300 monthly credits, so about 20 deploys a month. Deploy Previews are free. To stay under that, the data workflow:
+
+- During the season only commits on the days in the `DATA_DEPLOY_DAYS` repository variable (default `Tue,Thu,Sat`, about 13 deploys a month). Set it under **Settings → Secrets and variables → Actions → Variables** to `daily` or a list like `Tue,Fri`. Daily is about 30 deploys (450 credits), more than the Free plan allows.
+- In the offseason checks daily but only commits when league data really changed (rosters, matchups, transactions, league settings), which is rare.
+- Never commits just because timestamps or the Sleeper-wide trending / % rostered numbers moved. When it does commit, those come along.
+- Has a **Commit even if nothing important changed** box when run by hand.
 
 If a build has no cached data yet (like the very first preview), `build:deploy` fetches it once from Sleeper. Otherwise deploys use the committed data and never call the API.
 

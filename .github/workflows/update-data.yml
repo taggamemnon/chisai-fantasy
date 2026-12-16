@@ -1,7 +1,20 @@
 name: Update Sleeper data
 
 # Fetches the latest league data from Sleeper and commits it to data/raw.
-# The push to main then triggers a new deploy on Netlify.
+# Every push to main is a Netlify production deploy, and on Netlify's Free plan each one
+# costs 15 of the 300 monthly credits (about 20 deploys a month). So this job is careful
+# about when it commits:
+#
+# - During the season (league status "drafting" or "in_season") it only runs on the days
+#   listed in the DATA_DEPLOY_DAYS repository variable. Default: Tue,Thu,Sat (about 13
+#   deploys a month). Set it to "daily" to run every day, or to any list like "Tue,Fri".
+#   (Settings -> Secrets and variables -> Actions -> Variables.)
+# - In the offseason it checks every day but stays quiet unless league data really changed.
+# - Either way it only commits when league data changed, not just timestamps or the
+#   Sleeper-wide trending / % rostered numbers. When it does commit, those come along too.
+#
+# Running it by hand (Actions -> Update Sleeper data -> Run workflow) always fetches, and
+# "Commit even if nothing important changed" forces a commit.
 # Finished seasons are cached, so a normal run makes only a few dozen API calls.
 
 on:
@@ -9,6 +22,11 @@ on:
     # 10:00 UTC every day (early morning in the US), after Sunday and Monday games are final.
     - cron: '0 10 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Commit even if nothing important changed'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,23 +40,73 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Decide whether to run today
+        id: plan
+        env:
+          DEPLOY_DAYS: ${{ vars.DATA_DEPLOY_DAYS || 'Tue,Thu,Sat' }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          league_id="$(jq -r '.current_league_id // empty' data/raw/history.json 2>/dev/null || true)"
+          status="$(jq -r '.status // empty' "data/raw/leagues/$league_id/meta.json" 2>/dev/null || true)"
+          today="$(date -u +%a | tr '[:upper:]' '[:lower:]')"
+          days="$(echo "$DEPLOY_DAYS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
+          echo "League status: ${status:-unknown}. Today: $today. Season update days: $days."
+          run=true
+          if [ "$EVENT" = "schedule" ] && { [ "$status" = "in_season" ] || [ "$status" = "drafting" ]; }; then
+            if [ "$days" != "daily" ] && ! echo ",$days," | grep -q ",$today,"; then
+              echo "In season, and today is not an update day. Skipping."
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-node@v4
+        if: steps.plan.outputs.run == 'true'
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - if: steps.plan.outputs.run == 'true'
+        run: npm ci
       - name: Fetch from Sleeper
+        if: steps.plan.outputs.run == 'true'
         run: npm run fetch
-      - name: Check the site still builds
-        run: npm run build
-      - name: Commit changed data
+
+      - name: Check whether league data changed
+        id: changes
+        if: steps.plan.outputs.run == 'true'
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
-          if [ -z "$(git status --porcelain data)" ]; then
-            echo "No data changes."
+          git add -A data
+          if git diff --cached --quiet; then
+            echo "No data changes at all."
+            echo "commit=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # Ignore files that change on every run without anything happening in the league,
+          # and hunks that only touch a fetched_at timestamp.
+          important="$(git diff --cached -I '"fetched_at"' -- data \
+            ':(exclude)data/raw/trending.json' \
+            ':(exclude)data/raw/research.json' \
+            ':(exclude)data/raw/player_pool.json' \
+            ':(exclude)data/raw/players.json' \
+            ':(exclude)data/raw/players.meta.json' | grep -c '^@@' || true)"
+          if [ "$important" -gt 0 ] || [ "$FORCE" = "true" ]; then
+            echo "League data changed ($important change blocks)."
+            echo "commit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Only timestamps or Sleeper-wide player numbers changed. Not committing, to save a deploy."
+            echo "commit=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the site still builds
+        if: steps.changes.outputs.commit == 'true'
+        run: npm run build
+      - name: Commit changed data
+        if: steps.changes.outputs.commit == 'true'
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
           git commit -m "Update Sleeper data ($(date -u +%Y-%m-%d))"
           git push
