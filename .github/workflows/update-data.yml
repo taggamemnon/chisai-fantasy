@@ -6,7 +6,7 @@ name: Update Sleeper data
 # about when it commits:
 #
 # - During the season (league status "drafting" or "in_season") it only runs on the days
-#   listed in the DATA_DEPLOY_DAYS repository variable. Default: Tue,Thu,Sat (about 13
+#   listed in the DATA_DEPLOY_DAYS repository variable. Default: Tue,Thu (about 9
 #   deploys a month). Set it to "daily" to run every day, or to any list like "Tue,Fri".
 #   (Settings -> Secrets and variables -> Actions -> Variables.)
 # - In the offseason it checks every day but stays quiet unless league data really changed.
@@ -19,7 +19,7 @@ name: Update Sleeper data
 
 on:
   schedule:
-    # 10:00 UTC every day (early morning in the US), after Sunday and Monday games are final.
+    # 10:00 UTC every day (3 or 4 AM in Denver): Tuesday runs catch Monday night results, Thursday runs catch Wednesday waivers.
     - cron: '0 10 * * *'
   workflow_dispatch:
     inputs:
@@ -44,7 +44,7 @@ jobs:
       - name: Decide whether to run today
         id: plan
         env:
-          DEPLOY_DAYS: ${{ vars.DATA_DEPLOY_DAYS || 'Tue,Thu,Sat' }}
+          DEPLOY_DAYS: ${{ vars.DATA_DEPLOY_DAYS || 'Tue,Thu' }}
           EVENT: ${{ github.event_name }}
         run: |
           league_id="$(jq -r '.current_league_id // empty' data/raw/history.json 2>/dev/null || true)"

@@ -106,7 +106,7 @@ After that:
 
 On Netlify's Free plan every production deploy costs 15 of the 300 monthly credits, so about 20 deploys a month. Deploy Previews are free. To stay under that, the data workflow:
 
-- During the season only commits on the days in the `DATA_DEPLOY_DAYS` repository variable (default `Tue,Thu,Sat`, about 13 deploys a month). Set it under **Settings → Secrets and variables → Actions → Variables** to `daily` or a list like `Tue,Fri`. Daily is about 30 deploys (450 credits), more than the Free plan allows.
+- During the season only commits on the days in the `DATA_DEPLOY_DAYS` repository variable (default `Tue,Thu`, about 9 deploys a month: Tuesday picks up the final weekly results after Monday night, Thursday picks up Wednesday waivers before Thursday night games). Set it under **Settings → Secrets and variables → Actions → Variables** to `daily` or a list like `Tue,Thu,Sat`. Daily is about 30 deploys (450 credits), more than the Free plan allows.
 - In the offseason checks daily but only commits when league data really changed (rosters, matchups, transactions, league settings), which is rare.
 - Never commits just because timestamps or the Sleeper-wide trending / % rostered numbers moved. When it does commit, those come along.
 - Has a **Commit even if nothing important changed** box when run by hand.
