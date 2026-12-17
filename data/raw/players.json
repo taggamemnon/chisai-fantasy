@@ -799,6 +799,14 @@
   ],
   "team": "DAL"
  },
+ "8111": {
+  "name": "Cade Otton",
+  "pos": "TE",
+  "fpos": [
+   "TE"
+  ],
+  "team": "TB"
+ },
  "8112": {
   "name": "Drake London",
   "pos": "WR",
@@ -1182,6 +1190,14 @@
    "WR"
   ],
   "team": "HOU"
+ },
+ "9506": {
+  "name": "Sean Tucker",
+  "pos": "RB",
+  "fpos": [
+   "RB"
+  ],
+  "team": "TB"
  },
  "9508": {
   "name": "Tyjae Spears",
@@ -1599,6 +1615,14 @@
   ],
   "team": "LAC"
  },
+ "11648": {
+  "name": "Kedon Slovis",
+  "pos": "QB",
+  "fpos": [
+   "QB"
+  ],
+  "team": "ARI"
+ },
  "11655": {
   "name": "Tyrone Tracy Jr.",
   "pos": "RB",
@@ -1902,6 +1926,14 @@
    "WR"
   ],
   "team": "LAR"
+ },
+ "12787": {
+  "name": "Josh Williams",
+  "pos": "RB",
+  "fpos": [
+   "RB"
+  ],
+  "team": "TB"
  },
  "13150": {
   "name": "Darius Cooper",

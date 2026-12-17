@@ -1,6 +1,6 @@
 {
  "name": "Chisai Fantasy Football ",
- "status": "in_season",
+ "status": "post_season",
  "metadata": {
   "auto_continue": "on",
   "is_open": "false",
@@ -54,7 +54,7 @@
   "trade_review_days": 0,
   "bench_lock": 0,
   "offseason_adds": 0,
-  "leg": 14,
+  "leg": 15,
   "reserve_slots": 1,
   "reserve_allow_cov": 0,
   "daily_waivers_last_ran": 7
@@ -62,6 +62,10 @@
  "avatar": null,
  "company_id": null,
  "league_id": "1396664234179305472",
+ "sport": "nfl",
+ "season_type": "regular",
+ "season": "2026",
+ "shard": 642,
  "scoring_settings": {
   "sack": 1,
   "fgm_40_49": 4,
@@ -107,22 +111,23 @@
   "pts_allow_7_13": 4,
   "st_ff": 1
  },
- "season": "2026",
- "season_type": "regular",
- "shard": 642,
- "sport": "nfl",
- "last_message_id": "1438610934858784768",
+ "last_message_id": "1439031867582976000",
  "last_author_avatar": null,
  "last_author_display_name": "sys",
  "last_author_id": "166666666666666666",
  "last_author_is_bot": true,
  "last_message_attachment": null,
  "last_message_text_map": null,
- "last_message_time": 1797354084271,
+ "last_message_time": 1797454442453,
  "last_pinned_message_id": null,
  "last_read_id": null,
  "draft_id": "1396664236268089344",
  "previous_league_id": null,
+ "bracket_id": 1438825442416013300,
+ "bracket_overrides_id": null,
+ "group_id": null,
+ "loser_bracket_id": 1438825442420207600,
+ "loser_bracket_overrides_id": null,
  "roster_positions": [
   "QB",
   "RB",
@@ -140,10 +145,5 @@
   "BN",
   "BN"
  ],
- "bracket_id": null,
- "bracket_overrides_id": null,
- "group_id": null,
- "loser_bracket_id": null,
- "loser_bracket_overrides_id": null,
  "total_rosters": 12
 }
