@@ -7,7 +7,7 @@
    "RB"
   ],
   "team": "DET",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 1,
   "age": 24,
@@ -301,7 +301,7 @@
    "QB"
   ],
   "team": "CIN",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 15,
   "age": 30,
@@ -371,7 +371,7 @@
    "TE"
   ],
   "team": "LV",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 19,
   "age": 24,
@@ -385,7 +385,7 @@
    "RB"
   ],
   "team": "GB",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 20,
   "age": 28,
@@ -553,7 +553,7 @@
    "RB"
   ],
   "team": "TB",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 32,
   "age": 24,
@@ -749,7 +749,7 @@
    "WR"
   ],
   "team": "BAL",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 40,
   "age": 26,
@@ -833,7 +833,7 @@
    "RB"
   ],
   "team": "JAX",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 44,
   "age": 23,
@@ -861,7 +861,7 @@
    "RB"
   ],
   "team": "CLE",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 45,
   "age": 23,
@@ -1127,7 +1127,7 @@
    "TE"
   ],
   "team": "CLE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 63,
   "age": 22,
@@ -1239,7 +1239,7 @@
    "TE"
   ],
   "team": "ATL",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 67,
   "age": 26,
@@ -1566,20 +1566,6 @@
   "rank": 91,
   "age": 27,
   "exp": 4
- },
- {
-  "id": "11533",
-  "name": "Brandon Aubrey",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "DAL",
-  "injury": null,
-  "status": "Active",
-  "rank": 91,
-  "age": 31,
-  "exp": 3
  },
  {
   "id": "13294",
@@ -2094,7 +2080,7 @@
    "RB"
   ],
   "team": "NO",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 119,
   "age": 31,
@@ -2514,7 +2500,7 @@
    "RB"
   ],
   "team": "DET",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 151,
   "age": 27,
@@ -2752,7 +2738,7 @@
    "WR"
   ],
   "team": "LV",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 171,
   "age": 27,
@@ -2864,7 +2850,7 @@
    "WR"
   ],
   "team": "WAS",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 177,
   "age": 28,
@@ -3032,7 +3018,7 @@
    "WR"
   ],
   "team": "ATL",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 185,
   "age": 22,
@@ -3046,7 +3032,7 @@
    "WR"
   ],
   "team": "HOU",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 187,
   "age": 27,
@@ -3116,7 +3102,7 @@
    "WR"
   ],
   "team": "NYG",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 194,
   "age": 29,
@@ -3536,7 +3522,7 @@
    "TE"
   ],
   "team": "MIA",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 230,
   "age": 26,
@@ -3557,6 +3543,20 @@
   "exp": 2
  },
  {
+  "id": "6083",
+  "name": "Matt Gay",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "LV",
+  "injury": null,
+  "status": "Active",
+  "rank": 239,
+  "age": 32,
+  "exp": 7
+ },
+ {
   "id": "11633",
   "name": "Jamari Thrash",
   "pos": "WR",
@@ -3567,7 +3567,7 @@
   "injury": null,
   "status": "Active",
   "rank": 240,
-  "age": 25,
+  "age": 26,
   "exp": 2
  },
  {
@@ -4114,20 +4114,6 @@
   "status": "Active",
   "rank": 355,
   "age": 26,
-  "exp": 2
- },
- {
-  "id": "12185",
-  "name": "Spencer Shrader",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "IND",
-  "injury": null,
-  "status": "Active",
-  "rank": 355,
-  "age": 27,
   "exp": 2
  },
  {
@@ -5552,7 +5538,7 @@
    "WR"
   ],
   "team": "ATL",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 503,
   "age": 24,
@@ -5720,7 +5706,7 @@
    "TE"
   ],
   "team": "MIA",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 514,
   "age": 23,
@@ -5902,7 +5888,7 @@
    "RB"
   ],
   "team": "DET",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 527,
   "age": 25,
@@ -5916,7 +5902,7 @@
    "RB"
   ],
   "team": "KC",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 527,
   "age": 24,
@@ -5986,7 +5972,7 @@
    "WR"
   ],
   "team": "NYG",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 531,
   "age": 25,
@@ -7694,7 +7680,7 @@
    "TE"
   ],
   "team": "ARI",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 612,
   "age": 26,
@@ -8912,7 +8898,7 @@
    "TE"
   ],
   "team": "IND",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 646,
   "age": 28,
@@ -9108,7 +9094,7 @@
    "WR"
   ],
   "team": "BAL",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 650,
   "age": 25,
@@ -9234,7 +9220,7 @@
    "WR"
   ],
   "team": "MIN",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 655,
   "age": 25,
@@ -9423,20 +9409,6 @@
   "exp": 3
  },
  {
-  "id": "1264",
-  "name": "Justin Tucker",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "KC",
-  "injury": null,
-  "status": "Active",
-  "rank": 660,
-  "age": 37,
-  "exp": 14
- },
- {
   "id": "6130",
   "name": "Devin Singletary",
   "pos": "RB",
@@ -9598,7 +9570,7 @@
    "TE"
   ],
   "team": "HOU",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 663,
   "age": 24,
@@ -9864,7 +9836,7 @@
    "RB"
   ],
   "team": "ARI",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 669,
   "age": 25,
@@ -10060,7 +10032,7 @@
    "WR"
   ],
   "team": "DAL",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 673,
   "age": 25,
@@ -10326,7 +10298,7 @@
    "TE"
   ],
   "team": "CAR",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 678,
   "age": 28,
@@ -10354,7 +10326,7 @@
    "TE"
   ],
   "team": "WAS",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 678,
   "age": 26,
@@ -10452,7 +10424,7 @@
    "WR"
   ],
   "team": "HOU",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 679,
   "age": 26,
@@ -10508,7 +10480,7 @@
    "RB"
   ],
   "team": "LV",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 681,
   "age": 27,
@@ -10550,7 +10522,7 @@
    "TE"
   ],
   "team": "IND",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 681,
   "age": 27,
@@ -11297,20 +11269,6 @@
   "rank": 698,
   "age": 27,
   "exp": 4
- },
- {
-  "id": "11439",
-  "name": "Jaleel McLaughlin",
-  "pos": "RB",
-  "fpos": [
-   "RB"
-  ],
-  "team": "LAC",
-  "injury": null,
-  "status": "Active",
-  "rank": 698,
-  "age": 26,
-  "exp": 3
  },
  {
   "id": "13297",
