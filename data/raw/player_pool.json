@@ -175,7 +175,7 @@
    "RB"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 10,
   "age": 29,
@@ -581,7 +581,7 @@
    "WR"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 33,
   "age": 28,
@@ -1015,7 +1015,7 @@
    "RB"
   ],
   "team": "NE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 58,
   "age": 28,
@@ -1407,8 +1407,8 @@
    "RB"
   ],
   "team": "ATL",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": null,
+  "status": "Active",
   "rank": 80,
   "age": 27,
   "exp": 4
@@ -1757,7 +1757,7 @@
    "RB"
   ],
   "team": "SEA",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 101,
   "age": 25,
@@ -2108,8 +2108,8 @@
    "QB"
   ],
   "team": "MIA",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": "Questionable",
+  "status": "Active",
   "rank": 122,
   "age": 27,
   "exp": 4
@@ -2923,7 +2923,7 @@
   "injury": null,
   "status": "Active",
   "rank": 180,
-  "age": 31,
+  "age": 32,
   "exp": 8
  },
  {
@@ -3774,7 +3774,7 @@
    "WR"
   ],
   "team": "DET",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 287,
   "age": 33,
@@ -4117,6 +4117,20 @@
   "exp": 2
  },
  {
+  "id": "12185",
+  "name": "Spencer Shrader",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "IND",
+  "injury": null,
+  "status": "Active",
+  "rank": 355,
+  "age": 27,
+  "exp": 2
+ },
+ {
   "id": "13122",
   "name": "Carter Runyon",
   "pos": "TE",
@@ -4362,7 +4376,7 @@
    "WR"
   ],
   "team": "BUF",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 392,
   "age": 24,
@@ -5510,7 +5524,7 @@
    "QB"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 503,
   "age": 26,
@@ -5528,20 +5542,6 @@
   "status": "Active",
   "rank": 503,
   "age": 23,
-  "exp": 1
- },
- {
-  "id": "12889",
-  "name": "Beaux Collins",
-  "pos": "WR",
-  "fpos": [
-   "WR"
-  ],
-  "team": "ATL",
-  "injury": null,
-  "status": "Active",
-  "rank": 503,
-  "age": 24,
   "exp": 1
  },
  {
@@ -5902,7 +5902,7 @@
    "RB"
   ],
   "team": "KC",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 527,
   "age": 24,
@@ -5930,7 +5930,7 @@
    "RB"
   ],
   "team": "CHI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 528,
   "age": 27,
@@ -6434,7 +6434,7 @@
    "QB"
   ],
   "team": "CHI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 555,
   "age": 38,
@@ -6644,7 +6644,7 @@
    "QB"
   ],
   "team": "SEA",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 570,
   "age": 31,
@@ -7834,8 +7834,8 @@
    "WR"
   ],
   "team": "WAS",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 616,
   "age": 27,
   "exp": 5
@@ -8072,7 +8072,7 @@
    "RB"
   ],
   "team": "NE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 625,
   "age": 29,
@@ -8366,8 +8366,8 @@
    "TE"
   ],
   "team": "CHI",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": null,
+  "status": "Active",
   "rank": 633,
   "age": 24,
   "exp": 0
@@ -8954,7 +8954,7 @@
    "QB"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 647,
   "age": 24,
@@ -9094,8 +9094,8 @@
    "WR"
   ],
   "team": "BAL",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 650,
   "age": 25,
   "exp": 2
@@ -10298,8 +10298,8 @@
    "TE"
   ],
   "team": "CAR",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 678,
   "age": 28,
   "exp": 5
@@ -10522,8 +10522,8 @@
    "TE"
   ],
   "team": "IND",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 681,
   "age": 27,
   "exp": 3
@@ -10732,7 +10732,7 @@
    "RB"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 686,
   "age": 24,
@@ -11271,6 +11271,20 @@
   "exp": 4
  },
  {
+  "id": "11439",
+  "name": "Jaleel McLaughlin",
+  "pos": "RB",
+  "fpos": [
+   "RB"
+  ],
+  "team": "LAC",
+  "injury": null,
+  "status": "Active",
+  "rank": 698,
+  "age": 26,
+  "exp": 3
+ },
+ {
   "id": "13297",
   "name": "Reggie Virgil",
   "pos": "WR",
@@ -11306,7 +11320,7 @@
    "WR"
   ],
   "team": "NO",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 700,
   "age": 25,
