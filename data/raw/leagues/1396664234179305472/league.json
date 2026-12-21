@@ -60,11 +60,12 @@
   "daily_waivers_last_ran": 7
  },
  "avatar": null,
- "company_id": null,
  "league_id": "1396664234179305472",
- "sport": "nfl",
- "season_type": "regular",
+ "company_id": null,
+ "shard": 642,
  "season": "2026",
+ "season_type": "regular",
+ "sport": "nfl",
  "last_message_id": "1440391265249157120",
  "scoring_settings": {
   "sack": 1,
@@ -111,7 +112,6 @@
   "pts_allow_7_13": 4,
   "st_ff": 1
  },
- "shard": 642,
  "last_author_avatar": null,
  "last_author_display_name": "sys",
  "last_author_id": "166666666666666666",
@@ -120,12 +120,9 @@
  "last_message_text_map": null,
  "last_message_time": 1797778548112,
  "last_pinned_message_id": null,
- "last_read_id": null,
  "draft_id": "1396664236268089344",
+ "last_read_id": null,
  "previous_league_id": null,
- "bracket_id": 1438825442416013300,
- "bracket_overrides_id": null,
- "group_id": null,
  "roster_positions": [
   "QB",
   "RB",
@@ -143,6 +140,9 @@
   "BN",
   "BN"
  ],
+ "bracket_id": 1438825442416013300,
+ "bracket_overrides_id": null,
+ "group_id": null,
  "loser_bracket_id": 1438825442420207600,
  "loser_bracket_overrides_id": null,
  "total_rosters": 12
