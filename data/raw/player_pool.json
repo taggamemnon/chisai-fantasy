@@ -2388,7 +2388,7 @@
    "TE"
   ],
   "team": "PHI",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 140,
   "age": 23,
@@ -2490,6 +2490,20 @@
   "status": "Active",
   "rank": 148,
   "age": 24,
+  "exp": 3
+ },
+ {
+  "id": "11539",
+  "name": "Jake Bates",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "DET",
+  "injury": null,
+  "status": "Active",
+  "rank": 148,
+  "age": 27,
   "exp": 3
  },
  {
@@ -3046,7 +3060,7 @@
    "WR"
   ],
   "team": "HOU",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 187,
   "age": 27,
@@ -3193,6 +3207,20 @@
   "exp": 0
  },
  {
+  "id": "6650",
+  "name": "Chase McLaughlin",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "TB",
+  "injury": null,
+  "status": "Active",
+  "rank": 199,
+  "age": 30,
+  "exp": 7
+ },
+ {
   "id": "11783",
   "name": "Ryan Flournoy",
   "pos": "WR",
@@ -3284,7 +3312,7 @@
    "WR"
   ],
   "team": "BAL",
-  "injury": null,
+  "injury": "NA",
   "status": "Active",
   "rank": 203,
   "age": 27,
@@ -3596,6 +3624,20 @@
   "status": "Active",
   "rank": 242,
   "age": 24,
+  "exp": 2
+ },
+ {
+  "id": "11653",
+  "name": "Charlie Smyth",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "NO",
+  "injury": null,
+  "status": "Active",
+  "rank": 242,
+  "age": 25,
   "exp": 2
  },
  {
@@ -4325,20 +4367,6 @@
   "rank": 388,
   "age": 32,
   "exp": 9
- },
- {
-  "id": "8500",
-  "name": "John FitzPatrick",
-  "pos": "TE",
-  "fpos": [
-   "TE"
-  ],
-  "team": "KC",
-  "injury": null,
-  "status": "Active",
-  "rank": 392,
-  "age": 26,
-  "exp": 4
  },
  {
   "id": "11082",
@@ -5118,7 +5146,7 @@
    "WR"
   ],
   "team": "NE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 484,
   "age": 26,
@@ -5331,7 +5359,7 @@
   "injury": "Out",
   "status": "Active",
   "rank": 496,
-  "age": 26,
+  "age": 27,
   "exp": 2
  },
  {
@@ -5706,7 +5734,7 @@
    "QB"
   ],
   "team": "KC",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 515,
   "age": 24,
@@ -6061,6 +6089,20 @@
   "rank": 539,
   "age": 29,
   "exp": 6
+ },
+ {
+  "id": "6149",
+  "name": "Darius Slayton",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "MIN",
+  "injury": null,
+  "status": "Active",
+  "rank": 541,
+  "age": 29,
+  "exp": 7
  },
  {
   "id": "11280",
@@ -6579,20 +6621,6 @@
   "rank": 567,
   "age": 23,
   "exp": 1
- },
- {
-  "id": "10223",
-  "name": "Eric Gray",
-  "pos": "RB",
-  "fpos": [
-   "RB"
-  ],
-  "team": "IND",
-  "injury": null,
-  "status": "Active",
-  "rank": 568,
-  "age": 27,
-  "exp": 3
  },
  {
   "id": "6109",
@@ -8058,7 +8086,7 @@
    "RB"
   ],
   "team": "NE",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 625,
   "age": 29,
@@ -8188,6 +8216,20 @@
   "status": "Active",
   "rank": 629,
   "age": 25,
+  "exp": 0
+ },
+ {
+  "id": "13962",
+  "name": "Cameron Dorner",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "TEN",
+  "injury": null,
+  "status": "Active",
+  "rank": 629,
+  "age": 22,
   "exp": 0
  },
  {
@@ -9150,7 +9192,7 @@
    "QB"
   ],
   "team": "PIT",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 655,
   "age": 31,
@@ -9248,7 +9290,7 @@
    "QB"
   ],
   "team": "NE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 656,
   "age": 28,
@@ -9379,20 +9421,6 @@
   "rank": 659,
   "age": 29,
   "exp": 3
- },
- {
-  "id": "1264",
-  "name": "Justin Tucker",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "KC",
-  "injury": null,
-  "status": "Active",
-  "rank": 660,
-  "age": 37,
-  "exp": 14
  },
  {
   "id": "6130",
@@ -10053,20 +10081,6 @@
   "exp": 0
  },
  {
-  "id": "1433",
-  "name": "Brandon McManus",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "LAR",
-  "injury": null,
-  "status": "Active",
-  "rank": 674,
-  "age": 35,
-  "exp": 13
- },
- {
   "id": "3155",
   "name": "Laquon Treadwell",
   "pos": "WR",
@@ -10287,7 +10301,7 @@
   "injury": "IR",
   "status": "Inactive",
   "rank": 678,
-  "age": 28,
+  "age": 29,
   "exp": 5
  },
  {
@@ -10382,7 +10396,7 @@
    "WR"
   ],
   "team": "WAS",
-  "injury": null,
+  "injury": "Doubtful",
   "status": "Active",
   "rank": 679,
   "age": 26,
@@ -10410,7 +10424,7 @@
    "WR"
   ],
   "team": "HOU",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 679,
   "age": 26,
