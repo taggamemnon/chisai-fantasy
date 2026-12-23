@@ -791,6 +791,14 @@
   ],
   "team": "NE"
  },
+ "7694": {
+  "name": "Tommy Tremble",
+  "pos": "TE",
+  "fpos": [
+   "TE"
+  ],
+  "team": "CAR"
+ },
  "8110": {
   "name": "Jake Ferguson",
   "pos": "TE",
@@ -1838,6 +1846,14 @@
    "WR"
   ],
   "team": "CHI"
+ },
+ "12520": {
+  "name": "Xavier Restrepo",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "TEN"
  },
  "12522": {
   "name": "Cam Ward",
