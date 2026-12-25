@@ -98,7 +98,7 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 176,
-   "waiver_position": 9,
+   "waiver_position": 8,
    "wins": 9
   },
   "starters": [
@@ -184,7 +184,6 @@
   "players": [
    "11565",
    "11584",
-   "11648",
    "12517",
    "13281",
    "13317",
@@ -199,9 +198,7 @@
    "8137",
    "HOU"
   ],
-  "reserve": [
-   "11584"
-  ],
+  "reserve": null,
   "roster_id": 4,
   "settings": {
    "fpts": 1560,
@@ -214,17 +211,17 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 78,
-   "waiver_position": 11,
+   "waiver_position": 10,
    "wins": 5
   },
   "starters": [
-   "11648",
+   "3257",
    "7611",
    "7543",
-   "7547",
-   "8137",
-   "7600",
    "7526",
+   "8137",
+   "12517",
+   "7547",
    "11565",
    "HOU"
   ],
@@ -270,7 +267,7 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 200,
-   "waiver_position": 12,
+   "waiver_position": 11,
    "wins": 11
   },
   "starters": [
@@ -356,13 +353,12 @@
   "player_map": null,
   "players": [
    "11292",
-   "11557",
    "11604",
    "12469",
-   "12545",
    "13272",
    "13279",
    "13287",
+   "1373",
    "5850",
    "6786",
    "6790",
@@ -372,9 +368,7 @@
    "9500",
    "SEA"
   ],
-  "reserve": [
-   "13287"
-  ],
+  "reserve": null,
   "roster_id": 7,
   "settings": {
    "fpts": 1912,
@@ -386,8 +380,8 @@
    "ppts_decimal": 36,
    "ties": 0,
    "total_moves": 0,
-   "waiver_budget_used": 78,
-   "waiver_position": 8,
+   "waiver_budget_used": 131,
+   "waiver_position": 12,
    "wins": 10
   },
   "starters": [
@@ -443,7 +437,7 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 200,
-   "waiver_position": 10,
+   "waiver_position": 9,
    "wins": 4
   },
   "starters": [
@@ -477,13 +471,13 @@
    "12506",
    "12514",
    "13345",
+   "13346",
    "2216",
    "5022",
    "5967",
    "6770",
    "6797",
    "6813",
-   "8172",
    "PIT"
   ],
   "reserve": null,
@@ -590,20 +584,17 @@
    "12507",
    "12526",
    "12534",
-   "12540",
    "13269",
+   "13670",
    "3163",
    "3214",
    "7523",
    "8121",
    "8130",
    "8148",
-   "9480",
    "DET"
   ],
-  "reserve": [
-   "12540"
-  ],
+  "reserve": null,
   "roster_id": 11,
   "settings": {
    "fpts": 1769,
@@ -621,12 +612,12 @@
   },
   "starters": [
    "3163",
-   "12534",
+   "12489",
    "12507",
    "12526",
    "8148",
    "8130",
-   "12489",
+   "12534",
    "13269",
    "DET"
   ],
@@ -679,7 +670,7 @@
   },
   "starters": [
    "9228",
-   "9753",
+   "12481",
    "9221",
    "10229",
    "7569",
