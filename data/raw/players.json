@@ -823,6 +823,14 @@
   ],
   "team": "ATL"
  },
+ "8119": {
+  "name": "Jahan Dotson",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "ATL"
+ },
  "8121": {
   "name": "Romeo Doubs",
   "pos": "WR",
@@ -2110,6 +2118,14 @@
    "WR"
   ],
   "team": "TB"
+ },
+ "13320": {
+  "name": "Zachariah Branch",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "ATL"
  },
  "13322": {
   "name": "Sam Roush",
