@@ -287,7 +287,7 @@
    "RB"
   ],
   "team": "CIN",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 14,
   "age": 26,
@@ -990,7 +990,7 @@
   "injury": null,
   "status": "Active",
   "rank": 56,
-  "age": 26,
+  "age": 27,
   "exp": 4
  },
  {
@@ -1015,7 +1015,7 @@
    "RB"
   ],
   "team": "NE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 58,
   "age": 28,
@@ -1816,7 +1816,7 @@
   "injury": null,
   "status": "Active",
   "rank": 104,
-  "age": 25,
+  "age": 26,
   "exp": 3
  },
  {
@@ -2157,20 +2157,6 @@
   "exp": 2
  },
  {
-  "id": "2747",
-  "name": "Jason Myers",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "SEA",
-  "injury": null,
-  "status": "Active",
-  "rank": 124,
-  "age": 35,
-  "exp": 11
- },
- {
   "id": "13305",
   "name": "Mike Washington Jr.",
   "pos": "RB",
@@ -2304,7 +2290,7 @@
    "TE"
   ],
   "team": "LAC",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 131,
   "age": 30,
@@ -2332,7 +2318,7 @@
    "WR"
   ],
   "team": "CAR",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 132,
   "age": 25,
@@ -2416,7 +2402,7 @@
    "RB"
   ],
   "team": "LAC",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 141,
   "age": 25,
@@ -2892,7 +2878,7 @@
    "WR"
   ],
   "team": "WAS",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 177,
   "age": 28,
@@ -3144,7 +3130,7 @@
    "WR"
   ],
   "team": "NYG",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 194,
   "age": 29,
@@ -3550,7 +3536,7 @@
    "TE"
   ],
   "team": "PIT",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 230,
   "age": 28,
@@ -3746,7 +3732,7 @@
    "RB"
   ],
   "team": "MIA",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 270,
   "age": 28,
@@ -4152,7 +4138,7 @@
    "TE"
   ],
   "team": "CAR",
-  "injury": "Doubtful",
+  "injury": "Out",
   "status": "Active",
   "rank": 355,
   "age": 34,
@@ -4614,7 +4600,7 @@
    "RB"
   ],
   "team": "BAL",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 412,
   "age": 22,
@@ -5090,7 +5076,7 @@
    "QB"
   ],
   "team": "IND",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 473,
   "age": 24,
@@ -5132,8 +5118,8 @@
    "RB"
   ],
   "team": "DAL",
-  "injury": "IR",
-  "status": "Inactive",
+  "injury": "Questionable",
+  "status": "Active",
   "rank": 480,
   "age": 26,
   "exp": 4
@@ -5202,7 +5188,7 @@
    "WR"
   ],
   "team": "NO",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 486,
   "age": 24,
@@ -5370,7 +5356,7 @@
    "WR"
   ],
   "team": "MIN",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 496,
   "age": 27,
@@ -5440,7 +5426,7 @@
    "QB"
   ],
   "team": "MIN",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 499,
   "age": 25,
@@ -5860,7 +5846,7 @@
    "QB"
   ],
   "team": "CLE",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 523,
   "age": 24,
@@ -6070,7 +6056,7 @@
    "RB"
   ],
   "team": "WAS",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 534,
   "age": 24,
@@ -6700,7 +6686,7 @@
    "RB"
   ],
   "team": "LAC",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 570,
   "age": 25,
@@ -6938,7 +6924,7 @@
    "QB"
   ],
   "team": "ARI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 577,
   "age": 25,
@@ -7400,7 +7386,7 @@
    "QB"
   ],
   "team": "TB",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 602,
   "age": 31,
@@ -7568,8 +7554,8 @@
    "WR"
   ],
   "team": "DAL",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 608,
   "age": 22,
   "exp": 0
@@ -8086,7 +8072,7 @@
    "TE"
   ],
   "team": "NYG",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 625,
   "age": 34,
@@ -8100,8 +8086,8 @@
    "RB"
   ],
   "team": "NE",
-  "injury": "Out",
-  "status": "Active",
+  "injury": "IR",
+  "status": "Inactive",
   "rank": 625,
   "age": 29,
   "exp": 6
@@ -8352,7 +8338,7 @@
    "QB"
   ],
   "team": "MIN",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 633,
   "age": 33,
@@ -8422,7 +8408,7 @@
    "QB"
   ],
   "team": "IND",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 634,
   "age": 28,
@@ -8439,7 +8425,7 @@
   "injury": null,
   "status": "Active",
   "rank": 634,
-  "age": 26,
+  "age": 27,
   "exp": 2
  },
  {
@@ -8495,7 +8481,7 @@
   "injury": null,
   "status": "Active",
   "rank": 636,
-  "age": 24,
+  "age": 25,
   "exp": 1
  },
  {
@@ -8548,7 +8534,7 @@
    "QB"
   ],
   "team": "WAS",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 637,
   "age": 23,
@@ -8590,7 +8576,7 @@
    "QB"
   ],
   "team": "LAC",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 640,
   "age": 30,
@@ -8828,7 +8814,7 @@
    "WR"
   ],
   "team": "CIN",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 644,
   "age": 24,
@@ -9290,7 +9276,7 @@
    "QB"
   ],
   "team": "NE",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 656,
   "age": 28,
@@ -10060,7 +10046,7 @@
    "QB"
   ],
   "team": "MIA",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 673,
   "age": 25,
@@ -10620,7 +10606,7 @@
    "WR"
   ],
   "team": "CLE",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 683,
   "age": 22,
@@ -10704,7 +10690,7 @@
    "RB"
   ],
   "team": "ARI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 686,
   "age": 26,
@@ -11096,7 +11082,7 @@
    "QB"
   ],
   "team": "CAR",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 692,
   "age": 25,
@@ -11348,7 +11334,7 @@
    "TE"
   ],
   "team": "ARI",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 700,
   "age": 24,
