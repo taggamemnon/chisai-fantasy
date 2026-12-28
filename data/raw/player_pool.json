@@ -189,7 +189,7 @@
    "WR"
   ],
   "team": "DAL",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 10,
   "age": 27,
@@ -679,7 +679,7 @@
    "WR"
   ],
   "team": "NYJ",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 38,
   "age": 26,
@@ -1351,7 +1351,7 @@
    "WR"
   ],
   "team": "JAX",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 75,
   "age": 24,
@@ -1566,20 +1566,6 @@
   "rank": 91,
   "age": 27,
   "exp": 4
- },
- {
-  "id": "11533",
-  "name": "Brandon Aubrey",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "DAL",
-  "injury": null,
-  "status": "Active",
-  "rank": 91,
-  "age": 31,
-  "exp": 3
  },
  {
   "id": "13294",
@@ -1842,7 +1828,7 @@
    "WR"
   ],
   "team": "JAX",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 104,
   "age": 23,
@@ -2122,7 +2108,7 @@
    "QB"
   ],
   "team": "MIA",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 122,
   "age": 27,
@@ -2157,6 +2143,20 @@
   "exp": 2
  },
  {
+  "id": "7049",
+  "name": "Jauan Jennings",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "WAS",
+  "injury": null,
+  "status": "Active",
+  "rank": 123,
+  "age": 29,
+  "exp": 6
+ },
+ {
   "id": "13305",
   "name": "Mike Washington Jr.",
   "pos": "RB",
@@ -2164,7 +2164,7 @@
    "RB"
   ],
   "team": "LV",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 124,
   "age": 23,
@@ -2493,20 +2493,6 @@
   "exp": 3
  },
  {
-  "id": "11539",
-  "name": "Jake Bates",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "DET",
-  "injury": null,
-  "status": "Active",
-  "rank": 148,
-  "age": 27,
-  "exp": 3
- },
- {
   "id": "8676",
   "name": "Rashid Shaheed",
   "pos": "WR",
@@ -2570,7 +2556,7 @@
    "WR"
   ],
   "team": "CLE",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 153,
   "age": 23,
@@ -3382,7 +3368,7 @@
    "QB"
   ],
   "team": "NYJ",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 210,
   "age": 36,
@@ -3571,20 +3557,6 @@
   "exp": 2
  },
  {
-  "id": "6083",
-  "name": "Matt Gay",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "LV",
-  "injury": null,
-  "status": "Active",
-  "rank": 239,
-  "age": 32,
-  "exp": 7
- },
- {
   "id": "11633",
   "name": "Jamari Thrash",
   "pos": "WR",
@@ -3627,20 +3599,6 @@
   "exp": 2
  },
  {
-  "id": "11653",
-  "name": "Charlie Smyth",
-  "pos": "K",
-  "fpos": [
-   "K"
-  ],
-  "team": "NO",
-  "injury": null,
-  "status": "Active",
-  "rank": 242,
-  "age": 25,
-  "exp": 2
- },
- {
   "id": "13275",
   "name": "Ty Simpson",
   "pos": "QB",
@@ -3662,7 +3620,7 @@
    "TE"
   ],
   "team": "NYJ",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 243,
   "age": 28,
@@ -3863,6 +3821,20 @@
   "rank": 295,
   "age": 29,
   "exp": 4
+ },
+ {
+  "id": "5017",
+  "name": "Jessie Bates III",
+  "pos": "DB",
+  "fpos": [
+   "DB"
+  ],
+  "team": "JAX",
+  "injury": "Questionable",
+  "status": "Active",
+  "rank": 297,
+  "age": 29,
+  "exp": 8
  },
  {
   "id": "13013",
@@ -4348,7 +4320,7 @@
    "TE"
   ],
   "team": "LV",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 387,
   "age": 30,
@@ -4698,7 +4670,7 @@
    "TE"
   ],
   "team": "ATL",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 430,
   "age": 32,
@@ -5118,7 +5090,7 @@
    "RB"
   ],
   "team": "DAL",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 480,
   "age": 26,
@@ -5244,7 +5216,7 @@
    "RB"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 488,
   "age": 23,
@@ -5734,7 +5706,7 @@
    "QB"
   ],
   "team": "KC",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 515,
   "age": 24,
@@ -6784,7 +6756,7 @@
    "WR"
   ],
   "team": "NYJ",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 573,
   "age": 33,
@@ -6997,7 +6969,7 @@
   "injury": null,
   "status": "Active",
   "rank": 584,
-  "age": 28,
+  "age": 29,
   "exp": 6
  },
  {
@@ -7431,7 +7403,7 @@
   "injury": null,
   "status": "Active",
   "rank": 604,
-  "age": 25,
+  "age": 26,
   "exp": 1
  },
  {
@@ -8492,7 +8464,7 @@
    "WR"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 636,
   "age": 24,
@@ -8786,7 +8758,7 @@
    "QB"
   ],
   "team": "SF",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 644,
   "age": 26,
@@ -9304,7 +9276,7 @@
    "WR"
   ],
   "team": "JAX",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 656,
   "age": 23,
@@ -9409,6 +9381,20 @@
   "exp": 3
  },
  {
+  "id": "1264",
+  "name": "Justin Tucker",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "KC",
+  "injury": null,
+  "status": "Active",
+  "rank": 660,
+  "age": 37,
+  "exp": 14
+ },
+ {
   "id": "6130",
   "name": "Devin Singletary",
   "pos": "RB",
@@ -9500,7 +9486,7 @@
    "TE"
   ],
   "team": "NYJ",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 662,
   "age": 26,
@@ -9615,7 +9601,7 @@
   "injury": null,
   "status": "Active",
   "rank": 664,
-  "age": 24,
+  "age": 25,
   "exp": 0
  },
  {
@@ -9850,7 +9836,7 @@
    "TE"
   ],
   "team": "DAL",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 669,
   "age": 28,
@@ -10214,7 +10200,7 @@
    "WR"
   ],
   "team": "LV",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 677,
   "age": 24,
@@ -10536,7 +10522,7 @@
    "QB"
   ],
   "team": "PIT",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 682,
   "age": 33,
@@ -10872,7 +10858,7 @@
    "QB"
   ],
   "team": "ATL",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 688,
   "age": 22,
@@ -11815,6 +11801,20 @@
   "rank": 9999999,
   "age": 25,
   "exp": 4
+ },
+ {
+  "id": "5372",
+  "name": "D.J. Reed",
+  "pos": "CB",
+  "fpos": [
+   "DB"
+  ],
+  "team": "DET",
+  "injury": null,
+  "status": "Active",
+  "rank": 9999999,
+  "age": 30,
+  "exp": 8
  },
  {
   "id": "6167",
