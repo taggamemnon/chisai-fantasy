@@ -7,7 +7,7 @@
    "RB"
   ],
   "team": "DET",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 1,
   "age": 24,
@@ -147,7 +147,7 @@
    "WR"
   ],
   "team": "DET",
-  "injury": "Questionable",
+  "injury": null,
   "status": "Active",
   "rank": 7,
   "age": 27,
@@ -1568,6 +1568,20 @@
   "exp": 4
  },
  {
+  "id": "11533",
+  "name": "Brandon Aubrey",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "DAL",
+  "injury": null,
+  "status": "Active",
+  "rank": 91,
+  "age": 31,
+  "exp": 3
+ },
+ {
   "id": "13294",
   "name": "Makai Lemon",
   "pos": "WR",
@@ -1887,7 +1901,7 @@
   "injury": "Questionable",
   "status": "Active",
   "rank": 105,
-  "age": 25,
+  "age": 26,
   "exp": 1
  },
  {
@@ -2108,8 +2122,8 @@
    "QB"
   ],
   "team": "MIA",
-  "injury": "Questionable",
-  "status": "Active",
+  "injury": "Out",
+  "status": "Inactive",
   "rank": 122,
   "age": 27,
   "exp": 4
@@ -2155,6 +2169,20 @@
   "rank": 123,
   "age": 29,
   "exp": 6
+ },
+ {
+  "id": "2747",
+  "name": "Jason Myers",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "SEA",
+  "injury": null,
+  "status": "Active",
+  "rank": 124,
+  "age": 35,
+  "exp": 11
  },
  {
   "id": "13305",
@@ -2346,7 +2374,7 @@
    "TE"
   ],
   "team": "LAR",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 136,
   "age": 27,
@@ -2514,7 +2542,7 @@
    "RB"
   ],
   "team": "DET",
-  "injury": "Questionable",
+  "injury": "Out",
   "status": "Active",
   "rank": 151,
   "age": 27,
@@ -3004,7 +3032,7 @@
    "WR"
   ],
   "team": "DET",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 184,
   "age": 24,
@@ -3466,7 +3494,7 @@
    "QB"
   ],
   "team": "NYG",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 224,
   "age": 23,
@@ -3555,6 +3583,20 @@
   "rank": 235,
   "age": 26,
   "exp": 2
+ },
+ {
+  "id": "6083",
+  "name": "Matt Gay",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "LV",
+  "injury": null,
+  "status": "Active",
+  "rank": 239,
+  "age": 32,
+  "exp": 7
  },
  {
   "id": "11633",
@@ -3683,20 +3725,6 @@
   "exp": 14
  },
  {
-  "id": "11186",
-  "name": "Carlos Washington Jr.",
-  "pos": "RB",
-  "fpos": [
-   "RB"
-  ],
-  "team": "MIA",
-  "injury": "Out",
-  "status": "Active",
-  "rank": 270,
-  "age": 28,
-  "exp": 3
- },
- {
   "id": "3200",
   "name": "Sterling Shepard",
   "pos": "WR",
@@ -3781,6 +3809,20 @@
   "exp": 0
  },
  {
+  "id": "7042",
+  "name": "Tyler Bass",
+  "pos": "K",
+  "fpos": [
+   "K"
+  ],
+  "team": "BUF",
+  "injury": null,
+  "status": "Active",
+  "rank": 288,
+  "age": 29,
+  "exp": 6
+ },
+ {
   "id": "13151",
   "name": "Nick Kallerup",
   "pos": "TE",
@@ -3821,20 +3863,6 @@
   "rank": 295,
   "age": 29,
   "exp": 4
- },
- {
-  "id": "5017",
-  "name": "Jessie Bates III",
-  "pos": "DB",
-  "fpos": [
-   "DB"
-  ],
-  "team": "JAX",
-  "injury": "Questionable",
-  "status": "Active",
-  "rank": 297,
-  "age": 29,
-  "exp": 8
  },
  {
   "id": "13013",
@@ -4908,7 +4936,7 @@
    "RB"
   ],
   "team": "CIN",
-  "injury": null,
+  "injury": "Questionable",
   "status": "Active",
   "rank": 456,
   "age": 31,
@@ -5095,20 +5123,6 @@
   "rank": 480,
   "age": 26,
   "exp": 4
- },
- {
-  "id": "13400",
-  "name": "Justin Joly",
-  "pos": "TE",
-  "fpos": [
-   "TE"
-  ],
-  "team": "MIA",
-  "injury": null,
-  "status": "Active",
-  "rank": 482,
-  "age": 22,
-  "exp": 0
  },
  {
   "id": "9501",
@@ -6091,6 +6105,20 @@
   "exp": 3
  },
  {
+  "id": "13850",
+  "name": "Octavian Smith Jr.",
+  "pos": "WR",
+  "fpos": [
+   "WR"
+  ],
+  "team": "BAL",
+  "injury": null,
+  "status": "Active",
+  "rank": 541,
+  "age": 23,
+  "exp": 0
+ },
+ {
   "id": "7050",
   "name": "Josiah Deguara",
   "pos": "TE",
@@ -6227,7 +6255,7 @@
   "injury": null,
   "status": "Active",
   "rank": 548,
-  "age": 25,
+  "age": 26,
   "exp": 0
  },
  {
@@ -8429,6 +8457,20 @@
   "exp": 5
  },
  {
+  "id": "7943",
+  "name": "Zach Davidson",
+  "pos": "TE",
+  "fpos": [
+   "TE"
+  ],
+  "team": "BUF",
+  "injury": null,
+  "status": "Active",
+  "rank": 635,
+  "age": 28,
+  "exp": 5
+ },
+ {
   "id": "6847",
   "name": "Devin Duvernay",
   "pos": "WR",
@@ -8842,7 +8884,7 @@
    "TE"
   ],
   "team": "NYG",
-  "injury": null,
+  "injury": "Out",
   "status": "Active",
   "rank": 645,
   "age": 24,
@@ -9837,7 +9879,7 @@
   ],
   "team": "DAL",
   "injury": "Out",
-  "status": "Active",
+  "status": "Inactive",
   "rank": 669,
   "age": 28,
   "exp": 3
@@ -9966,20 +10008,6 @@
   "status": "Active",
   "rank": 672,
   "age": 23,
-  "exp": 0
- },
- {
-  "id": "13904",
-  "name": "Jacob De Jesus",
-  "pos": "WR",
-  "fpos": [
-   "WR"
-  ],
-  "team": "SEA",
-  "injury": null,
-  "status": "Active",
-  "rank": 672,
-  "age": 24,
   "exp": 0
  },
  {
@@ -11801,20 +11829,6 @@
   "rank": 9999999,
   "age": 25,
   "exp": 4
- },
- {
-  "id": "5372",
-  "name": "D.J. Reed",
-  "pos": "CB",
-  "fpos": [
-   "DB"
-  ],
-  "team": "DET",
-  "injury": null,
-  "status": "Active",
-  "rank": 9999999,
-  "age": 30,
-  "exp": 8
  },
  {
   "id": "6167",
