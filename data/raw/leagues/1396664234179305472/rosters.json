@@ -17,7 +17,6 @@
    "12472",
    "12490",
    "12519",
-   "13421",
    "4046",
    "4892",
    "4943",
@@ -25,6 +24,7 @@
    "7525",
    "8205",
    "9224",
+   "9480",
    "9997",
    "SF",
    "TB"
@@ -42,19 +42,19 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 127,
-   "waiver_position": 7,
+   "waiver_position": 10,
    "wins": 4
   },
   "starters": [
-   "4943",
-   "12472",
-   "9224",
+   "4046",
+   "5995",
+   "12490",
    "12519",
    "9997",
-   "13421",
-   "12490",
+   "9480",
+   "7525",
    "4892",
-   "TB"
+   "SF"
   ],
   "taxi": null
  },
@@ -98,7 +98,7 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 176,
-   "waiver_position": 8,
+   "waiver_position": 7,
    "wins": 9
   },
   "starters": [
@@ -211,7 +211,7 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 78,
-   "waiver_position": 10,
+   "waiver_position": 8,
    "wins": 5
   },
   "starters": [
@@ -239,8 +239,8 @@
   "player_map": null,
   "players": [
    "10859",
+   "11579",
    "12492",
-   "12499",
    "167",
    "2133",
    "3198",
@@ -252,9 +252,11 @@
    "8154",
    "8183",
    "9488",
-   "NO"
+   "BUF"
   ],
-  "reserve": null,
+  "reserve": [
+   "2133"
+  ],
   "roster_id": 5,
   "settings": {
    "fpts": 1989,
@@ -267,19 +269,19 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 200,
-   "waiver_position": 11,
+   "waiver_position": 12,
    "wins": 11
   },
   "starters": [
    "8183",
-   "3198",
+   "11579",
    "7588",
    "9488",
    "12492",
    "5844",
    "8112",
    "6804",
-   "NO"
+   "BUF"
   ],
   "taxi": null
  },
@@ -381,7 +383,7 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 131,
-   "waiver_position": 12,
+   "waiver_position": 9,
    "wins": 10
   },
   "starters": [
@@ -413,7 +415,6 @@
    "11566",
    "1166",
    "12518",
-   "12520",
    "12718",
    "13294",
    "13296",
@@ -423,11 +424,9 @@
    "8408",
    "9229",
    "9509",
-   "BAL"
+   "NYJ"
   ],
-  "reserve": [
-   "9509"
-  ],
+  "reserve": null,
   "roster_id": 8,
   "settings": {
    "fpts": 1540,
@@ -440,19 +439,19 @@
    "ties": 0,
    "total_moves": 0,
    "waiver_budget_used": 200,
-   "waiver_position": 9,
+   "waiver_position": 11,
    "wins": 4
   },
   "starters": [
    "11563",
    "8151",
-   "11435",
+   "9509",
    "12718",
    "4983",
    "12518",
    "13296",
    "11566",
-   "BAL"
+   "NYJ"
   ],
   "taxi": null
  },
@@ -474,7 +473,6 @@
    "12506",
    "12514",
    "13345",
-   "13346",
    "2216",
    "5022",
    "5967",
@@ -620,7 +618,7 @@
    "12526",
    "8148",
    "8130",
-   "12534",
+   "12495",
    "13269",
    "DET"
   ],
