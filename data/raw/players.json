@@ -125,7 +125,7 @@
   "fpos": [
    "QB"
   ],
-  "team": "MIN"
+  "team": null
  },
  "3163": {
   "name": "Jared Goff",
@@ -2046,6 +2046,14 @@
    "RB"
   ],
   "team": "ARI"
+ },
+ "13289": {
+  "name": "Drew Allar",
+  "pos": "QB",
+  "fpos": [
+   "QB"
+  ],
+  "team": "PIT"
  },
  "13293": {
   "name": "Ja'Kobi Lane",
